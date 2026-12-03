@@ -139,6 +139,14 @@ const POSITIONS = [
   'function g(): void { $x = shape(\'a\' => 1); $x[K]; }',
   'function g(): void { $x = "{$y->K}"; }',
   'function g(): void { A\\K(); }',
+  // Interpolation in strings and heredocs.
+  'function g(C $x): string { return "a $x->K b"; }',
+  'function g(C $x): string { return "($x->K)"; }',
+  'function g(dict<string, string> $a): string { return "a=$a[K]&b"; }',
+  'function g(C $x): string { return "{$x->K}s"; }',
+  'function g(): string { return "${K}"; }',
+  'function g(C $x, dict<string, string> $a): string {\n  return <<<EOT\n$x->K $a[K]\nEOT;\n}',
+  'function g(C $x): string {\n  return <<<EOT\n{$x->K}\nEOT;\n}',
 ];
 
 // --- `++`, `--` and assignments -----------------------------------------------
