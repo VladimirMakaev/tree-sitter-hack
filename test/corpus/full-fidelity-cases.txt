@@ -25,8 +25,7 @@ await 4;
   declarations: (expression_statement
     expression: (prefix_unary_expression
       operand: (literal
-        expression: (decimal_literal))))
-  declarations: (end_of_file))
+        expression: (decimal_literal)))))
 
 ========================================================================
 await_new_precedence.php
@@ -180,8 +179,7 @@ namespace {
                 initializers: (literal
                   expression: (decimal_literal))
                 initializers: (literal
-                  expression: (decimal_literal)))))))))
-  declarations: (end_of_file))
+                  expression: (decimal_literal))))))))))
 
 ========================================================================
 collection_initializers11.php
@@ -221,8 +219,7 @@ namespace X {
                 initializers: (literal
                   expression: (decimal_literal))
                 initializers: (literal
-                  expression: (decimal_literal)))))))))
-  declarations: (end_of_file))
+                  expression: (decimal_literal))))))))))
 
 ========================================================================
 collection_initializers12.php
@@ -261,8 +258,7 @@ namespace {
                 initializers: (literal
                   expression: (decimal_literal))
                 initializers: (literal
-                  expression: (decimal_literal)))))))))
-  declarations: (end_of_file))
+                  expression: (decimal_literal))))))))))
 
 ========================================================================
 collection_initializers13.php
@@ -302,8 +298,7 @@ function f($x) {
             initializers: (literal
               expression: (decimal_literal))
             initializers: (literal
-              expression: (decimal_literal)))))))
-  declarations: (end_of_file))
+              expression: (decimal_literal))))))))
 
 ========================================================================
 collection_initializers14.php
@@ -362,8 +357,7 @@ function foo(): void {
               class_type: (name)
               argument_list: (type_arguments
                 types: (simple_type_specifier)
-                types: (simple_type_specifier))))))))
-  declarations: (end_of_file))
+                types: (simple_type_specifier)))))))))
 
 ========================================================================
 collection_initializers2.php
@@ -452,8 +446,7 @@ function f($x) {
           initializers: (literal
             expression: (decimal_literal))
           initializers: (literal
-            expression: (decimal_literal))))))
-  declarations: (end_of_file))
+            expression: (decimal_literal)))))))
 
 ========================================================================
 collection_initializers8.php
@@ -510,8 +503,7 @@ function test(): void {
         expression: (prefixed_code
           prefix: (simple_type_specifier
             specifier: (name))
-          body: (name)))))
-  declarations: (end_of_file))
+          body: (name))))))
 
 ========================================================================
 else_if_multi1.php
@@ -581,8 +573,7 @@ function plus(int $i): int {
                         left_operand: (variable
                           expression: (variable))
                         right_operand: (literal
-                          expression: (decimal_literal)))))))))))))
-  declarations: (end_of_file))
+                          expression: (decimal_literal))))))))))))))
 
 ========================================================================
 else_if_multi2.php
@@ -678,8 +669,7 @@ function plus(int $i): int {
                                 left_operand: (variable
                                   expression: (variable))
                                 right_operand: (literal
-                                  expression: (decimal_literal)))))))))))))))))
-  declarations: (end_of_file))
+                                  expression: (decimal_literal))))))))))))))))))
 
 ========================================================================
 else_if_multi3.php
@@ -773,8 +763,7 @@ function plus(int $i): int {
           left_operand: (variable
             expression: (variable))
           right_operand: (literal
-            expression: (decimal_literal))))))
-  declarations: (end_of_file))
+            expression: (decimal_literal)))))))
 
 ========================================================================
 empty_expression_illegal.php
@@ -832,8 +821,7 @@ class EmptyStdClassProp {
                   expression: (literal
                     expression: (single_quoted_string_literal))))
               right_operand: (literal
-                expression: (boolean_literal))))))))
-  declarations: (end_of_file))
+                expression: (boolean_literal)))))))))
 
 ========================================================================
 enum_class_xhp.php
@@ -877,8 +865,7 @@ namespace Foo { }
   declarations: (namespace_declaration
     header: (namespace_declaration_header
       name: (name))
-    body: (namespace_body))
-  declarations: (end_of_file))
+    body: (namespace_body)))
 
 ========================================================================
 higher_kinded_types_unsupported_alias.php
@@ -934,8 +921,7 @@ function f() {
       statements: (expression_statement
         expression: (function_call_expression
           receiver: (name)
-          argument_list: (vector_intrinsic_expression)))))
-  declarations: (end_of_file))
+          argument_list: (vector_intrinsic_expression))))))
 
 ========================================================================
 idempotence_regression2.php
@@ -978,8 +964,7 @@ function aaa() {
                   argument_list: (function_call_expression
                     receiver: (name)
                     argument_list: (vector_intrinsic_expression)))
-                name: (name))))))))
-  declarations: (end_of_file))
+                name: (name)))))))))
 
 ========================================================================
 inout_in_new.php
@@ -1275,8 +1260,7 @@ new where();
   declarations: (expression_statement
     expression: (object_creation_expression
       object: (constructor_call
-        type: (name))))
-  declarations: (end_of_file))
+        type: (name)))))
 
 ========================================================================
 keyword_as_class_reserved.php
@@ -2270,8 +2254,7 @@ const yield = 1;
       name: (name)
       initializer: (simple_initializer
         value: (literal
-          expression: (decimal_literal)))))
-  declarations: (end_of_file))
+          expression: (decimal_literal))))))
 
 ========================================================================
 keyword_as_const_w_ty_spec.php
@@ -3115,8 +3098,7 @@ const int yield = 1;
       name: (name)
       initializer: (simple_initializer
         value: (literal
-          expression: (decimal_literal)))))
-  declarations: (end_of_file))
+          expression: (decimal_literal))))))
 
 ========================================================================
 keyword_as_enum.php
@@ -6352,8 +6334,7 @@ $a->yield = 1;
           expression: (variable))
         name: (name))
       right_operand: (literal
-        expression: (decimal_literal))))
-  declarations: (end_of_file))
+        expression: (decimal_literal)))))
 
 ========================================================================
 keyword_as_method.php
@@ -8400,8 +8381,7 @@ $a->yield();
       receiver: (member_selection_expression
         object: (variable
           expression: (variable))
-        name: (name))))
-  declarations: (end_of_file))
+        name: (name)))))
 
 ========================================================================
 keyword_as_static_method.php
@@ -10098,8 +10078,7 @@ A::yield();
     expression: (function_call_expression
       receiver: (scope_resolution_expression
         qualifier: (name)
-        name: (name))))
-  declarations: (end_of_file))
+        name: (name)))))
 
 ========================================================================
 local_with_type.php
@@ -10354,8 +10333,7 @@ module newtype Bar as int = int;
     name: (name)
     constraint: (type_constraint
       type: (simple_type_specifier))
-    type: (simple_type_specifier))
-  declarations: (end_of_file))
+    type: (simple_type_specifier)))
 
 ========================================================================
 module_newtype_bad1.php
@@ -10428,8 +10406,7 @@ function main(): void {
           argument_list: (named_argument
             name: (name)
             expression: (literal
-              expression: (decimal_literal)))))))
-  declarations: (end_of_file))
+              expression: (decimal_literal))))))))
 
 ========================================================================
 named_args_enabled_unenabled.php
@@ -10458,8 +10435,7 @@ function main(): void {
           argument_list: (named_argument
             name: (name)
             expression: (literal
-              expression: (decimal_literal)))))))
-  declarations: (end_of_file))
+              expression: (decimal_literal))))))))
 
 ========================================================================
 named_args_kitchen_sink.php
@@ -11192,8 +11168,7 @@ function main(): void {
               expression: (boolean_literal)))
           argument_list: (decorated_expression
             expression: (variable
-              expression: (variable)))))))
-  declarations: (end_of_file))
+              expression: (variable))))))))
 
 ========================================================================
 named_args_not.php
@@ -11238,8 +11213,7 @@ function main(): void {
           argument_list: (named_argument
             name: (name)
             expression: (literal
-              expression: (decimal_literal)))))))
-  declarations: (end_of_file))
+              expression: (decimal_literal))))))))
 
 ========================================================================
 named_parameters_enabled.php
@@ -11276,8 +11250,7 @@ function test_named_params(int $positional1, named int $named1, named int $named
           value: (literal
             expression: (decimal_literal))))
       type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (end_of_file))
+    body: (compound_statement)))
 
 ========================================================================
 named_parameters_unenabled.php
@@ -11311,8 +11284,7 @@ function test_named_params(named int $named1, named int $named2_opt = 3): void {
           value: (literal
             expression: (decimal_literal))))
       type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (end_of_file))
+    body: (compound_statement)))
 
 ========================================================================
 named_params_closure_type.php
@@ -11553,8 +11525,7 @@ function ro(named readonly string $s, named string...): void {}
         type: (simple_type_specifier))
       type: (simple_type_specifier))
     body: (compound_statement))
-  (single_line_comment)
-  declarations: (end_of_file))
+  (single_line_comment))
 
 ========================================================================
 named_params_variadic_position_bad.php
@@ -11638,8 +11609,7 @@ function f() {
                 expression: (variable)))
             argument_list: (decorated_expression
               expression: (variable
-                expression: (variable))))))))
-  declarations: (end_of_file))
+                expression: (variable)))))))))
 
 ========================================================================
 parameter_promotion.php
@@ -11787,8 +11757,7 @@ class Foo {
                       expression: (decimal_literal)))))))
           statements: (return_statement
             expression: (literal
-              expression: (decimal_literal)))))))
-  declarations: (end_of_file))
+              expression: (decimal_literal))))))))
 
 ========================================================================
 reassign_this.php
@@ -12005,8 +11974,7 @@ function f(): void {
             items: (variable
               expression: (variable)))
           right_operand: (variable
-            expression: (variable))))))
-  declarations: (end_of_file))
+            expression: (variable)))))))
 
 ========================================================================
 static_property_declaration_missing_visibility_modifier.php
@@ -12124,8 +12092,7 @@ abstract final class AbstractFinalClassWithRightMethod {
         function_decl_header: (function_declaration_header
           name: (name)
           type: (simple_type_specifier))
-        function_body: (compound_statement))))
-  declarations: (end_of_file))
+        function_body: (compound_statement)))))
 
 ========================================================================
 test_abstract_initializers.php
@@ -12235,8 +12202,7 @@ function f(){
           members: (variable
             expression: (variable))
           members: (variable
-            expression: (variable))))))
-  declarations: (end_of_file))
+            expression: (variable)))))))
 
 ========================================================================
 test_array_key_value_precedence.php
@@ -12322,8 +12288,7 @@ test_attribute_spec.php
           expression: (decimal_literal))))
     declaration_header: (function_declaration_header
       name: (name))
-    body: (compound_statement))
-  declarations: (end_of_file))
+    body: (compound_statement)))
 
 ========================================================================
 test_awaitable_creation.php
@@ -12410,8 +12375,7 @@ function f () {
                     left_operand: (awaitable_creation_expression
                       compound_statement: (compound_statement))
                     right_operand: (literal
-                      expression: (decimal_literal)))))))))))
-  declarations: (end_of_file))
+                      expression: (decimal_literal))))))))))))
 
 ========================================================================
 test_class_const.php
@@ -12501,8 +12465,7 @@ test_class_with_attributes.php
       specifier: (name))
     implements_list: (simple_type_specifier
       specifier: (name))
-    body: (classish_body))
-  declarations: (end_of_file))
+    body: (classish_body)))
 
 ========================================================================
 test_class_with_qualified_name.php
@@ -12539,8 +12502,7 @@ class C {}
     body: (classish_body))
   declarations: (classish_declaration
     name: (name)
-    body: (classish_body))
-  declarations: (end_of_file))
+    body: (classish_body)))
 
 ========================================================================
 test_classish_inside_function_errors.php
@@ -12672,8 +12634,7 @@ function baz ((function (inout string, int) : void) $f) : string {
             expression: (decimal_literal))))
       statements: (return_statement
         expression: (variable
-          expression: (variable)))))
-  declarations: (end_of_file))
+          expression: (variable))))))
 
 ========================================================================
 test_conditional.php
@@ -13251,8 +13212,7 @@ abstract final class C{
             expression: (function_call_expression
               receiver: (name)
               argument_list: (variable
-                expression: (variable))))))))
-  declarations: (end_of_file))
+                expression: (variable)))))))))
 
 ========================================================================
 test_declaration_errors.php
@@ -13325,8 +13285,7 @@ class C {
           parameter_list: (parameter_declaration
             name: (variable))
           type: (simple_type_specifier))
-        function_body: (compound_statement))))
-  declarations: (end_of_file))
+        function_body: (compound_statement)))))
 
 ========================================================================
 test_degenerate_ternary.php
@@ -13345,8 +13304,7 @@ $b?:f();
       left_operand: (variable
         expression: (variable))
       right_operand: (function_call_expression
-        receiver: (name))))
-  declarations: (end_of_file))
+        receiver: (name)))))
 
 ========================================================================
 test_dynamic_property.php
@@ -13379,8 +13337,7 @@ function test($x, $a, $s) {
           name: (prefix_unary_expression
             operand: (braced_expression
               expression: (function_call_expression
-                receiver: (name))))))))
-  declarations: (end_of_file))
+                receiver: (name)))))))))
 
 ========================================================================
 test_empty_class.php
@@ -13405,8 +13362,7 @@ abstract final class C {}
     body: (classish_body))
   declarations: (classish_declaration
     name: (name)
-    body: (classish_body))
-  declarations: (end_of_file))
+    body: (classish_body)))
 
 ========================================================================
 test_enum.php
@@ -13432,8 +13388,7 @@ test_enum.php
     enumerators: (enumerator
       name: (name)
       value: (literal
-        expression: (decimal_literal))))
-  declarations: (end_of_file))
+        expression: (decimal_literal)))))
 
 ========================================================================
 test_errors_array_type.php
@@ -13593,8 +13548,7 @@ class C
           initializer: (simple_initializer
             value: (literal
               expression: (decimal_literal)))))
-      (single_line_comment)))
-  declarations: (end_of_file))
+      (single_line_comment))))
 
 ========================================================================
 test_errors_properties.php
@@ -13695,8 +13649,7 @@ class C
           initializer: (simple_initializer
             value: (literal
               expression: (decimal_literal)))))
-      (single_line_comment)))
-  declarations: (end_of_file))
+      (single_line_comment))))
 
 ========================================================================
 test_errors_variadic_param.php
@@ -13786,8 +13739,7 @@ function test():void { code`4 + 10 + $x`; }
               right_operand: (literal
                 expression: (decimal_literal)))
             right_operand: (variable
-              expression: (variable)))))))
-  declarations: (end_of_file))
+              expression: (variable))))))))
 
 ========================================================================
 test_extends_errors.php
@@ -13914,8 +13866,7 @@ function foo() {
           expression: (variable))
         initializer: (variable
           expression: (variable))
-        body: (compound_statement))))
-  declarations: (end_of_file))
+        body: (compound_statement)))))
 
 ========================================================================
 test_foreach_statements.php
@@ -13973,8 +13924,7 @@ function f() {
           expression: (variable))
         value: (variable
           expression: (variable))
-        body: (compound_statement))))
-  declarations: (end_of_file))
+        body: (compound_statement)))))
 
 ========================================================================
 test_funcall_with_type_arguments.php
@@ -14323,8 +14273,7 @@ $f === Vector<int>{1,2,3} ? foo<bar>() : x::foo<bar>();
           name: (name))
         type_args: (type_arguments
           types: (simple_type_specifier
-            specifier: (name))))))
-  declarations: (end_of_file))
+            specifier: (name)))))))
 
 ========================================================================
 test_function_call.php
@@ -14360,8 +14309,7 @@ function f() {
           left_operand: (function_call_expression
             receiver: (name))
           right_operand: (literal
-            expression: (decimal_literal))))))
-  declarations: (end_of_file))
+            expression: (decimal_literal)))))))
 
 ========================================================================
 test_global_constant.php
@@ -14516,8 +14464,7 @@ namespace N {
         expression: (inclusion_expression
           filename: (parenthesized_expression
             expression: (literal
-              expression: (single_quoted_string_literal)))))))
-  declarations: (end_of_file))
+              expression: (single_quoted_string_literal))))))))
 
 ========================================================================
 test_incomplete_file.php
@@ -14549,8 +14496,7 @@ $y = $$s;
         expression: (variable))
       right_operand: (prefix_unary_expression
         operand: (variable
-          expression: (variable)))))
-  declarations: (end_of_file))
+          expression: (variable))))))
 
 ========================================================================
 test_inout_params.php
@@ -14914,8 +14860,7 @@ function test(): void {
               expression: (decimal_literal)))
           argument_list: (decorated_expression
             expression: (variable
-              expression: (variable)))))))
-  declarations: (end_of_file))
+              expression: (variable))))))))
 
 ========================================================================
 test_inout_params_errors.php
@@ -15075,8 +15020,7 @@ function test():void {
             body: (compound_statement
               statements: (return_statement
                 expression: (literal
-                  expression: (decimal_literal)))))))))
-  declarations: (end_of_file))
+                  expression: (decimal_literal))))))))))
 
 ========================================================================
 test_lambda_variadic_errors.php
@@ -15195,8 +15139,7 @@ function f(
               type: (simple_type_specifier))))
         name: (variable))
       type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (end_of_file))
+    body: (compound_statement)))
 
 ========================================================================
 test_list_expression.php
@@ -15249,8 +15192,7 @@ function f(Bar $vector){
               expression: (variable)))
           right_operand: (variable
             expression: (variable))))
-      (single_line_comment)))
-  declarations: (end_of_file))
+      (single_line_comment))))
 
 ========================================================================
 test_list_expression_errors.php
@@ -15321,8 +15263,7 @@ BAR
           left_operand: (variable
             expression: (variable))
           right_operand: (literal
-            expression: (nowdoc_string_literal))))))
-  declarations: (end_of_file))
+            expression: (nowdoc_string_literal)))))))
 
 ========================================================================
 test_method_modifier_errors.php
@@ -15521,8 +15462,7 @@ namespace foo { namespace bar { namespace baz { } } }
           declarations: (namespace_declaration
             header: (namespace_declaration_header
               name: (name))
-            body: (namespace_body))))))
-  declarations: (end_of_file))
+            body: (namespace_body)))))))
 
 ========================================================================
 test_no_errors_strict.php
@@ -15547,8 +15487,7 @@ function foo(int $a) : int {
     body: (compound_statement
       statements: (return_statement
         expression: (variable
-          expression: (variable)))))
-  declarations: (end_of_file))
+          expression: (variable))))))
 
 ========================================================================
 test_null_coalesce_assignment.php
@@ -15692,8 +15631,7 @@ function f() : void {
           right_operand: (prefixed_string
             name: (name)
             str: (literal
-              expression: (double_quoted_string_literal)))))))
-  declarations: (end_of_file))
+              expression: (double_quoted_string_literal))))))))
 
 ========================================================================
 test_readonly_parsing.php
@@ -15998,8 +15936,7 @@ class Bar {
                       specifier: (name))
                     name: (variable))
                   type: (simple_type_specifier)
-                  body: (compound_statement)))))))))
-  declarations: (end_of_file))
+                  body: (compound_statement))))))))))
 
 ========================================================================
 test_reified_generic_attributes.php
@@ -16136,8 +16073,7 @@ newtype Ty2<<<Attr>> T> = int;
           attributes: (constructor_call
             type: (name)))
         name: (name)))
-    type: (simple_type_specifier))
-  declarations: (end_of_file))
+    type: (simple_type_specifier)))
 
 ========================================================================
 test_reified_generics.php
@@ -16202,8 +16138,7 @@ new C<reify int, string, reify bool>();
               type: (simple_type_specifier))
             types: (simple_type_specifier)
             types: (reified_type_argument
-              type: (simple_type_specifier)))))))
-  declarations: (end_of_file))
+              type: (simple_type_specifier))))))))
 
 ========================================================================
 test_shapes.php
@@ -16252,8 +16187,7 @@ test_simple.php
                 right_operand: (variable
                   expression: (variable))))
             right_operand: (variable
-              expression: (variable)))))))
-  declarations: (end_of_file))
+              expression: (variable))))))))
 
 ========================================================================
 test_soft_attribute.php
@@ -16389,8 +16323,7 @@ class D {
           name: (name)
           initializer: (simple_initializer
             value: (literal
-              expression: (decimal_literal)))))))
-  declarations: (end_of_file))
+              expression: (decimal_literal))))))))
 
 ========================================================================
 test_soft_wrong_position.php
@@ -16441,8 +16374,7 @@ function bar() : void {
             expression: (embedded_braced_expression
               expression: (variable
                 expression: (variable)))
-            expression: (double_quoted_string_literal_tail))))))
-  declarations: (end_of_file))
+            expression: (double_quoted_string_literal_tail)))))))
 
 ========================================================================
 test_splice.php
@@ -16549,8 +16481,7 @@ function foo() {
                       expression: (variable))))
                 statements: (continue_statement))
               condition: (variable
-                expression: (variable))))))))
-  declarations: (end_of_file))
+                expression: (variable)))))))))
 
 ========================================================================
 test_string_interpolation.php
@@ -16597,8 +16528,7 @@ var_dump("AAA ${a['x']} $a[x] {$a['x']} BBB");
               expression: (variable))
             index: (literal
               expression: (single_quoted_string_literal))))
-        expression: (double_quoted_string_literal_tail))))
-  declarations: (end_of_file))
+        expression: (double_quoted_string_literal_tail)))))
 
 ========================================================================
 test_string_interpolation_errors.php
@@ -16847,8 +16777,7 @@ function quux<T>(classname<T,> $x): classname<
     body: (compound_statement
       statements: (return_statement
         expression: (variable
-          expression: (variable)))))
-  declarations: (end_of_file))
+          expression: (variable))))))
 
 ========================================================================
 test_trait.php
@@ -16872,8 +16801,7 @@ trait T {
           specifier: (name)))
       elements: (require_clause
         name: (simple_type_specifier
-          specifier: (name)))))
-  declarations: (end_of_file))
+          specifier: (name))))))
 
 ========================================================================
 test_trivia.php
@@ -16916,8 +16844,7 @@ function foo(dict<int,Plain,> $x): dict<
       (fix_me)
       statements: (return_statement
         expression: (variable
-          expression: (variable)))))
-  declarations: (end_of_file))
+          expression: (variable))))))
 
 ========================================================================
 test_try_statement.php
@@ -16962,8 +16889,7 @@ function f(){
           body: (compound_statement
             statements: (expression_statement
               expression: (variable
-                expression: (variable))))))))
-  declarations: (end_of_file))
+                expression: (variable)))))))))
 
 ========================================================================
 test_tuple_type_keyword.php
@@ -16996,8 +16922,7 @@ class Foo {
               items: (literal
                 expression: (decimal_literal))
               items: (literal
-                expression: (single_quoted_string_literal))))))))
-  declarations: (end_of_file))
+                expression: (single_quoted_string_literal)))))))))
 
 ========================================================================
 test_type_alias.php
@@ -17050,8 +16975,7 @@ type T5<int, T> = T;
       parameters: (type_parameter
         name: (name)))
     type: (simple_type_specifier
-      specifier: (name)))
-  declarations: (end_of_file))
+      specifier: (name))))
 
 ========================================================================
 test_type_const.php
@@ -17093,8 +17017,7 @@ abstract class A {
       elements: (type_const_declaration
         name: (name)
         type_constraints: (type_constraint
-          type: (simple_type_specifier)))))
-  declarations: (end_of_file))
+          type: (simple_type_specifier))))))
 
 ========================================================================
 test_types_type_const.php
@@ -17116,8 +17039,7 @@ function f(self::name1::name3 $a){}
             right_type: (name))
           right_type: (name))
         name: (variable)))
-    body: (compound_statement))
-  declarations: (end_of_file))
+    body: (compound_statement)))
 
 ========================================================================
 test_using.php
@@ -17151,8 +17073,7 @@ async function f() {
               statements: (expression_statement
                 expression: (prefix_unary_expression
                   operand: (literal
-                    expression: (decimal_literal))))))))))
-  declarations: (end_of_file))
+                    expression: (decimal_literal)))))))))))
 
 ========================================================================
 test_using_bad.php
@@ -17262,8 +17183,7 @@ class TestVarrayDarrayExpression {
               members: (literal
                 expression: (boolean_literal))
               members: (literal
-                expression: (boolean_literal))))))))
-  declarations: (end_of_file))
+                expression: (boolean_literal)))))))))
 
 ========================================================================
 test_varray_darray_types.php
@@ -17294,8 +17214,7 @@ final class VarrayDarrayTypesTest {
           class_type: (name)
           argument_list: (type_arguments
             types: (varray_type_specifier
-              type: (simple_type_specifier)))))))
-  declarations: (end_of_file))
+              type: (simple_type_specifier))))))))
 
 ========================================================================
 test_visibility_modifier_errors.php
@@ -17367,8 +17286,7 @@ class C {
           type: (simple_type_specifier
             specifier: (name))
           name: (XHP_element_name)))
-      (single_line_comment)))
-  declarations: (end_of_file))
+      (single_line_comment))))
 
 ========================================================================
 test_xhp_lexing.php
@@ -17426,8 +17344,7 @@ trait Foo {
     body: (classish_body
       elements: (require_clause
         name: (simple_type_specifier
-          specifier: (XHP_class_name)))))
-  declarations: (end_of_file))
+          specifier: (XHP_class_name))))))
 
 ========================================================================
 this_in_static.php
@@ -17481,8 +17398,7 @@ trait U {
     body: (classish_body
       elements: (require_clause
         name: (simple_type_specifier
-          specifier: (name)))))
-  declarations: (end_of_file))
+          specifier: (name))))))
 
 ========================================================================
 type-const_multiple-as-bounds_experimental.php
@@ -17524,8 +17440,7 @@ abstract class A {
           type: (simple_type_specifier))
         type_constraints: (type_constraint
           type: (simple_type_specifier))
-        type_specifier: (simple_type_specifier))))
-  declarations: (end_of_file))
+        type_specifier: (simple_type_specifier)))))
 
 ========================================================================
 type-const_super-bound_experimental.php
@@ -17568,8 +17483,7 @@ abstract class BadWithoutExperimental {
         type_constraints: (type_constraint
           type: (simple_type_specifier))
         type_constraints: (type_constraint
-          type: (simple_type_specifier)))))
-  declarations: (end_of_file))
+          type: (simple_type_specifier))))))
 
 ========================================================================
 type-refinement_experimental.php
@@ -17639,8 +17553,7 @@ interface F {
               constraints: (context_constraint
                 ctx_list: (contexts
                   types: (simple_type_specifier
-                    specifier: (name))))))))))
-  declarations: (end_of_file))
+                    specifier: (name)))))))))))
 
 ========================================================================
 type_constant_attributes.php
@@ -17686,8 +17599,7 @@ abstract class C {
         type_specifier: (simple_type_specifier))
       elements: (type_const_declaration
         name: (name)
-        type_specifier: (simple_type_specifier))))
-  declarations: (end_of_file))
+        type_specifier: (simple_type_specifier)))))
 
 ========================================================================
 unset_as_expression.php
@@ -17757,5 +17669,4 @@ use const consts\x as a;
       name: (qualified_name
         parts: (name)
         parts: (name))
-      alias: (name)))
-  declarations: (end_of_file))
+      alias: (name))))

@@ -1437,6 +1437,10 @@
             "named": true
           },
           {
+            "type": "name",
+            "named": true
+          },
+          {
             "type": "property_declaration",
             "named": true
           },
@@ -1870,6 +1874,10 @@
         "types": [
           {
             "type": "_statement",
+            "named": true
+          },
+          {
+            "type": "name",
             "named": true
           }
         ]
@@ -2801,6 +2809,10 @@
             "named": true
           },
           {
+            "type": "name",
+            "named": true
+          },
+          {
             "type": "type_const_declaration",
             "named": true
           }
@@ -2976,6 +2988,10 @@
         "types": [
           {
             "type": "enumerator",
+            "named": true
+          },
+          {
+            "type": "name",
             "named": true
           }
         ]
@@ -4301,6 +4317,10 @@
           {
             "type": "match_statement_arm",
             "named": true
+          },
+          {
+            "type": "name",
+            "named": true
           }
         ]
       },
@@ -4603,6 +4623,10 @@
         "types": [
           {
             "type": "_declaration",
+            "named": true
+          },
+          {
+            "type": "name",
             "named": true
           }
         ]
@@ -5681,18 +5705,18 @@
     "fields": {
       "declarations": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "_declaration",
             "named": true
           },
           {
-            "type": "end_of_file",
+            "type": "markup_section",
             "named": true
           },
           {
-            "type": "markup_section",
+            "type": "name",
             "named": true
           }
         ]
@@ -5723,6 +5747,10 @@
           },
           {
             "type": "field_initializer",
+            "named": true
+          },
+          {
+            "type": "name",
             "named": true
           },
           {
@@ -5811,6 +5839,10 @@
           },
           {
             "type": "field_specifier",
+            "named": true
+          },
+          {
+            "type": "name",
             "named": true
           },
           {
@@ -6031,6 +6063,10 @@
           {
             "type": "_statement",
             "named": true
+          },
+          {
+            "type": "name",
+            "named": true
           }
         ]
       }
@@ -6054,6 +6090,10 @@
         "multiple": true,
         "required": false,
         "types": [
+          {
+            "type": "name",
+            "named": true
+          },
           {
             "type": "switch_section",
             "named": true
@@ -7951,10 +7991,6 @@
   {
     "type": "empty",
     "named": false
-  },
-  {
-    "type": "end_of_file",
-    "named": true
   },
   {
     "type": "endif",

@@ -30,8 +30,7 @@ function greet(string $name): string {
           expression: (double_quoted_string_literal_head)
           expression: (embedded_braced_expression
             expression: (variable expression: (variable)))
-          expression: (double_quoted_string_literal_tail)))))
-  declarations: (end_of_file))
+          expression: (double_quoted_string_literal_tail))))))
 ```
 
 ## Naming
@@ -58,7 +57,7 @@ run mapping-table`); CI checks that it is current.
 
 | hh kind | tree-sitter-hack node | Fields | Children without a field (fixed tokens) |
 | --- | --- | --- | --- |
-| `end_of_file` | `end_of_file` |  | `token` |
+| `end_of_file` | (none) | | hh ends every script with a zero-width `end_of_file` node; tree-sitter-hack leaves it out (see Differences). |
 | `script` | `script` | `declarations` |  |
 | `qualified_name` | `qualified_name` | `parts` |  |
 | `module_name` | `module_name` | `parts` |  |
@@ -269,7 +268,7 @@ run mapping-table`); CI checks that it is current.
 | `XHP_body` | `XHP_body` |
 | `XHP_comment` | `XHP_comment` |
 | `hashbang` | `hashbang` |
-| `end_of_file` | `end_of_file` |
+| `end_of_file` | (none): The token of the `end_of_file` node, which tree-sitter-hack leaves out. |
 
 | hh trivia kind | tree-sitter-hack node |
 | --- | --- |
@@ -285,6 +284,7 @@ run mapping-table`); CI checks that it is current.
 
 | Difference | |
 | --- | --- |
+| `end_of_file` | hh ends every script with a zero-width `end_of_file` node, which holds nothing. tree-sitter-hack leaves it out: a zero-width last child would make every ast-grep pattern that is a whole statement or declaration two nodes (ast-grep's `MultipleNode` error). The script still ends at the end of the file. |
 | `script` | Starts at the first comment of the file, where tree-sitter's root node starts; hh starts it at the first token. |
 | `context_const_declaration` | hh accepts an attribute before a context constant but drops it from its tree (as skipped tokens); tree-sitter-hack keeps it as an `old_attribute_specification` child without a field. |
 | comments | Comments are extras named after hh's trivia kinds (`single_line_comment`, `delimited_comment`, `fix_me`, `ignore_error`, `ignore`, `fall_through`); whitespace is not a node. |

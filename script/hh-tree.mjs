@@ -11,6 +11,7 @@
 //   leaf nodes named after their token kind; fixed-text tokens (keywords,
 //   punctuation) are anonymous and are not part of the mapped tree.
 // - Trivia is not part of the mapped tree; comments are tree-sitter extras.
+// - The zero-width end_of_file node is left out (script/naming.mjs).
 //
 // Every node gets the byte range of its tokens, without leading and trailing
 // trivia, except that the script starts at the first comment, where
@@ -55,6 +56,9 @@ export function mapTree(root) {
         if (VARIABLE_TOKENS.has(t.kind)) out.push({kind: RENAMED[t.kind] ?? t.kind, start, end, field, parent});
         return [start, end];
       }
+      case 'end_of_file':
+        // Left out by tree-sitter-hack (script/naming.mjs).
+        return visit(node.end_of_file_token, field, parent);
       default: {
         const spec = SCHEMA.kinds[node.kind];
         if (!spec) throw new Error(`unknown kind ${node.kind}`);

@@ -75,8 +75,7 @@ function test(): void {
                   expression: (variable))
                 name: (name)))
             name: (name))
-          type_args: (type_arguments)))))
-  declarations: (end_of_file))
+          type_args: (type_arguments))))))
 
 ========================================================================
 function_pointers/chained_class_get_with_targ.php
@@ -108,8 +107,7 @@ function test(): void {
             name: (name))
           type_args: (type_arguments
             types: (simple_type_specifier
-              specifier: (name)))))))
-  declarations: (end_of_file))
+              specifier: (name))))))))
 
 ========================================================================
 function_pointers/class_get_expr.php
@@ -141,8 +139,7 @@ function test(): void {
                   object: (variable
                     expression: (variable))
                   name: (name)))))
-          type_args: (type_arguments)))))
-  declarations: (end_of_file))
+          type_args: (type_arguments))))))
 
 ========================================================================
 function_pointers/class_get_expr_with_targ.php
@@ -176,8 +173,7 @@ function test(): void {
                   name: (name)))))
           type_args: (type_arguments
             types: (simple_type_specifier
-              specifier: (name)))))))
-  declarations: (end_of_file))
+              specifier: (name))))))))
 
 ========================================================================
 function_pointers/class_get_variable.php
@@ -204,8 +200,7 @@ function test(): void {
             object: (variable
               expression: (variable))
             name: (variable))
-          type_args: (type_arguments)))))
-  declarations: (end_of_file))
+          type_args: (type_arguments))))))
 
 ========================================================================
 function_pointers/class_meth_pointer.php
@@ -234,8 +229,7 @@ function test(): void {
             receiver: (scope_resolution_expression
               qualifier: (name)
               name: (name))
-            type_args: (type_arguments))))))
-  declarations: (end_of_file))
+            type_args: (type_arguments)))))))
 
 ========================================================================
 function_pointers/class_meth_pointer_with_targ.php
@@ -266,8 +260,7 @@ function test(): void {
               name: (name))
             type_args: (type_arguments
               types: (simple_type_specifier
-                specifier: (name))))))))
-  declarations: (end_of_file))
+                specifier: (name)))))))))
 
 ========================================================================
 function_pointers/class_static_variable.php
@@ -296,8 +289,7 @@ function test(): void {
             receiver: (scope_resolution_expression
               qualifier: (name)
               name: (variable))
-            type_args: (type_arguments))))))
-  declarations: (end_of_file))
+            type_args: (type_arguments)))))))
 
 ========================================================================
 function_pointers/class_static_variable_with_targ.php
@@ -328,8 +320,7 @@ function test(): void {
               name: (variable))
             type_args: (type_arguments
               types: (simple_type_specifier
-                specifier: (name))))))))
-  declarations: (end_of_file))
+                specifier: (name)))))))))
 
 ========================================================================
 function_pointers/double_function_pointer.php
@@ -365,8 +356,7 @@ function test(): void {
       statements: (expression_statement
         expression: (function_call_expression
           receiver: (name)
-          type_args: (type_arguments)))))
-  declarations: (end_of_file))
+          type_args: (type_arguments))))))
 
 ========================================================================
 function_pointers/function_call_with_targ.php
@@ -392,8 +382,7 @@ function test(): void {
           receiver: (name)
           type_args: (type_arguments
             types: (simple_type_specifier
-              specifier: (name)))))))
-  declarations: (end_of_file))
+              specifier: (name))))))))
 
 ========================================================================
 function_pointers/function_call_with_targs.php
@@ -425,8 +414,7 @@ function test(): void {
             types: (simple_type_specifier
               specifier: (name))
             types: (simple_type_specifier
-              specifier: (name)))))))
-  declarations: (end_of_file))
+              specifier: (name))))))))
 
 ========================================================================
 function_pointers/function_pointer_with_targ_with_attribute.php
@@ -459,8 +447,7 @@ function test(): void {
                   attributes: (constructor_call
                     type: (name)))
                 type: (simple_type_specifier
-                  specifier: (name)))))))))
-  declarations: (end_of_file))
+                  specifier: (name))))))))))
 
 ========================================================================
 function_pointers/inst_meth.php
@@ -487,8 +474,7 @@ function test(): void {
             object: (variable
               expression: (variable))
             name: (name))
-          type_args: (type_arguments)))))
-  declarations: (end_of_file))
+          type_args: (type_arguments))))))
 
 ========================================================================
 function_pointers/inst_meth_with_targ.php
@@ -517,8 +503,7 @@ function test(): void {
             name: (name))
           type_args: (type_arguments
             types: (simple_type_specifier
-              specifier: (name)))))))
-  declarations: (end_of_file))
+              specifier: (name))))))))
 
 ========================================================================
 function_pointers/named_function.php
@@ -545,8 +530,7 @@ function test(): void {
             expression: (variable))
           right_operand: (function_pointer_expression
             receiver: (name)
-            type_args: (type_arguments))))))
-  declarations: (end_of_file))
+            type_args: (type_arguments)))))))
 
 ========================================================================
 function_pointers/named_function_with_targ.php
@@ -575,8 +559,7 @@ function test(): void {
             receiver: (name)
             type_args: (type_arguments
               types: (simple_type_specifier
-                specifier: (name))))))))
-  declarations: (end_of_file))
+                specifier: (name)))))))))
 
 ========================================================================
 function_pointers/obj_get_expr.php
@@ -608,8 +591,7 @@ function test(): void {
                   object: (variable
                     expression: (variable))
                   name: (name)))))
-          type_args: (type_arguments)))))
-  declarations: (end_of_file))
+          type_args: (type_arguments))))))
 
 ========================================================================
 function_pointers/obj_get_expr_with_targ.php
@@ -643,8 +625,7 @@ function test(): void {
                   name: (name)))))
           type_args: (type_arguments
             types: (simple_type_specifier
-              specifier: (name)))))))
-  declarations: (end_of_file))
+              specifier: (name))))))))
 
 ========================================================================
 function_pointers/parenthesized_pointer.php
@@ -1233,8 +1214,7 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
           qualifier: (name)
           name: (name))
         type_args: (type_arguments
-          types: (simple_type_specifier)))))
-  declarations: (end_of_file))
+          types: (simple_type_specifier))))))
 
 ========================================================================
 function_pointers/static_class_static_variable.php
@@ -1261,8 +1241,7 @@ function test(): void {
             qualifier: (variable
               expression: (variable))
             name: (variable))
-          type_args: (type_arguments)))))
-  declarations: (end_of_file))
+          type_args: (type_arguments))))))
 
 ========================================================================
 function_pointers/static_class_static_variable_with_targ.php
@@ -1291,8 +1270,7 @@ function test(): void {
             name: (variable))
           type_args: (type_arguments
             types: (simple_type_specifier
-              specifier: (name)))))))
-  declarations: (end_of_file))
+              specifier: (name))))))))
 
 ========================================================================
 function_pointers/string_pointer.php

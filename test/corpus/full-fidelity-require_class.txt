@@ -19,8 +19,7 @@ trait T {
     body: (classish_body
       elements: (require_clause
         name: (simple_type_specifier
-          specifier: (name)))))
-  declarations: (end_of_file))
+          specifier: (name))))))
 
 ========================================================================
 require_class/requireclass_not_experimental_01.good.php
@@ -43,8 +42,7 @@ trait T {
     body: (classish_body
       elements: (require_clause
         name: (simple_type_specifier
-          specifier: (name)))))
-  declarations: (end_of_file))
+          specifier: (name))))))
 
 ========================================================================
 require_class/requirethis_01.good.php
@@ -73,5 +71,4 @@ trait T {
     body: (classish_body
       elements: (require_clause_constraint
         name: (simple_type_specifier
-          specifier: (name)))))
-  declarations: (end_of_file))
+          specifier: (name))))))

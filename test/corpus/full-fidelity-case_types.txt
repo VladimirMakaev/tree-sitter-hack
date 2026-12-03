@@ -156,8 +156,7 @@ case type CT5<+Tout, -Tin, T> = null;
       parameters: (type_parameter
         name: (name)))
     variants: (case_type_variant
-      type: (simple_type_specifier)))
-  declarations: (end_of_file))
+      type: (simple_type_specifier))))
 
 ========================================================================
 case_types/case_types_modules.php

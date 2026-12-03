@@ -39,8 +39,7 @@ function test(mixed $fields): void {
           right_operand: (shape_expression
             fields: (shape_splat_expression
               expression: (variable
-                expression: (variable))))))))
-  declarations: (end_of_file))
+                expression: (variable)))))))))
 
 ========================================================================
 shape_splat_expression/enabled.php
@@ -294,8 +293,7 @@ function test_punned_fields(mixed $first, mixed $middle, mixed $last): void {
               expression: (variable
                 expression: (variable)))
             fields: (variable
-              expression: (variable)))))))
-  declarations: (end_of_file))
+              expression: (variable))))))))
 
 ========================================================================
 shape_splat_expression/expression_feature_does_not_enable_type.php
@@ -326,8 +324,7 @@ type T = shape(...shape('x' => int));
           fields: (field_specifier
             name: (literal
               expression: (single_quoted_string_literal))
-            type: (simple_type_specifier))))))
-  declarations: (end_of_file))
+            type: (simple_type_specifier)))))))
 
 ========================================================================
 shape_splat_expression/missing_comma.php
@@ -397,8 +394,7 @@ function test(mixed $fields): void {
           right_operand: (shape_expression
             fields: (shape_splat_expression
               expression: (variable
-                expression: (variable))))))))
-  declarations: (end_of_file))
+                expression: (variable)))))))))
 
 ========================================================================
 shape_splat_expression/unexpected_eof.php

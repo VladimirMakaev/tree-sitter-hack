@@ -20,8 +20,7 @@ abstract enum class E: I extends F, G { abstract I A; }
     elements: (enum_class_enumerator
       type: (simple_type_specifier
         specifier: (name))
-      name: (name)))
-  declarations: (end_of_file))
+      name: (name))))
 
 ========================================================================
 abstract_type_constant_bounds
@@ -44,8 +43,7 @@ abstract class C { abstract const type T as I super J; }
             specifier: (name)))
         type_constraints: (type_constraint
           type: (simple_type_specifier
-            specifier: (name))))))
-  declarations: (end_of_file))
+            specifier: (name)))))))
 
 ========================================================================
 async_lambda
@@ -90,8 +88,7 @@ function f(): void { $g = async function(int $x): Awaitable<int> ==> $x; $h = as
               operand: (function_call_expression
                 receiver: (name)
                 argument_list: (variable
-                  expression: (variable)))))))))
-  declarations: (end_of_file))
+                  expression: (variable))))))))))
 
 ========================================================================
 case_type
@@ -109,8 +106,7 @@ case type CT = int | string;
     variants: (case_type_variant
       type: (simple_type_specifier))
     variants: (case_type_variant
-      type: (simple_type_specifier)))
-  declarations: (end_of_file))
+      type: (simple_type_specifier))))
 
 ========================================================================
 class_constant_attribute
@@ -135,8 +131,7 @@ class C { <<A>> const int X = 1; }
           name: (name)
           initializer: (simple_initializer
             value: (literal
-              expression: (decimal_literal)))))))
-  declarations: (end_of_file))
+              expression: (decimal_literal))))))))
 
 ========================================================================
 collection_literal_member_call
@@ -164,8 +159,7 @@ function f(): bool { return Set { 1 }->contains(1); }
                 expression: (decimal_literal)))
             name: (name))
           argument_list: (literal
-            expression: (decimal_literal))))))
-  declarations: (end_of_file))
+            expression: (decimal_literal)))))))
 
 ========================================================================
 context_trailing_comma
@@ -185,8 +179,7 @@ function f()[defaults,]: void {}
         types: (simple_type_specifier
           specifier: (name)))
       type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (end_of_file))
+    body: (compound_statement)))
 
 ========================================================================
 context_type_constant
@@ -211,8 +204,7 @@ abstract class C { public function f()[this::T::C]: void {} }
                 right_type: (name))
               right_type: (name)))
           type: (simple_type_specifier))
-        function_body: (compound_statement))))
-  declarations: (end_of_file))
+        function_body: (compound_statement)))))
 
 ========================================================================
 enum_class_type_constant
@@ -238,8 +230,7 @@ enum class E: I { const type T = int; I A = 1; }
       name: (name)
       initializer: (simple_initializer
         value: (literal
-          expression: (decimal_literal)))))
-  declarations: (end_of_file))
+          expression: (decimal_literal))))))
 
 ========================================================================
 enum_use
@@ -261,8 +252,7 @@ enum E: int { use F; A = 1; }
     enumerators: (enumerator
       name: (name)
       value: (literal
-        expression: (decimal_literal))))
-  declarations: (end_of_file))
+        expression: (decimal_literal)))))
 
 ========================================================================
 expression_tree
@@ -311,8 +301,7 @@ function f(): void { $x = 1; $e = Code`1 + ${$x}`; $g = Code`() ==> { return 1; 
               body: (compound_statement
                 statements: (return_statement
                   expression: (literal
-                    expression: (decimal_literal))))))))))
-  declarations: (end_of_file))
+                    expression: (decimal_literal)))))))))))
 
 ========================================================================
 hashbang
@@ -331,8 +320,7 @@ function f(): void {}
     declaration_header: (function_declaration_header
       name: (name)
       type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (end_of_file))
+    body: (compound_statement)))
 
 ========================================================================
 heredoc
@@ -378,8 +366,7 @@ EOT;
           left_operand: (variable
             expression: (variable))
           right_operand: (literal
-            expression: (nowdoc_string_literal))))))
-  declarations: (end_of_file))
+            expression: (nowdoc_string_literal)))))))
 
 ========================================================================
 internal_function
@@ -400,8 +387,7 @@ internal function f(): void {}
     declaration_header: (function_declaration_header
       name: (name)
       type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (end_of_file))
+    body: (compound_statement)))
 
 ========================================================================
 internal_method
@@ -425,8 +411,7 @@ class C { internal function f(): void {} }
         function_decl_header: (function_declaration_header
           name: (name)
           type: (simple_type_specifier))
-        function_body: (compound_statement))))
-  declarations: (end_of_file))
+        function_body: (compound_statement)))))
 
 ========================================================================
 keyword_method_name
@@ -453,8 +438,7 @@ function f(C $c): void { $c->async(); }
           receiver: (member_selection_expression
             object: (variable
               expression: (variable))
-            name: (name))))))
-  declarations: (end_of_file))
+            name: (name)))))))
 
 ========================================================================
 match
@@ -495,8 +479,7 @@ function f(mixed $x): void { match ($x) { _: int => echo 1; $y => {} } }
         arms: (match_statement_arm
           pattern: (variable_pattern
             variable: (variable))
-          body: (compound_statement)))))
-  declarations: (end_of_file))
+          body: (compound_statement))))))
 
 ========================================================================
 member_call_type_arguments
@@ -526,8 +509,7 @@ function f(C $x): void { $x->g<self::T>(); }
             name: (name))
           type_args: (type_arguments
             types: (type_constant
-              right_type: (name)))))))
-  declarations: (end_of_file))
+              right_type: (name))))))))
 
 ========================================================================
 module_declaration
@@ -543,8 +525,7 @@ new module foo.bar {}
   declarations: (module_declaration
     name: (module_name
       parts: (name)
-      parts: (name)))
-  declarations: (end_of_file))
+      parts: (name))))
 
 ========================================================================
 module_membership
@@ -566,8 +547,7 @@ function f(): void {}
     declaration_header: (function_declaration_header
       name: (name)
       type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (end_of_file))
+    body: (compound_statement)))
 
 ========================================================================
 module_newtype
@@ -586,8 +566,7 @@ module newtype T = int;
       parts: (name)))
   declarations: (alias_declaration
     name: (name)
-    type: (simple_type_specifier))
-  declarations: (end_of_file))
+    type: (simple_type_specifier)))
 
 ========================================================================
 named_parameter
@@ -610,8 +589,7 @@ function f(named bool $x = true): void {}
           value: (literal
             expression: (boolean_literal))))
       type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (end_of_file))
+    body: (compound_statement)))
 
 ========================================================================
 nameof
@@ -631,8 +609,7 @@ function f(): string { return nameof C; }
     body: (compound_statement
       statements: (return_statement
         expression: (nameof_expression
-          target: (name)))))
-  declarations: (end_of_file))
+          target: (name))))))
 
 ========================================================================
 newctx
@@ -660,8 +637,7 @@ newctx C as [write_props] = [defaults];
           specifier: (name))))
     context: (contexts
       types: (simple_type_specifier
-        specifier: (name))))
-  declarations: (end_of_file))
+        specifier: (name)))))
 
 ========================================================================
 nullsafe_pipe
@@ -692,8 +668,7 @@ function f(?int $y): void { $x = $y |?> g($$); }
               expression: (variable))
             right_operand: (function_call_expression
               receiver: (name)
-              argument_list: (pipe_variable)))))))
-  declarations: (end_of_file))
+              argument_list: (pipe_variable))))))))
 
 ========================================================================
 optional_tuple_element
@@ -712,8 +687,7 @@ type T = (int, optional string);
       types: (tuple_or_union_or_intersection_element_type_specifier
         type: (simple_type_specifier))
       types: (tuple_or_union_or_intersection_element_type_specifier
-        type: (simple_type_specifier))))
-  declarations: (end_of_file))
+        type: (simple_type_specifier)))))
 
 ========================================================================
 package_expression
@@ -737,8 +711,7 @@ function f(): void { invariant(package foo, 'x'); }
           argument_list: (package_expression
             name: (name))
           argument_list: (literal
-            expression: (single_quoted_string_literal))))))
-  declarations: (end_of_file))
+            expression: (single_quoted_string_literal)))))))
 
 ========================================================================
 polymorphic_anonymous_function
@@ -773,8 +746,7 @@ function f(): void { $g = function<T>(T $x): T { return $x; }; }
             body: (compound_statement
               statements: (return_statement
                 expression: (variable
-                  expression: (variable)))))))))
-  declarations: (end_of_file))
+                  expression: (variable))))))))))
 
 ========================================================================
 public_class
@@ -793,8 +765,7 @@ public class C {}
       parts: (name)))
   declarations: (classish_declaration
     name: (name)
-    body: (classish_body))
-  declarations: (end_of_file))
+    body: (classish_body)))
 
 ========================================================================
 readonly
@@ -826,8 +797,7 @@ class C { public readonly function f(readonly D $d): readonly D { return readonl
                 receiver: (member_selection_expression
                   object: (variable
                     expression: (variable))
-                  name: (name)))))))))
-  declarations: (end_of_file))
+                  name: (name))))))))))
 
 ========================================================================
 require_class
@@ -845,8 +815,7 @@ trait T { require class C; }
     body: (classish_body
       elements: (require_clause
         name: (simple_type_specifier
-          specifier: (name)))))
-  declarations: (end_of_file))
+          specifier: (name))))))
 
 ========================================================================
 require_this_as
@@ -864,8 +833,7 @@ trait T { require this as C; }
     body: (classish_body
       elements: (require_clause_constraint
         name: (simple_type_specifier
-          specifier: (name)))))
-  declarations: (end_of_file))
+          specifier: (name))))))
 
 ========================================================================
 shape_destructuring
@@ -916,8 +884,7 @@ function f(shape('x' => int, ?'y' => int) $s): void { shape('x' => $x, ?'y' => $
                 value: (variable
                   expression: (variable)))))
           right_operand: (variable
-            expression: (variable))))))
-  declarations: (end_of_file))
+            expression: (variable)))))))
 
 ========================================================================
 shape_splat
@@ -954,8 +921,7 @@ function f(shape('a' => int) $s): void { $t = shape(...$s, 'b' => 2); }
               name: (literal
                 expression: (single_quoted_string_literal))
               value: (literal
-                expression: (decimal_literal))))))))
-  declarations: (end_of_file))
+                expression: (decimal_literal)))))))))
 
 ========================================================================
 string_interpolation
@@ -1013,8 +979,7 @@ function f(string $y, vec<int> $v, C $c): void { $x = "a $y b {$v[0]} c $v[1] d 
             expression: (string_literal_body)
             expression: (embedded_braced_expression
               expression: (name))
-            expression: (double_quoted_string_literal_tail))))))
-  declarations: (end_of_file))
+            expression: (double_quoted_string_literal_tail)))))))
 
 ========================================================================
 type_refinement_parameter
@@ -1039,8 +1004,7 @@ function f(Box with { type T = int } $b): void {}
             type: (simple_type_specifier)))
         name: (variable))
       type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (end_of_file))
+    body: (compound_statement)))
 
 ========================================================================
 union_intersection_types
@@ -1082,8 +1046,7 @@ function f((A | B) $x, (C & D) $y): void {}
               specifier: (name))))
         name: (variable))
       type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (end_of_file))
+    body: (compound_statement)))
 
 ========================================================================
 variadic_generics
@@ -1114,8 +1077,7 @@ function f<T as (mixed...)>((function(T...): void) $g): void {}
           return_type: (simple_type_specifier))
         name: (variable))
       type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (end_of_file))
+    body: (compound_statement)))
 
 ========================================================================
 variadic_lambda_parameter
@@ -1147,8 +1109,7 @@ function f(): void { $g = ($a, ... (int) $b) ==> 1; }
                     type: (simple_type_specifier)))
                 name: (variable)))
             body: (literal
-              expression: (decimal_literal)))))))
-  declarations: (end_of_file))
+              expression: (decimal_literal))))))))
 
 ========================================================================
 vec_function_pointer
@@ -1182,8 +1143,7 @@ function f(vec<int> $x): void { $g = Vec\map($x, vec<>); }
               expression: (variable))
             argument_list: (function_pointer_expression
               receiver: (name)
-              type_args: (type_arguments)))))))
-  declarations: (end_of_file))
+              type_args: (type_arguments))))))))
 
 ========================================================================
 xhp
@@ -1228,8 +1188,7 @@ function f(): void { $x = <x:y a="b" {...$attrs} c={1}>text {$y} <!-- c --><z />
               open: (xhp_open
                 name: (XHP_element_name)))
             close: (xhp_close
-              name: (XHP_element_name)))))))
-  declarations: (end_of_file))
+              name: (XHP_element_name))))))))
 
 ========================================================================
 xhp_class_type_constant
@@ -1252,5 +1211,4 @@ function f(): :x:y::T { return :x:y::C; }
       statements: (return_statement
         expression: (scope_resolution_expression
           qualifier: (XHP_class_name)
-          name: (name)))))
-  declarations: (end_of_file))
+          name: (name))))))

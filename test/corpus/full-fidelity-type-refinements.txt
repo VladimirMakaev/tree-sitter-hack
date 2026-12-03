@@ -112,8 +112,7 @@ type AWithEmptyRefinement = A with {};
     name: (name)
     type: (type_refinement
       type: (simple_type_specifier
-        specifier: (name))))
-  declarations: (end_of_file))
+        specifier: (name)))))
 
 ========================================================================
 type-refinements/chained-with_bad.php
@@ -174,8 +173,7 @@ class G2<T2 as G<A with {}>> {}
               types: (type_refinement
                 type: (simple_type_specifier
                   specifier: (name))))))))
-    body: (classish_body))
-  declarations: (end_of_file))
+    body: (classish_body)))
 
 ========================================================================
 type-refinements/empty_fun.php
@@ -292,8 +290,7 @@ abstract class B extends A {
             name: (variable))
           type: (type_refinement
             type: (simple_type_specifier
-              specifier: (name)))))))
-  declarations: (end_of_file))
+              specifier: (name))))))))
 
 ========================================================================
 type-refinements/keyword-missing_bad.php
@@ -346,8 +343,7 @@ interface Box {
                     specifier: (name))
                   members: (type_in_refinement
                     name: (name)
-                    type: (simple_type_specifier))))))))))
-  declarations: (end_of_file))
+                    type: (simple_type_specifier)))))))))))
 
 ========================================================================
 type-refinements/refinement-duplicate-member.php
@@ -492,5 +488,4 @@ function nonsimple_attrs(:nonsimple-types $obj): bool {
           right_operand: (member_selection_expression
             object: (variable
               expression: (variable))
-            name: (XHP_class_name))))))
-  declarations: (end_of_file))
+            name: (XHP_class_name)))))))

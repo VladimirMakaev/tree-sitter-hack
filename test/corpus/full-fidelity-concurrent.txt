@@ -102,8 +102,7 @@ async function foo1(): Awaitable<void> {
                 operand: (function_call_expression
                   receiver: (name)
                   argument_list: (literal
-                    expression: (decimal_literal))))))))))
-  declarations: (end_of_file))
+                    expression: (decimal_literal)))))))))))
 
 ========================================================================
 concurrent/concurrent_nested_with_async_closure_1.php
@@ -150,8 +149,7 @@ async function f() {
           statements: (expression_statement
             expression: (prefix_unary_expression
               operand: (function_call_expression
-                receiver: (name))))))))
-  declarations: (end_of_file))
+                receiver: (name)))))))))
 
 ========================================================================
 concurrent/concurrent_nested_with_async_closure_2.php
@@ -189,8 +187,7 @@ async function f() {
           statements: (expression_statement
             expression: (prefix_unary_expression
               operand: (function_call_expression
-                receiver: (name))))))))
-  declarations: (end_of_file))
+                receiver: (name)))))))))
 
 ========================================================================
 concurrent/concurrent_reuse_lval_1.php
@@ -228,8 +225,7 @@ async function f() {
                 expression: (variable))
               right_operand: (prefix_unary_expression
                 operand: (function_call_expression
-                  receiver: (name)))))))))
-  declarations: (end_of_file))
+                  receiver: (name))))))))))
 
 ========================================================================
 concurrent/concurrent_reuse_lval_2.php
@@ -273,8 +269,7 @@ async function f() {
               operand: (function_call_expression
                 receiver: (name)
                 argument_list: (variable
-                  expression: (variable)))))))))
-  declarations: (end_of_file))
+                  expression: (variable))))))))))
 
 ========================================================================
 concurrent/concurrent_simple.php
@@ -313,8 +308,7 @@ async function foo(): Awaitable<void> {
           statements: (expression_statement
             expression: (prefix_unary_expression
               operand: (function_call_expression
-                receiver: (name))))))))
-  declarations: (end_of_file))
+                receiver: (name)))))))))
 
 ========================================================================
 concurrent/concurrent_with_other_await.php
@@ -362,8 +356,7 @@ async function foo1(): Awaitable<void> {
       statements: (expression_statement
         expression: (prefix_unary_expression
           operand: (function_call_expression
-            receiver: (name))))))
-  declarations: (end_of_file))
+            receiver: (name)))))))
 
 ========================================================================
 concurrent/error/concurrent_complex_lval.php

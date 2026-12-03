@@ -71,8 +71,7 @@ internal class ClassWithAttribute {
       attributes: (constructor_call
         type: (name)))
     name: (name)
-    body: (classish_body))
-  declarations: (end_of_file))
+    body: (classish_body)))
 
 ========================================================================
 modules/module_decl_bad1.php
@@ -174,8 +173,7 @@ new module Lol_Attributes {}
         argument_list: (literal
           expression: (single_quoted_string_literal))))
     name: (module_name
-      parts: (name)))
-  declarations: (end_of_file))
+      parts: (name))))
 
 ========================================================================
 modules/module_decl_good1.php
@@ -193,8 +191,7 @@ new module x.y.z {}
     name: (module_name
       parts: (name)
       parts: (name)
-      parts: (name)))
-  declarations: (end_of_file))
+      parts: (name))))
 
 ========================================================================
 modules/module_membership_decl_bad1.php
@@ -210,8 +207,7 @@ module Foo;
       name: (name)))
   declarations: (module_membership_declaration
     name: (module_name
-      parts: (name)))
-  declarations: (end_of_file))
+      parts: (name))))
 
 ========================================================================
 modules/module_membership_decl_bad2.php
@@ -257,8 +253,7 @@ module Foo;
       name: (name)))
   declarations: (module_membership_declaration
     name: (module_name
-      parts: (name)))
-  declarations: (end_of_file))
+      parts: (name))))
 
 ========================================================================
 modules/module_membership_decl_good1.php
@@ -276,5 +271,4 @@ module foo.bar.baz;
     name: (module_name
       parts: (name)
       parts: (name)
-      parts: (name)))
-  declarations: (end_of_file))
+      parts: (name))))

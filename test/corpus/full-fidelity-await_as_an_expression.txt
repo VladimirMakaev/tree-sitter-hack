@@ -127,8 +127,7 @@ async function foo(): Awaitable<void> {
                   receiver: (name)
                   argument_list: (prefix_unary_expression
                     operand: (function_call_expression
-                      receiver: (name)))))))))))
-  declarations: (end_of_file))
+                      receiver: (name))))))))))))
 
 ========================================================================
 await_as_an_expression/await_as_an_expression_simple.php

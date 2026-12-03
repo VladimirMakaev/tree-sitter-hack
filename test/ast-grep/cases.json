@@ -1,0 +1,174 @@
+[
+ {
+  "pattern": "$F($$$ARGS)",
+  "matches": [
+   "Vec\\map($this->items, $i ==> $i * 2)",
+   "C\\count($$)",
+   "log('too many', $n)",
+   "$b->count(1, 'x')",
+   "$b?->count(2, 'y')",
+   "$b->count(0, '')"
+  ]
+ },
+ {
+  "pattern": "$O->$M($$$)",
+  "matches": [
+   "$b->count(1, 'x')",
+   "$b->count(0, '')"
+  ]
+ },
+ {
+  "pattern": "$O?->$M($$$)",
+  "matches": [
+   "$b?->count(2, 'y')"
+  ]
+ },
+ {
+  "pattern": "class $C extends $P implements $I { $$$BODY }",
+  "matches": [
+   "class Base extends Parent implements I {"
+  ]
+ },
+ {
+  "pattern": "<<$$$A>>",
+  "matches": [
+   "<<Attr(1), Other>>"
+  ]
+ },
+ {
+  "pattern": "$X |> $Y",
+  "matches": [
+   "Vec\\map($this->items, $i ==> $i * 2) |> C\\count($$)"
+  ]
+ },
+ {
+  "pattern": "if ($COND) { $$$BODY }",
+  "matches": [
+   "if ($n > self::LIMIT) {"
+  ]
+ },
+ {
+  "pattern": "return $E;",
+  "matches": [
+   "return $n;",
+   "return $x + 1;"
+  ]
+ },
+ {
+  "pattern": "$A + $B",
+  "matches": [
+   "$x + 1"
+  ]
+ },
+ {
+  "pattern": "$L ==> $R",
+  "matches": [
+   "$i ==> $i * 2"
+  ]
+ },
+ {
+  "pattern": "self::$K",
+  "matches": [
+   "self::LIMIT"
+  ]
+ },
+ {
+  "pattern": "function $F($$$PARAMS): void { $$$BODY }",
+  "matches": [
+   "function main(Base $b, ?Color $c): void {"
+  ]
+ },
+ {
+  "pattern": "function $F(Base $B, $$$REST): $T { $$$ }",
+  "matches": [
+   "function main(Base $b, ?Color $c): void {"
+  ]
+ },
+ {
+  "pattern": "enum $E: string { $$$ }",
+  "matches": [
+   "enum Color: string {"
+  ]
+ },
+ {
+  "pattern": "shape($$$FIELDS)",
+  "matches": [
+   "shape('a' => 1, 'b' => $b->count(1, 'x'))"
+  ]
+ },
+ {
+  "pattern": "vec[$$$]",
+  "matches": [
+   "vec[]",
+   "vec[1, 2]"
+  ]
+ },
+ {
+  "pattern": "foreach ($C as $V) { $$$ }",
+  "matches": [
+   "foreach (vec[1, 2] as $v) {"
+  ]
+ },
+ {
+  "pattern": "$this->$P",
+  "matches": [
+   "$this->items"
+  ]
+ },
+ {
+  "pattern": "$$",
+  "matches": [
+   "$$"
+  ]
+ },
+ {
+  "pattern": "<<$$$A>> final class $C {}",
+  "matches": [
+   "<<Attr(1), Other>>"
+  ]
+ },
+ {
+  "pattern": "class $C { $$$ }",
+  "matches": []
+ },
+ {
+  "pattern": "throw $E;",
+  "matches": [
+   "throw $e;"
+  ]
+ },
+ {
+  "pattern": "Vec\\map($$$)",
+  "matches": [
+   "Vec\\map($this->items, $i ==> $i * 2)"
+  ]
+ },
+ {
+  "pattern": "\"value: $V\\n\"",
+  "matches": []
+ },
+ {
+  "pattern": "echo $$$;",
+  "matches": [
+   "echo \"value: $v\\n\";"
+  ]
+ },
+ {
+  "pattern": "$N > self::LIMIT",
+  "matches": [
+   "$n > self::LIMIT"
+  ]
+ },
+ {
+  "pattern": "function $F($$$A, ?$T $X): void { $$$ }",
+  "matches": [
+   "function main(Base $b, ?Color $c): void {"
+  ]
+ },
+ {
+  "pattern": "try { $$$ } catch ($T $E) { $$$ }",
+  "matches": [
+   "try {"
+  ]
+ }
+]

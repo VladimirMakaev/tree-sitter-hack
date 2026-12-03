@@ -32,5 +32,4 @@ abstract class GoodWithExperimental {
         name: (name)
         type_constraints: (type_constraint
           type: (simple_type_specifier))
-        type_specifier: (simple_type_specifier))))
-  declarations: (end_of_file))
+        type_specifier: (simple_type_specifier)))))

@@ -105,8 +105,7 @@ class ExactlyRxShallowIterator extends AtLeastRxShallowButImpureIterator {
             types: (type_constant
               right_type: (name)))
           type: (simple_type_specifier))
-        function_body: (compound_statement))))
-  declarations: (end_of_file))
+        function_body: (compound_statement)))))
 
 ========================================================================
 coeffects/ctx_const_no_bounds.php
@@ -169,8 +168,7 @@ class ImpureIteratorImpl extends ImpureIterator {
           types: (simple_type_specifier
             specifier: (name))
           types: (simple_type_specifier
-            specifier: (name))))))
-  declarations: (end_of_file))
+            specifier: (name)))))))
 
 ========================================================================
 coeffects/ctx_const_redeclared.php
@@ -243,8 +241,7 @@ class ImpureIterator extends Iterator {
               specifier: (name))))
         ctx_list: (contexts
           types: (simple_type_specifier
-            specifier: (name))))))
-  declarations: (end_of_file))
+            specifier: (name)))))))
 
 ========================================================================
 coeffects/ctx_list_anon.php
@@ -316,8 +313,7 @@ function anons_with_ctx_list(): void {
             body: (compound_statement
               statements: (return_statement
                 expression: (variable
-                  expression: (variable)))))))))
-  declarations: (end_of_file))
+                  expression: (variable))))))))))
 
 ========================================================================
 coeffects/effect_encapsulation.php
@@ -390,8 +386,7 @@ newctx U as [a] = [];
       ctx_list: (contexts
         types: (simple_type_specifier
           specifier: (name))))
-    context: (contexts))
-  declarations: (end_of_file))
+    context: (contexts)))
 
 ========================================================================
 coeffects/effect_encapsulation_parse_error.php

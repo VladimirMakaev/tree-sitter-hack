@@ -361,5 +361,4 @@ function foo(): void {
               items: (literal
                 expression: (decimal_literal))
               items: (literal
-                expression: (decimal_literal))))))))
-  declarations: (end_of_file))
+                expression: (decimal_literal)))))))))

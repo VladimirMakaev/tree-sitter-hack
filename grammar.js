@@ -134,7 +134,6 @@ export default grammar({
   word: $ => $.name,
 
   externals: $ => [
-    $.end_of_file,
     $.hashbang,
     $._dollar_dollar,
     $.double_quoted_string_literal,
@@ -151,6 +150,7 @@ export default grammar({
     $.XHP_comment,
     $._question_as,
     $._type_arguments_less_than,
+    $._metavariable,
     $._error_sentinel,
   ],
 
@@ -278,10 +278,11 @@ export default grammar({
     // ------------------------------------------------------------------
     // Script
 
+    // hh ends the script with a zero-width end_of_file node; tree-sitter-hack
+    // leaves it out (README.md: Differences).
     script: $ => seq(
       optional(field('declarations', $.markup_section)),
-      repeat(field('declarations', $._declaration)),
-      field('declarations', $.end_of_file),
+      repeat(field('declarations', choice($._declaration, $._metavariable_name))),
     ),
 
     markup_section: $ => choice(
@@ -300,7 +301,10 @@ export default grammar({
 
     name: _ => new RegExp(NAME),
 
-    _variable_token: _ => new RegExp('\\$' + NAME),
+    // A variable; also an ast-grep metavariable (`µX`), written with the
+    // expando character µ that ast-grep puts for `$` in patterns. Where a
+    // variable can appear, a name that starts with µ is read as a variable.
+    _variable_token: _ => token(prec(1, new RegExp('\\$' + NAME + '|\u00b5+' + NAME))),
 
     decimal_literal: _ => /[1-9][0-9]*|0/,
     // Hack reads 09 as an octal literal and reports the digit later.
@@ -378,6 +382,11 @@ export default grammar({
       $.module_membership_declaration,
       $._statement,
     ),
+
+    // An ast-grep metavariable that stands alone in a list where a lone name
+    // is not Hack: `class $C { $$$BODY }`. The scanner reads it only before
+    // the end of the list (`}`, `)`, `]`, `,` or the end of the pattern).
+    _metavariable_name: $ => alias($._metavariable, $.name),
 
     // At the top level, Hack reads `require ...;` as a directive.
     inclusion_directive: $ => prec.dynamic(1, seq(
@@ -468,7 +477,7 @@ export default grammar({
       optional(field('type', $.type_constraint)),
       '{',
       repeat(field('use_clauses', $.enum_use)),
-      repeat(field('enumerators', $.enumerator)),
+      repeat(field('enumerators', choice($.enumerator, $._metavariable_name))),
       '}',
     ),
 
@@ -498,7 +507,7 @@ export default grammar({
         field('extends_list', commaSep1Trailing($._type_specifier)),
       )),
       '{',
-      repeat(field('elements', choice($.enum_class_enumerator, $.type_const_declaration))),
+      repeat(field('elements', choice($.enum_class_enumerator, $.type_const_declaration, $._metavariable_name))),
       '}',
     ),
 
@@ -522,7 +531,7 @@ export default grammar({
 
     namespace_body: $ => seq(
       '{',
-      repeat(field('declarations', $._declaration)),
+      repeat(field('declarations', choice($._declaration, $._metavariable_name))),
       '}',
     ),
 
@@ -646,8 +655,16 @@ export default grammar({
     _context: $ => choice(
       $.simple_type_specifier,
       $.type_constant,
+      // `[$f::C]`: the context of a parameter.
+      alias($._parameter_context_constant, $.type_constant),
       $.function_ctx_type_specifier,
       $.generic_type_specifier,
+    ),
+
+    _parameter_context_constant: $ => seq(
+      field('left_type', alias($._variable_token, $.variable)),
+      field('separator', '::'),
+      field('right_type', $.name),
     ),
 
     function_ctx_type_specifier: $ => seq(
@@ -701,7 +718,7 @@ export default grammar({
 
     classish_body: $ => seq(
       '{',
-      repeat(field('elements', $._classish_element)),
+      repeat(field('elements', choice($._classish_element, $._metavariable_name))),
       '}',
     ),
 
@@ -907,7 +924,7 @@ export default grammar({
 
     compound_statement: $ => seq(
       '{',
-      repeat(field('statements', $._statement)),
+      repeat(field('statements', choice($._statement, $._metavariable_name))),
       '}',
     ),
 
@@ -1010,13 +1027,13 @@ export default grammar({
       field('expression', $._expression),
       ')',
       '{',
-      repeat(field('sections', $.switch_section)),
+      repeat(field('sections', choice($.switch_section, $._metavariable_name))),
       '}',
     ),
 
     switch_section: $ => prec.right(seq(
       repeat1(field('labels', choice($.case_label, $.default_label))),
-      repeat(field('statements', $._statement)),
+      repeat(field('statements', choice($._statement, $._metavariable_name))),
       optional(field('fallthrough', $.switch_fallthrough)),
     )),
 
@@ -1038,7 +1055,7 @@ export default grammar({
       field('expression', $._expression),
       ')',
       '{',
-      repeat(field('arms', $.match_statement_arm)),
+      repeat(field('arms', choice($.match_statement_arm, $._metavariable_name))),
       '}',
     )),
 
@@ -1739,6 +1756,7 @@ export default grammar({
         $.field_initializer,
         $.shape_splat_expression,
         $.variable,
+        $._metavariable_name,
         alias($._optional_shape_field, $.prefix_unary_expression),
       )))),
       optional(field('ellipsis', '...')),
@@ -1887,7 +1905,7 @@ export default grammar({
 
     type_constant: $ => seq(
       field('left_type', choice($.name, $.qualified_name, $.XHP_class_name, 'this', 'self', 'parent',
-        alias($._variable_token, $.variable), $.type_constant)),
+        $.type_constant)),
       field('separator', '::'),
       field('right_type', $.name),
     ),
@@ -2022,6 +2040,7 @@ export default grammar({
         $.field_specifier,
         $.absent_field_specifier,
         $.shape_splat_specifier,
+        $._metavariable_name,
       )))),
       optional(seq(
         optional(field('ellipsis_type', $._type_specifier)),

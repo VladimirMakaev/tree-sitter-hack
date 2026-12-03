@@ -40,8 +40,7 @@ if (package default) {
           receiver: (name)
           argument_list: (package_expression)
           argument_list: (literal
-            expression: (double_quoted_string_literal))))))
-  declarations: (end_of_file))
+            expression: (double_quoted_string_literal)))))))
 
 ========================================================================
 package/package_good.php
@@ -67,8 +66,7 @@ if (package foo) {
           argument_list: (package_expression
             name: (name))
           argument_list: (literal
-            expression: (double_quoted_string_literal))))))
-  declarations: (end_of_file))
+            expression: (double_quoted_string_literal)))))))
 
 ========================================================================
 package/require_package_good.php
@@ -112,5 +110,4 @@ function h(): void {}
     declaration_header: (function_declaration_header
       name: (name)
       type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (end_of_file))
+    body: (compound_statement)))

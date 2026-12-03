@@ -57,6 +57,10 @@ function buildTree(json) {
           leading: t.leading, trailing: t.trailing});
         return;
       }
+      case 'end_of_file':
+        // Left out by tree-sitter-hack; its token stays for comment placement.
+        visit(node.end_of_file_token, field, out);
+        return;
       default: {
         const spec = SCHEMA.kinds[node.kind];
         const entry = {kind: node.kind, field, children: [], named: true};

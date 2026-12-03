@@ -74,8 +74,7 @@ function test(): void {
           right_operand: (function_call_expression
             receiver: (qualified_name
               parts: (name)
-              parts: (name)))))))
-  declarations: (end_of_file))
+              parts: (name))))))))
 
 ========================================================================
 namespaces/reserved_namespace_token.php

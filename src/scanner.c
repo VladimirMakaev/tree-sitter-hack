@@ -3,7 +3,6 @@
 // Hack's lexer (hphp/hack/src/parser/core/lexer.rs) reads a few tokens with
 // rules that a context-free lexer cannot express; this scanner reads them:
 //
-// - the zero-width end-of-file token, which Hack keeps in the tree;
 // - a `#!` line at the start of the file;
 // - `$$` (the pipe variable), which is `$` followed by a variable in `$$x`;
 // - double-quoted strings and heredocs, split into head, body and tail
@@ -13,7 +12,9 @@
 // - `?as`, which is `?` followed by a name in `?asx`;
 // - `<` after a name in an expression, which starts type arguments when a
 //   valid type argument list follows (Hack's parser tries to read one) and is
-//   an operator otherwise.
+//   an operator otherwise;
+// - an ast-grep metavariable that stands alone where a lone name is not
+//   Hack (`$$$BODY` in a class body, after ast-grep rewrites `$` to `µ`).
 
 #include "tree_sitter/parser.h"
 
@@ -23,7 +24,6 @@
 #include <string.h>
 
 enum TokenType {
-  END_OF_FILE,
   HASHBANG,
   DOLLAR_DOLLAR,
   DQ_LITERAL,
@@ -40,6 +40,7 @@ enum TokenType {
   XHP_COMMENT,
   QUESTION_AS,
   TYPE_ARGUMENTS_LESS_THAN,
+  METAVARIABLE,
   ERROR_SENTINEL,
 };
 
@@ -503,10 +504,23 @@ bool tree_sitter_hack_external_scanner_scan(void *payload, TSLexer *lexer, const
 
   skip_whitespace(lexer);
 
-  if (valid_symbols[END_OF_FILE] && lexer->eof(lexer)) {
+  // An ast-grep metavariable (µ, µµ or µµµ and a name in capitals) followed
+  // by the end of its list: `}`, `)`, `]`, `,` or the end of the pattern.
+  if (valid_symbols[METAVARIABLE] && lexer->lookahead == 0xB5) {
+    while (lexer->lookahead == 0xB5) advance(lexer);
+    while ((lexer->lookahead >= 'A' && lexer->lookahead <= 'Z') || (lexer->lookahead >= '0' && lexer->lookahead <= '9') ||
+           lexer->lookahead == '_') {
+      advance(lexer);
+    }
+    if (is_name_char(lexer->lookahead)) return false;
     lexer->mark_end(lexer);
-    lexer->result_symbol = END_OF_FILE;
-    return true;
+    while (lexer->lookahead == ' ' || lexer->lookahead == '\t' || is_newline(lexer->lookahead)) advance(lexer);
+    int32_t c = lexer->lookahead;
+    if (lexer->eof(lexer) || c == '}' || c == ')' || c == ']' || c == ',') {
+      lexer->result_symbol = METAVARIABLE;
+      return true;
+    }
+    return false;
   }
 
   switch (lexer->lookahead) {

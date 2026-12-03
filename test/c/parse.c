@@ -34,9 +34,9 @@ int main(void) {
     TSNode root = ts_tree_root_node(tree);
     char *text = ts_node_string(root);
     printf("%s\n", text);
-    // markup_section, comment, 4 declarations, end_of_file
+    // markup_section, comment and 4 declarations
     int failed = ts_node_has_error(root) || strcmp(ts_node_type(root), "script") != 0 ||
-                 ts_node_named_child_count(root) != 7;
+                 ts_node_named_child_count(root) != 6;
     free(text);
     ts_tree_delete(tree);
     ts_parser_delete(parser);

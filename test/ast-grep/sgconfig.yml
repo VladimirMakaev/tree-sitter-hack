@@ -1,0 +1,8 @@
+# ast-grep configuration that registers tree-sitter-hack as a custom language.
+# `$` starts Hack variables, so metavariables are written with the expando
+# character µ in the parsed pattern (ast-grep rewrites `$X` to `µX`).
+customLanguages:
+  hack:
+    libraryPath: hack.so
+    extensions: [hack, hhi, php]
+    expandoChar: µ
