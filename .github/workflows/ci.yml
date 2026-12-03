@@ -1,0 +1,161 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{github.workflow}}-${{github.ref}}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  TREE_SITTER_VERSION: v0.27.2
+
+jobs:
+  generate:
+    name: Generated parser is up to date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: lts/*
+      - uses: tree-sitter/setup-action/cli@faab9a23fa6195da0f1cf868219cc1e89f238d3d # v2
+        with:
+          tree-sitter-ref: ${{env.TREE_SITTER_VERSION}}
+      - name: Regenerate the parser
+        run: tree-sitter generate
+      - name: Check that src/ is unchanged
+        run: git diff --exit-code -- src/
+      - name: Check that the versions agree
+        run: node script/check-versions.mjs
+      - name: Check the naming table in README.md
+        run: node script/mapping-table.mjs --check
+
+  test:
+    name: Tests and bindings (${{matrix.os}})
+    runs-on: ${{matrix.os}}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: lts/*
+      - uses: tree-sitter/setup-action/cli@faab9a23fa6195da0f1cf868219cc1e89f238d3d # v2
+        with:
+          tree-sitter-ref: ${{env.TREE_SITTER_VERSION}}
+      - name: Corpus, highlight and tag tests; Node, Rust, Python and Go bindings
+        uses: tree-sitter/parser-test-action@aba4a3de737f86f8ce83be38166a1ab521d4c960 # v2
+        with:
+          generate: false
+          test-rust: true
+          test-node: true
+          test-python: true
+          test-go: true
+      - name: Check the Python runtime version
+        shell: bash
+        run: python -c "from importlib.metadata import version; v = version('tree-sitter'); print('py-tree-sitter', v); assert v.startswith('0.27.'), v"
+      - name: Test the Swift binding
+        # With the runner's own Swift, which matches its macOS SDK.
+        if: runner.os == 'macOS'
+        run: |-
+          swift build --build-tests
+          swift test --skip-build
+      - name: Build the C library with CMake
+        shell: bash
+        run: |-
+          cmake -S . -B build/cmake -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/cmake --config Release
+      - name: Check out the tree-sitter runtime
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: tree-sitter/tree-sitter
+          ref: ${{env.TREE_SITTER_VERSION}}
+          path: .cache/tree-sitter
+          sparse-checkout: lib
+      - name: Parse with the C library and the tree-sitter runtime
+        shell: bash
+        run: |-
+          cmake -S test/c -B build/c-test -DTREE_SITTER_DIR="$PWD/.cache/tree-sitter"
+          cmake --build build/c-test --config Release
+          ctest --test-dir build/c-test -C Release --output-on-failure
+
+  crate:
+    name: Rust crate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2
+      - name: Package
+        run: |-
+          cargo package --locked
+          ls -l target/package/*.crate
+      - name: Test the packaged crate
+        run: |-
+          cd target/package/tree-sitter-hack-*/
+          cargo test --locked
+      - name: Publish (dry run)
+        run: cargo publish --dry-run --locked
+
+  compare:
+    name: Comparison with Hack's parser (hphp/hack/test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: lts/*
+      - name: Install dependencies and build the Node binding
+        run: npm install
+      - name: Cache suites
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: .cache/suites
+          key: suites-${{hashFiles('script/fetch-suites.sh')}}
+      - name: Fetch hphp/hack/test at the pinned hhvm commit
+        run: npm run suites:fetch
+      - name: Every input that hh accepts parses as hh parses it
+        # Expected trees from test/snapshots: hh_parse is not available here.
+        run: npm run compare -- --snapshots --suite hack-test --max-errors 100
+
+  generated:
+    name: Generated snippets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: lts/*
+      - name: Install dependencies and build the Node binding
+        run: npm install
+      - name: Parse generated snippets (type arguments or comparison, keywords as names)
+        run: npm run generated
+
+  ast-grep:
+    name: ast-grep patterns
+    runs-on: ubuntu-latest
+    env:
+      AST_GREP_VERSION: 0.51.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: lts/*
+      - uses: tree-sitter/setup-action/cli@faab9a23fa6195da0f1cf868219cc1e89f238d3d # v2
+        with:
+          tree-sitter-ref: ${{env.TREE_SITTER_VERSION}}
+      - name: Install ast-grep
+        run: npm install --global "@ast-grep/cli@$AST_GREP_VERSION"
+      - name: Build the grammar as a shared library
+        run: tree-sitter build --output test/ast-grep/hack.so
+      - name: Match the pattern fixtures
+        run: node test/ast-grep/run.mjs
