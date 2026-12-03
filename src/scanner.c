@@ -41,17 +41,32 @@ enum TokenType {
   QUESTION_AS,
   TYPE_ARGUMENTS_LESS_THAN,
   METAVARIABLE,
-  COLLECTION_VALUES,
-  COLLECTION_KEYS_AND_VALUES,
-  COLLECTION_ANY,
   EXPRESSION_TREE_OPEN,
   EXPRESSION_TREE_CLOSE,
   SPLICE_OPEN,
   SPLICE_CLOSE,
+  LOCAL_VARIABLE_TYPE_END,
   FOREACH_AS,
-  NEVER,
   ERROR_SENTINEL,
+  // CASE_INSENSITIVE below, in order.
+  CASE_INSENSITIVE_FIRST,
 };
+
+// Keywords that hh's lexer reads in any case (CASE_INSENSITIVE in grammar.js,
+// in the same order).
+static const char *const CASE_INSENSITIVE[] = {
+    "abstract", "as", "bool", "boolean", "break", "case", "catch", "class",
+    "clone", "const", "continue", "default", "do", "echo", "else", "empty",
+    "endif", "eval", "extends", "final", "finally", "for", "foreach", "function",
+    "global", "if", "implements", "include", "include_once", "inout", "instanceof", "insteadof",
+    "int", "integer", "interface", "isset", "list", "namespace", "new", "parent",
+    "print", "private", "protected", "public", "require", "require_once", "return", "self",
+    "static", "string", "switch", "throw", "trait", "try", "unset", "use",
+    "using", "var", "void", "while", "yield",
+};
+
+#define CASE_INSENSITIVE_COUNT (sizeof CASE_INSENSITIVE / sizeof CASE_INSENSITIVE[0])
+
 
 // The strings being read: a stack, since an embedded braced expression can
 // hold another string.
@@ -452,80 +467,42 @@ void tree_sitter_hack_external_scanner_deserialize(void *payload, const char *bu
   }
 }
 
-// Reads a name, keeping it in `word` in lower case if it fits (an empty
-// `word` otherwise). False if there is no name.
-static bool read_lower_name(TSLexer *lexer, char *word, unsigned size) {
-  unsigned n = 0;
-  bool fits = true;
-  if (!is_name_start(lexer->lookahead)) return false;
-  while (is_name_char(lexer->lookahead)) {
-    int32_t c = lexer->lookahead;
-    if (n + 1 >= size || c > 127) fits = false;
-    if (fits) word[n++] = (char)(c >= 'A' && c <= 'Z' ? c + 32 : c);
-    advance(lexer);
-  }
-  word[fits ? n : 0] = 0;
-  return true;
-}
+// Keywords of CASE_INSENSITIVE that are not reserved: elsewhere hh reads them
+// as names.
+static const char *const NOT_RESERVED[] = {"bool", "boolean", "int", "integer", "parent", "self", "string", "void"};
 
-// Before the name of a collection literal: a zero-width token for the kind of
-// its initializers, if the name is `Map` or `ImmMap` (keys and values) or
-// `Vector`, `ImmVector`, `Set`, `ImmSet` or `Pair` (values), in any case,
-// alone or after `HH\` or `\HH\`, and `{` (after type arguments) follows.
-// Hack rejects collection initializers of any other class.
-static bool scan_collection_name(TSLexer *lexer, bool in_expression_tree) {
-  lexer->mark_end(lexer);
+// A keyword of CASE_INSENSITIVE spelled with an uppercase letter: `Class`,
+// `INT`, `$a::CLASS`. A reserved keyword is read as the keyword even where it
+// cannot appear, so `class Namespace {}` is an error, as in hh.
+static bool scan_case_insensitive_keyword(TSLexer *lexer, const bool *valid_symbols) {
   char word[16];
-  bool leading_backslash = lexer->lookahead == '\\';
-  if (leading_backslash) advance(lexer);
-  if (!read_lower_name(lexer, word, sizeof word)) return false;
-  if (lexer->lookahead == '\\') {
-    if (strcmp(word, "hh") != 0) return false;
+  unsigned n = 0;
+  bool upper = false;
+  while ((lexer->lookahead >= 'a' && lexer->lookahead <= 'z') || (lexer->lookahead >= 'A' && lexer->lookahead <= 'Z') ||
+         lexer->lookahead == '_') {
+    if (n + 1 >= sizeof word) return false;
+    int32_t c = lexer->lookahead;
+    if (c >= 'A' && c <= 'Z') {
+      upper = true;
+      c += 'a' - 'A';
+    }
+    word[n++] = (char)c;
     advance(lexer);
-    if (!read_lower_name(lexer, word, sizeof word)) return false;
-  } else if (leading_backslash) {
-    return false;
   }
-  if (lexer->lookahead == '\\') return false;
-  enum TokenType kind;
-  if (strcmp(word, "vec") == 0 || strcmp(word, "dict") == 0 || strcmp(word, "keyset") == 0) {
-    return false;
-  } else if (in_expression_tree) {
-    // Keywords that a block follows.
-    static const char *const keywords[] = {"async", "concurrent", "do", "else", "finally", "try"};
-    for (unsigned i = 0; i < sizeof keywords / sizeof keywords[0]; i++) {
-      if (strcmp(word, keywords[i]) == 0) return false;
+  word[n] = 0;
+  if (!upper || n == 0 || is_name_char(lexer->lookahead)) return false;
+  for (unsigned i = 0; i < CASE_INSENSITIVE_COUNT; i++) {
+    if (strcmp(word, CASE_INSENSITIVE[i]) != 0) continue;
+    bool reserved = true;
+    for (unsigned j = 0; j < sizeof NOT_RESERVED / sizeof NOT_RESERVED[0]; j++) {
+      if (strcmp(word, NOT_RESERVED[j]) == 0) reserved = false;
     }
-    kind = COLLECTION_ANY;
-  } else if (strcmp(word, "map") == 0 || strcmp(word, "immmap") == 0) {
-    kind = COLLECTION_KEYS_AND_VALUES;
-  } else if (strcmp(word, "vector") == 0 || strcmp(word, "immvector") == 0 || strcmp(word, "set") == 0 ||
-             strcmp(word, "immset") == 0 || strcmp(word, "pair") == 0) {
-    kind = COLLECTION_VALUES;
-  } else {
-    return false;
+    if (!valid_symbols[CASE_INSENSITIVE_FIRST + i] && !reserved) return false;
+    lexer->mark_end(lexer);
+    lexer->result_symbol = CASE_INSENSITIVE_FIRST + i;
+    return true;
   }
-  skip_trivia(lexer);
-  if (lexer->lookahead == '<') {
-    unsigned depth = 0;
-    for (unsigned i = 0; i < MAX_TYPE_LOOKAHEAD && !lexer->eof(lexer); i++) {
-      int32_t c = lexer->lookahead;
-      if (c == ';' || c == '{' || c == '}') return false;
-      advance(lexer);
-      if (c == '<') {
-        depth++;
-      } else if (c == '=' && lexer->lookahead == '>') {
-        advance(lexer); // => in a shape
-      } else if (c == '>' && --depth == 0) {
-        break;
-      }
-    }
-    if (depth != 0) return false;
-    skip_trivia(lexer);
-  }
-  if (lexer->lookahead != '{') return false;
-  lexer->result_symbol = kind;
-  return true;
+  return false;
 }
 
 bool tree_sitter_hack_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
@@ -533,6 +510,21 @@ bool tree_sitter_hack_external_scanner_scan(void *payload, TSLexer *lexer, const
 
   // Error recovery: let the internal lexer read.
   if (valid_symbols[ERROR_SENTINEL]) return false;
+
+  // Before a variable, the end of an expression statement (`int $x = 1;`),
+  // zero-width where the expression ends. The whitespace is skipped, so the
+  // token starts after it, and tree-sitter moves its start back to its end.
+  if (valid_symbols[LOCAL_VARIABLE_TYPE_END]) {
+    lexer->mark_end(lexer);
+    skip_whitespace(lexer);
+    if (lexer->lookahead == '$') {
+      advance(lexer);
+      if (!is_name_start(lexer->lookahead)) return false;
+      lexer->result_symbol = LOCAL_VARIABLE_TYPE_END;
+      return true;
+    }
+    // Not before a variable: the other tokens follow the whitespace.
+  }
 
   // Inside a string, after an embedded expression.
   if ((valid_symbols[STRING_BODY] || valid_symbols[DQ_TAIL] || valid_symbols[HEREDOC_TAIL]) &&
@@ -614,9 +606,9 @@ bool tree_sitter_hack_external_scanner_scan(void *payload, TSLexer *lexer, const
   }
 
   // The `as` of a foreach wherever the collection can end there.
-  if (valid_symbols[FOREACH_AS] && lexer->lookahead == 'a') {
+  if (valid_symbols[FOREACH_AS] && (lexer->lookahead == 'a' || lexer->lookahead == 'A')) {
     advance(lexer);
-    if (lexer->lookahead != 's') return false;
+    if (lexer->lookahead != 's' && lexer->lookahead != 'S') return false;
     advance(lexer);
     if (is_name_char(lexer->lookahead)) return false;
     lexer->mark_end(lexer);
@@ -624,15 +616,8 @@ bool tree_sitter_hack_external_scanner_scan(void *payload, TSLexer *lexer, const
     return true;
   }
 
-  if ((valid_symbols[COLLECTION_VALUES] || valid_symbols[COLLECTION_KEYS_AND_VALUES] ||
-       valid_symbols[COLLECTION_ANY]) &&
-      (lexer->lookahead == '\\' || (is_name_start(lexer->lookahead) && lexer->lookahead != 0xB5))) {
-    if (in_expression_tree(scanner)) {
-      if (!valid_symbols[COLLECTION_ANY]) return false;
-    } else if (!valid_symbols[COLLECTION_VALUES] && !valid_symbols[COLLECTION_KEYS_AND_VALUES]) {
-      return false;
-    }
-    return scan_collection_name(lexer, in_expression_tree(scanner));
+  if ((lexer->lookahead >= 'a' && lexer->lookahead <= 'z') || (lexer->lookahead >= 'A' && lexer->lookahead <= 'Z')) {
+    return scan_case_insensitive_keyword(lexer, valid_symbols);
   }
 
   // The `}` that closes a splice.
@@ -689,8 +674,8 @@ bool tree_sitter_hack_external_scanner_scan(void *payload, TSLexer *lexer, const
       if (!valid_symbols[DOLLAR_DOLLAR] && !valid_symbols[SPLICE_OPEN]) return false;
       advance(lexer);
       if (lexer->lookahead == '{') {
-        // `${`: a splice, only in an expression tree.
-        if (!valid_symbols[SPLICE_OPEN] || !in_expression_tree(scanner) || !push_nesting(scanner, false)) {
+        // `${`: a splice (hh's checks allow it only in an expression tree).
+        if (!valid_symbols[SPLICE_OPEN] || !push_nesting(scanner, false)) {
           return false;
         }
         advance(lexer);

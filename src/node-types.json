@@ -250,34 +250,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -406,6 +378,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -440,10 +416,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -552,79 +524,7 @@
         "required": true,
         "types": [
           {
-            "type": "attributized_specifier",
-            "named": true
-          },
-          {
-            "type": "class_ptr_type_specifier",
-            "named": true
-          },
-          {
-            "type": "classname_type_specifier",
-            "named": true
-          },
-          {
-            "type": "closure_type_specifier",
-            "named": true
-          },
-          {
-            "type": "darray_type_specifier",
-            "named": true
-          },
-          {
-            "type": "dictionary_type_specifier",
-            "named": true
-          },
-          {
-            "type": "generic_type_specifier",
-            "named": true
-          },
-          {
-            "type": "intersection_type_specifier",
-            "named": true
-          },
-          {
-            "type": "keyset_type_specifier",
-            "named": true
-          },
-          {
-            "type": "like_type_specifier",
-            "named": true
-          },
-          {
-            "type": "nullable_type_specifier",
-            "named": true
-          },
-          {
-            "type": "shape_type_specifier",
-            "named": true
-          },
-          {
-            "type": "simple_type_specifier",
-            "named": true
-          },
-          {
-            "type": "tuple_type_explicit_specifier",
-            "named": true
-          },
-          {
-            "type": "tuple_type_specifier",
-            "named": true
-          },
-          {
-            "type": "type_refinement",
-            "named": true
-          },
-          {
-            "type": "union_type_specifier",
-            "named": true
-          },
-          {
-            "type": "varray_type_specifier",
-            "named": true
-          },
-          {
-            "type": "vector_type_specifier",
+            "type": "_type_specifier",
             "named": true
           }
         ]
@@ -756,34 +656,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -912,6 +784,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -946,10 +822,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -1055,34 +927,6 @@
         "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
           {
             "type": "XHP_category_name",
             "named": true
@@ -1254,10 +1098,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -1460,34 +1300,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_category_name",
             "named": true
           },
@@ -1660,10 +1472,6 @@
             "named": true
           },
           {
-            "type": "unset",
-            "named": false
-          },
-          {
             "type": "variable",
             "named": true
           },
@@ -1699,34 +1507,6 @@
         "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -1856,6 +1636,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -1890,10 +1674,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -1933,34 +1713,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -2089,6 +1841,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -2123,10 +1879,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -2253,34 +2005,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -2409,6 +2133,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -2443,10 +2171,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -2554,6 +2278,16 @@
     "type": "class_alias_declaration",
     "named": true,
     "fields": {
+      "attribute": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "old_attribute_specification",
+            "named": true
+          }
+        ]
+      },
       "keyword": {
         "multiple": false,
         "required": true,
@@ -2565,6 +2299,20 @@
           {
             "type": "interface",
             "named": false
+          },
+          {
+            "type": "trait",
+            "named": false
+          }
+        ]
+      },
+      "modifiers": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "list",
+            "named": true
           }
         ]
       },
@@ -2767,324 +2515,12 @@
         "required": true,
         "types": [
           {
-            "type": "FALSE",
-            "named": false
-          },
-          {
-            "type": "FALSe",
-            "named": false
-          },
-          {
-            "type": "FALsE",
-            "named": false
-          },
-          {
-            "type": "FALse",
-            "named": false
-          },
-          {
-            "type": "FAlSE",
-            "named": false
-          },
-          {
-            "type": "FAlSe",
-            "named": false
-          },
-          {
-            "type": "FAlsE",
-            "named": false
-          },
-          {
-            "type": "FAlse",
-            "named": false
-          },
-          {
-            "type": "FaLSE",
-            "named": false
-          },
-          {
-            "type": "FaLSe",
-            "named": false
-          },
-          {
-            "type": "FaLsE",
-            "named": false
-          },
-          {
-            "type": "FaLse",
-            "named": false
-          },
-          {
-            "type": "FalSE",
-            "named": false
-          },
-          {
-            "type": "FalSe",
-            "named": false
-          },
-          {
-            "type": "FalsE",
-            "named": false
-          },
-          {
-            "type": "False",
-            "named": false
-          },
-          {
-            "type": "NULL",
-            "named": false
-          },
-          {
-            "type": "NULl",
-            "named": false
-          },
-          {
-            "type": "NUlL",
-            "named": false
-          },
-          {
-            "type": "NUll",
-            "named": false
-          },
-          {
-            "type": "NuLL",
-            "named": false
-          },
-          {
-            "type": "NuLl",
-            "named": false
-          },
-          {
-            "type": "NulL",
-            "named": false
-          },
-          {
-            "type": "Null",
-            "named": false
-          },
-          {
-            "type": "TRUE",
-            "named": false
-          },
-          {
-            "type": "TRUe",
-            "named": false
-          },
-          {
-            "type": "TRuE",
-            "named": false
-          },
-          {
-            "type": "TRue",
-            "named": false
-          },
-          {
-            "type": "TrUE",
-            "named": false
-          },
-          {
-            "type": "TrUe",
-            "named": false
-          },
-          {
-            "type": "TruE",
-            "named": false
-          },
-          {
-            "type": "True",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
           {
-            "type": "arraykey",
-            "named": false
-          },
-          {
-            "type": "bool",
-            "named": false
-          },
-          {
-            "type": "darray",
-            "named": false
-          },
-          {
-            "type": "fALSE",
-            "named": false
-          },
-          {
-            "type": "fALSe",
-            "named": false
-          },
-          {
-            "type": "fALsE",
-            "named": false
-          },
-          {
-            "type": "fALse",
-            "named": false
-          },
-          {
-            "type": "fAlSE",
-            "named": false
-          },
-          {
-            "type": "fAlSe",
-            "named": false
-          },
-          {
-            "type": "fAlsE",
-            "named": false
-          },
-          {
-            "type": "fAlse",
-            "named": false
-          },
-          {
-            "type": "faLSE",
-            "named": false
-          },
-          {
-            "type": "faLSe",
-            "named": false
-          },
-          {
-            "type": "faLsE",
-            "named": false
-          },
-          {
-            "type": "faLse",
-            "named": false
-          },
-          {
-            "type": "falSE",
-            "named": false
-          },
-          {
-            "type": "falSe",
-            "named": false
-          },
-          {
-            "type": "falsE",
-            "named": false
-          },
-          {
-            "type": "false",
-            "named": false
-          },
-          {
-            "type": "float",
-            "named": false
-          },
-          {
-            "type": "int",
-            "named": false
-          },
-          {
-            "type": "mixed",
-            "named": false
-          },
-          {
-            "type": "nULL",
-            "named": false
-          },
-          {
-            "type": "nULl",
-            "named": false
-          },
-          {
-            "type": "nUlL",
-            "named": false
-          },
-          {
-            "type": "nUll",
-            "named": false
-          },
-          {
             "type": "name",
             "named": true
-          },
-          {
-            "type": "noreturn",
-            "named": false
-          },
-          {
-            "type": "nuLL",
-            "named": false
-          },
-          {
-            "type": "nuLl",
-            "named": false
-          },
-          {
-            "type": "nulL",
-            "named": false
-          },
-          {
-            "type": "null",
-            "named": false
-          },
-          {
-            "type": "num",
-            "named": false
-          },
-          {
-            "type": "parent",
-            "named": false
-          },
-          {
-            "type": "resource",
-            "named": false
-          },
-          {
-            "type": "self",
-            "named": false
-          },
-          {
-            "type": "tRUE",
-            "named": false
-          },
-          {
-            "type": "tRUe",
-            "named": false
-          },
-          {
-            "type": "tRuE",
-            "named": false
-          },
-          {
-            "type": "tRue",
-            "named": false
-          },
-          {
-            "type": "this",
-            "named": false
-          },
-          {
-            "type": "trUE",
-            "named": false
-          },
-          {
-            "type": "trUe",
-            "named": false
-          },
-          {
-            "type": "truE",
-            "named": false
-          },
-          {
-            "type": "true",
-            "named": false
-          },
-          {
-            "type": "varray",
-            "named": false
-          },
-          {
-            "type": "void",
-            "named": false
           }
         ]
       },
@@ -3141,7 +2577,7 @@
     "named": true,
     "fields": {
       "call_convention": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -3171,7 +2607,7 @@
         ]
       },
       "named": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -3181,7 +2617,7 @@
         ]
       },
       "optional": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -3201,7 +2637,7 @@
         ]
       },
       "readonly": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -3343,7 +2779,7 @@
         "required": true,
         "types": [
           {
-            "type": "compound_statement",
+            "type": "_statement",
             "named": true
           }
         ]
@@ -3358,34 +2794,6 @@
         "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -3515,6 +2923,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -3549,10 +2961,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -3581,34 +2989,6 @@
         "required": false,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -3737,6 +3117,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -3771,10 +3155,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -3803,34 +3183,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -3959,6 +3311,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -3993,10 +3349,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -4117,7 +3469,23 @@
             "named": true
           },
           {
+            "type": "empty",
+            "named": false
+          },
+          {
             "type": "generic_type_specifier",
+            "named": true
+          },
+          {
+            "type": "isset_expression",
+            "named": true
+          },
+          {
+            "type": "list_expression",
+            "named": true
+          },
+          {
+            "type": "literal",
             "named": true
           },
           {
@@ -4127,6 +3495,10 @@
           {
             "type": "name",
             "named": true
+          },
+          {
+            "type": "namespace",
+            "named": false
           },
           {
             "type": "parent",
@@ -4161,6 +3533,10 @@
             "named": false
           },
           {
+            "type": "shape_expression",
+            "named": true
+          },
+          {
             "type": "simple_type_specifier",
             "named": true
           },
@@ -4170,6 +3546,10 @@
           },
           {
             "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_expression",
             "named": true
           },
           {
@@ -4514,34 +3894,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -4670,6 +4022,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -4704,10 +4060,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -4799,34 +4151,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -4955,6 +4279,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -4989,10 +4317,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -5043,34 +4367,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -5199,6 +4495,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -5233,10 +4533,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -5265,34 +4561,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -5421,6 +4689,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -5455,10 +4727,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -5509,34 +4777,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -5665,6 +4905,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -5699,10 +4943,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -5908,6 +5148,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "old_attribute_specification",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -5928,916 +5178,6 @@
         "multiple": false,
         "required": false,
         "types": [
-          {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
-            "type": "XHP_class_name",
-            "named": true
-          },
-          {
-            "type": "anonymous_function",
-            "named": true
-          },
-          {
-            "type": "as_expression",
-            "named": true
-          },
-          {
-            "type": "awaitable_creation_expression",
-            "named": true
-          },
-          {
-            "type": "binary_expression",
-            "named": true
-          },
-          {
-            "type": "cast_expression",
-            "named": true
-          },
-          {
-            "type": "collection_literal_expression",
-            "named": true
-          },
-          {
-            "type": "conditional_expression",
-            "named": true
-          },
-          {
-            "type": "darray_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "dictionary_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "empty",
-            "named": false
-          },
-          {
-            "type": "enum_class_label",
-            "named": true
-          },
-          {
-            "type": "et_splice_expression",
-            "named": true
-          },
-          {
-            "type": "eval_expression",
-            "named": true
-          },
-          {
-            "type": "function_call_expression",
-            "named": true
-          },
-          {
-            "type": "function_pointer_expression",
-            "named": true
-          },
-          {
-            "type": "inclusion_expression",
-            "named": true
-          },
-          {
-            "type": "is_expression",
-            "named": true
-          },
-          {
-            "type": "isset_expression",
-            "named": true
-          },
-          {
-            "type": "keyset_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "lambda_expression",
-            "named": true
-          },
-          {
-            "type": "list_expression",
-            "named": true
-          },
-          {
-            "type": "literal",
-            "named": true
-          },
-          {
-            "type": "member_selection_expression",
-            "named": true
-          },
-          {
-            "type": "name",
-            "named": true
-          },
-          {
-            "type": "nameof_expression",
-            "named": true
-          },
-          {
-            "type": "namespace",
-            "named": false
-          },
-          {
-            "type": "nullable_as_expression",
-            "named": true
-          },
-          {
-            "type": "object_creation_expression",
-            "named": true
-          },
-          {
-            "type": "package_expression",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "pipe_variable",
-            "named": true
-          },
-          {
-            "type": "prefix_unary_expression",
-            "named": true
-          },
-          {
-            "type": "prefixed_code",
-            "named": true
-          },
-          {
-            "type": "prefixed_string",
-            "named": true
-          },
-          {
-            "type": "qualified_name",
-            "named": true
-          },
-          {
-            "type": "safe_member_selection_expression",
-            "named": true
-          },
-          {
-            "type": "scope_resolution_expression",
-            "named": true
-          },
-          {
-            "type": "shape_expression",
-            "named": true
-          },
-          {
-            "type": "subscript_expression",
-            "named": true
-          },
-          {
-            "type": "tuple_expression",
-            "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
-          },
-          {
-            "type": "variable",
-            "named": true
-          },
-          {
-            "type": "varray_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "vector_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "xhp_expression",
-            "named": true
-          },
-          {
-            "type": "yield_expression",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "enum_declaration",
-    "named": true,
-    "fields": {
-      "attribute_spec": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "old_attribute_specification",
-            "named": true
-          }
-        ]
-      },
-      "base": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "_type_specifier",
-            "named": true
-          }
-        ]
-      },
-      "enumerators": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "list",
-            "named": true
-          }
-        ]
-      },
-      "modifiers": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "list",
-            "named": true
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "name",
-            "named": true
-          }
-        ]
-      },
-      "type": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "type_constraint",
-            "named": true
-          }
-        ]
-      },
-      "use_clauses": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "list",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "enum_use",
-    "named": true,
-    "fields": {
-      "names": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "list",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "enumerator",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "class",
-            "named": false
-          },
-          {
-            "type": "name",
-            "named": true
-          }
-        ]
-      },
-      "value": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "binary_expression",
-            "named": true
-          },
-          {
-            "type": "collection_literal_expression",
-            "named": true
-          },
-          {
-            "type": "conditional_expression",
-            "named": true
-          },
-          {
-            "type": "darray_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "dictionary_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "function_call_expression",
-            "named": true
-          },
-          {
-            "type": "keyset_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "literal",
-            "named": true
-          },
-          {
-            "type": "name",
-            "named": true
-          },
-          {
-            "type": "nameof_expression",
-            "named": true
-          },
-          {
-            "type": "object_creation_expression",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "prefix_unary_expression",
-            "named": true
-          },
-          {
-            "type": "prefixed_string",
-            "named": true
-          },
-          {
-            "type": "qualified_name",
-            "named": true
-          },
-          {
-            "type": "scope_resolution_expression",
-            "named": true
-          },
-          {
-            "type": "shape_expression",
-            "named": true
-          },
-          {
-            "type": "tuple_expression",
-            "named": true
-          },
-          {
-            "type": "varray_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "vector_intrinsic_expression",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "et_splice_expression",
-    "named": true,
-    "fields": {
-      "expression": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
-            "type": "XHP_class_name",
-            "named": true
-          },
-          {
-            "type": "anonymous_function",
-            "named": true
-          },
-          {
-            "type": "as_expression",
-            "named": true
-          },
-          {
-            "type": "awaitable_creation_expression",
-            "named": true
-          },
-          {
-            "type": "binary_expression",
-            "named": true
-          },
-          {
-            "type": "cast_expression",
-            "named": true
-          },
-          {
-            "type": "collection_literal_expression",
-            "named": true
-          },
-          {
-            "type": "conditional_expression",
-            "named": true
-          },
-          {
-            "type": "darray_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "dictionary_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "empty",
-            "named": false
-          },
-          {
-            "type": "enum_class_label",
-            "named": true
-          },
-          {
-            "type": "et_splice_expression",
-            "named": true
-          },
-          {
-            "type": "eval_expression",
-            "named": true
-          },
-          {
-            "type": "function_call_expression",
-            "named": true
-          },
-          {
-            "type": "function_pointer_expression",
-            "named": true
-          },
-          {
-            "type": "inclusion_expression",
-            "named": true
-          },
-          {
-            "type": "is_expression",
-            "named": true
-          },
-          {
-            "type": "isset_expression",
-            "named": true
-          },
-          {
-            "type": "keyset_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "lambda_expression",
-            "named": true
-          },
-          {
-            "type": "list_expression",
-            "named": true
-          },
-          {
-            "type": "literal",
-            "named": true
-          },
-          {
-            "type": "member_selection_expression",
-            "named": true
-          },
-          {
-            "type": "name",
-            "named": true
-          },
-          {
-            "type": "nameof_expression",
-            "named": true
-          },
-          {
-            "type": "namespace",
-            "named": false
-          },
-          {
-            "type": "nullable_as_expression",
-            "named": true
-          },
-          {
-            "type": "object_creation_expression",
-            "named": true
-          },
-          {
-            "type": "package_expression",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "pipe_variable",
-            "named": true
-          },
-          {
-            "type": "prefix_unary_expression",
-            "named": true
-          },
-          {
-            "type": "prefixed_code",
-            "named": true
-          },
-          {
-            "type": "prefixed_string",
-            "named": true
-          },
-          {
-            "type": "qualified_name",
-            "named": true
-          },
-          {
-            "type": "safe_member_selection_expression",
-            "named": true
-          },
-          {
-            "type": "scope_resolution_expression",
-            "named": true
-          },
-          {
-            "type": "shape_expression",
-            "named": true
-          },
-          {
-            "type": "subscript_expression",
-            "named": true
-          },
-          {
-            "type": "tuple_expression",
-            "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
-          },
-          {
-            "type": "variable",
-            "named": true
-          },
-          {
-            "type": "varray_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "vector_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "xhp_expression",
-            "named": true
-          },
-          {
-            "type": "yield_expression",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "eval_expression",
-    "named": true,
-    "fields": {
-      "argument": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
-            "type": "XHP_class_name",
-            "named": true
-          },
-          {
-            "type": "anonymous_function",
-            "named": true
-          },
-          {
-            "type": "as_expression",
-            "named": true
-          },
-          {
-            "type": "awaitable_creation_expression",
-            "named": true
-          },
-          {
-            "type": "binary_expression",
-            "named": true
-          },
-          {
-            "type": "cast_expression",
-            "named": true
-          },
-          {
-            "type": "collection_literal_expression",
-            "named": true
-          },
-          {
-            "type": "conditional_expression",
-            "named": true
-          },
-          {
-            "type": "darray_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "dictionary_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "empty",
-            "named": false
-          },
-          {
-            "type": "enum_class_label",
-            "named": true
-          },
-          {
-            "type": "et_splice_expression",
-            "named": true
-          },
-          {
-            "type": "eval_expression",
-            "named": true
-          },
-          {
-            "type": "function_call_expression",
-            "named": true
-          },
-          {
-            "type": "function_pointer_expression",
-            "named": true
-          },
-          {
-            "type": "inclusion_expression",
-            "named": true
-          },
-          {
-            "type": "is_expression",
-            "named": true
-          },
-          {
-            "type": "isset_expression",
-            "named": true
-          },
-          {
-            "type": "keyset_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "lambda_expression",
-            "named": true
-          },
-          {
-            "type": "list_expression",
-            "named": true
-          },
-          {
-            "type": "literal",
-            "named": true
-          },
-          {
-            "type": "member_selection_expression",
-            "named": true
-          },
-          {
-            "type": "name",
-            "named": true
-          },
-          {
-            "type": "nameof_expression",
-            "named": true
-          },
-          {
-            "type": "namespace",
-            "named": false
-          },
-          {
-            "type": "nullable_as_expression",
-            "named": true
-          },
-          {
-            "type": "object_creation_expression",
-            "named": true
-          },
-          {
-            "type": "package_expression",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "pipe_variable",
-            "named": true
-          },
-          {
-            "type": "prefix_unary_expression",
-            "named": true
-          },
-          {
-            "type": "prefixed_code",
-            "named": true
-          },
-          {
-            "type": "prefixed_string",
-            "named": true
-          },
-          {
-            "type": "qualified_name",
-            "named": true
-          },
-          {
-            "type": "safe_member_selection_expression",
-            "named": true
-          },
-          {
-            "type": "scope_resolution_expression",
-            "named": true
-          },
-          {
-            "type": "shape_expression",
-            "named": true
-          },
-          {
-            "type": "subscript_expression",
-            "named": true
-          },
-          {
-            "type": "tuple_expression",
-            "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
-          },
-          {
-            "type": "variable",
-            "named": true
-          },
-          {
-            "type": "varray_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "vector_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "xhp_expression",
-            "named": true
-          },
-          {
-            "type": "yield_expression",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "expression_statement",
-    "named": true,
-    "fields": {
-      "expression": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -7007,8 +5347,906 @@
             "named": true
           },
           {
-            "type": "unset",
+            "type": "variable",
+            "named": true
+          },
+          {
+            "type": "varray_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "vector_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "xhp_expression",
+            "named": true
+          },
+          {
+            "type": "yield_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "enum_declaration",
+    "named": true,
+    "fields": {
+      "attribute_spec": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "old_attribute_specification",
+            "named": true
+          }
+        ]
+      },
+      "base": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "_type_specifier",
+            "named": true
+          }
+        ]
+      },
+      "enumerators": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "list",
+            "named": true
+          }
+        ]
+      },
+      "modifiers": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "list",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "name",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_constraint",
+            "named": true
+          }
+        ]
+      },
+      "use_clauses": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "list",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "enum_use",
+    "named": true,
+    "fields": {
+      "names": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "list",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "enumerator",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "XHP_class_name",
+            "named": true
+          },
+          {
+            "type": "anonymous_function",
+            "named": true
+          },
+          {
+            "type": "as_expression",
+            "named": true
+          },
+          {
+            "type": "awaitable_creation_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "cast_expression",
+            "named": true
+          },
+          {
+            "type": "collection_literal_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
+            "type": "darray_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "dictionary_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "empty",
             "named": false
+          },
+          {
+            "type": "enum_class_label",
+            "named": true
+          },
+          {
+            "type": "et_splice_expression",
+            "named": true
+          },
+          {
+            "type": "eval_expression",
+            "named": true
+          },
+          {
+            "type": "function_call_expression",
+            "named": true
+          },
+          {
+            "type": "function_pointer_expression",
+            "named": true
+          },
+          {
+            "type": "inclusion_expression",
+            "named": true
+          },
+          {
+            "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "isset_expression",
+            "named": true
+          },
+          {
+            "type": "keyset_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "list_expression",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_selection_expression",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "nameof_expression",
+            "named": true
+          },
+          {
+            "type": "namespace",
+            "named": false
+          },
+          {
+            "type": "nullable_as_expression",
+            "named": true
+          },
+          {
+            "type": "object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "package_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_variable",
+            "named": true
+          },
+          {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "prefix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "prefixed_code",
+            "named": true
+          },
+          {
+            "type": "prefixed_string",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
+            "named": true
+          },
+          {
+            "type": "safe_member_selection_expression",
+            "named": true
+          },
+          {
+            "type": "scope_resolution_expression",
+            "named": true
+          },
+          {
+            "type": "shape_expression",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          },
+          {
+            "type": "varray_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "vector_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "xhp_expression",
+            "named": true
+          },
+          {
+            "type": "yield_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "et_splice_expression",
+    "named": true,
+    "fields": {
+      "expression": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "XHP_class_name",
+            "named": true
+          },
+          {
+            "type": "anonymous_function",
+            "named": true
+          },
+          {
+            "type": "as_expression",
+            "named": true
+          },
+          {
+            "type": "awaitable_creation_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "cast_expression",
+            "named": true
+          },
+          {
+            "type": "collection_literal_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
+            "type": "darray_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "dictionary_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": false
+          },
+          {
+            "type": "enum_class_label",
+            "named": true
+          },
+          {
+            "type": "et_splice_expression",
+            "named": true
+          },
+          {
+            "type": "eval_expression",
+            "named": true
+          },
+          {
+            "type": "function_call_expression",
+            "named": true
+          },
+          {
+            "type": "function_pointer_expression",
+            "named": true
+          },
+          {
+            "type": "inclusion_expression",
+            "named": true
+          },
+          {
+            "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "isset_expression",
+            "named": true
+          },
+          {
+            "type": "keyset_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "list_expression",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_selection_expression",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "nameof_expression",
+            "named": true
+          },
+          {
+            "type": "namespace",
+            "named": false
+          },
+          {
+            "type": "nullable_as_expression",
+            "named": true
+          },
+          {
+            "type": "object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "package_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_variable",
+            "named": true
+          },
+          {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "prefix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "prefixed_code",
+            "named": true
+          },
+          {
+            "type": "prefixed_string",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
+            "named": true
+          },
+          {
+            "type": "safe_member_selection_expression",
+            "named": true
+          },
+          {
+            "type": "scope_resolution_expression",
+            "named": true
+          },
+          {
+            "type": "shape_expression",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          },
+          {
+            "type": "varray_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "vector_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "xhp_expression",
+            "named": true
+          },
+          {
+            "type": "yield_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "eval_expression",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "XHP_class_name",
+            "named": true
+          },
+          {
+            "type": "anonymous_function",
+            "named": true
+          },
+          {
+            "type": "as_expression",
+            "named": true
+          },
+          {
+            "type": "awaitable_creation_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "cast_expression",
+            "named": true
+          },
+          {
+            "type": "collection_literal_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
+            "type": "darray_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "dictionary_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": false
+          },
+          {
+            "type": "enum_class_label",
+            "named": true
+          },
+          {
+            "type": "et_splice_expression",
+            "named": true
+          },
+          {
+            "type": "eval_expression",
+            "named": true
+          },
+          {
+            "type": "function_call_expression",
+            "named": true
+          },
+          {
+            "type": "function_pointer_expression",
+            "named": true
+          },
+          {
+            "type": "inclusion_expression",
+            "named": true
+          },
+          {
+            "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "isset_expression",
+            "named": true
+          },
+          {
+            "type": "keyset_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "list_expression",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_selection_expression",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "nameof_expression",
+            "named": true
+          },
+          {
+            "type": "namespace",
+            "named": false
+          },
+          {
+            "type": "nullable_as_expression",
+            "named": true
+          },
+          {
+            "type": "object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "package_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_variable",
+            "named": true
+          },
+          {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "prefix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "prefixed_code",
+            "named": true
+          },
+          {
+            "type": "prefixed_string",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
+            "named": true
+          },
+          {
+            "type": "safe_member_selection_expression",
+            "named": true
+          },
+          {
+            "type": "scope_resolution_expression",
+            "named": true
+          },
+          {
+            "type": "shape_expression",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          },
+          {
+            "type": "varray_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "vector_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "xhp_expression",
+            "named": true
+          },
+          {
+            "type": "yield_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "expression_statement",
+    "named": true,
+    "fields": {
+      "expression": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "XHP_class_name",
+            "named": true
+          },
+          {
+            "type": "anonymous_function",
+            "named": true
+          },
+          {
+            "type": "as_expression",
+            "named": true
+          },
+          {
+            "type": "awaitable_creation_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "cast_expression",
+            "named": true
+          },
+          {
+            "type": "collection_literal_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
+            "type": "darray_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "dictionary_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": false
+          },
+          {
+            "type": "enum_class_label",
+            "named": true
+          },
+          {
+            "type": "et_splice_expression",
+            "named": true
+          },
+          {
+            "type": "eval_expression",
+            "named": true
+          },
+          {
+            "type": "function_call_expression",
+            "named": true
+          },
+          {
+            "type": "function_pointer_expression",
+            "named": true
+          },
+          {
+            "type": "inclusion_expression",
+            "named": true
+          },
+          {
+            "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "isset_expression",
+            "named": true
+          },
+          {
+            "type": "keyset_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "list_expression",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_selection_expression",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "nameof_expression",
+            "named": true
+          },
+          {
+            "type": "namespace",
+            "named": false
+          },
+          {
+            "type": "nullable_as_expression",
+            "named": true
+          },
+          {
+            "type": "object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "package_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_variable",
+            "named": true
+          },
+          {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "prefix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "prefixed_code",
+            "named": true
+          },
+          {
+            "type": "prefixed_string",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
+            "named": true
+          },
+          {
+            "type": "safe_member_selection_expression",
+            "named": true
+          },
+          {
+            "type": "scope_resolution_expression",
+            "named": true
+          },
+          {
+            "type": "shape_expression",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
           },
           {
             "type": "variable",
@@ -7043,7 +6281,103 @@
         "required": true,
         "types": [
           {
+            "type": "XHP_class_name",
+            "named": true
+          },
+          {
+            "type": "anonymous_function",
+            "named": true
+          },
+          {
+            "type": "as_expression",
+            "named": true
+          },
+          {
+            "type": "awaitable_creation_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "cast_expression",
+            "named": true
+          },
+          {
+            "type": "collection_literal_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
+            "type": "darray_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "dictionary_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": false
+          },
+          {
+            "type": "enum_class_label",
+            "named": true
+          },
+          {
+            "type": "et_splice_expression",
+            "named": true
+          },
+          {
+            "type": "eval_expression",
+            "named": true
+          },
+          {
+            "type": "function_call_expression",
+            "named": true
+          },
+          {
+            "type": "function_pointer_expression",
+            "named": true
+          },
+          {
+            "type": "inclusion_expression",
+            "named": true
+          },
+          {
+            "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "isset_expression",
+            "named": true
+          },
+          {
+            "type": "keyset_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "list_expression",
+            "named": true
+          },
+          {
             "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_selection_expression",
+            "named": true
+          },
+          {
+            "type": "name",
             "named": true
           },
           {
@@ -7051,7 +6385,87 @@
             "named": true
           },
           {
+            "type": "namespace",
+            "named": false
+          },
+          {
+            "type": "nullable_as_expression",
+            "named": true
+          },
+          {
+            "type": "object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "package_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_variable",
+            "named": true
+          },
+          {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "prefix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "prefixed_code",
+            "named": true
+          },
+          {
+            "type": "prefixed_string",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
+            "named": true
+          },
+          {
+            "type": "safe_member_selection_expression",
+            "named": true
+          },
+          {
             "type": "scope_resolution_expression",
+            "named": true
+          },
+          {
+            "type": "shape_expression",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          },
+          {
+            "type": "varray_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "vector_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "xhp_expression",
+            "named": true
+          },
+          {
+            "type": "yield_expression",
             "named": true
           }
         ]
@@ -7060,34 +6474,6 @@
         "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -7217,6 +6603,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -7251,10 +6641,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -7289,34 +6675,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -7445,6 +6803,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -7479,10 +6841,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -7579,34 +6937,6 @@
         "required": false,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -7735,6 +7065,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -7769,10 +7103,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -7847,34 +7177,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -8003,6 +7305,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -8037,10 +7343,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -8069,34 +7371,6 @@
         "required": false,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -8225,6 +7499,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -8259,10 +7537,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -8291,34 +7565,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -8447,6 +7693,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -8481,10 +7731,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -8529,34 +7775,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -8685,6 +7903,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -8719,10 +7941,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -9081,34 +8299,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -9237,6 +8427,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -9271,10 +8465,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -9345,34 +8535,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -9501,6 +8663,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -9535,10 +8701,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -9611,34 +8773,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -9767,6 +8901,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -9801,10 +8939,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -9947,34 +9081,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -10107,6 +9213,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -10141,10 +9251,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -10642,6 +9748,10 @@
           "named": true
         },
         {
+          "type": "switch_fallthrough",
+          "named": true
+        },
+        {
           "type": "switch_section",
           "named": true
         },
@@ -10877,34 +9987,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -11033,6 +10115,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -11067,10 +10153,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -11165,34 +10247,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -11321,6 +10375,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -11355,10 +10413,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -11548,34 +10602,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -11704,6 +10730,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -11738,10 +10768,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -11786,34 +10812,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -11942,6 +10940,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -11976,10 +10978,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -12223,34 +11221,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -12379,6 +11349,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -12413,10 +11387,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -12545,7 +11515,7 @@
         ]
       },
       "call_convention": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -12579,41 +11549,13 @@
         "required": false,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "variable",
             "named": true
           }
         ]
       },
       "named": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -12623,7 +11565,7 @@
         ]
       },
       "optional": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -12643,7 +11585,7 @@
         ]
       },
       "readonly": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -12695,32 +11637,224 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
+            "type": "XHP_class_name",
+            "named": true
+          },
+          {
+            "type": "anonymous_function",
+            "named": true
+          },
+          {
+            "type": "as_expression",
+            "named": true
+          },
+          {
+            "type": "awaitable_creation_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "cast_expression",
+            "named": true
+          },
+          {
+            "type": "collection_literal_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
+            "type": "darray_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "dictionary_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "empty",
             "named": false
           },
           {
-            "type": "$_ENV",
+            "type": "enum_class_label",
+            "named": true
+          },
+          {
+            "type": "et_splice_expression",
+            "named": true
+          },
+          {
+            "type": "eval_expression",
+            "named": true
+          },
+          {
+            "type": "function_call_expression",
+            "named": true
+          },
+          {
+            "type": "function_pointer_expression",
+            "named": true
+          },
+          {
+            "type": "inclusion_expression",
+            "named": true
+          },
+          {
+            "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "isset_expression",
+            "named": true
+          },
+          {
+            "type": "keyset_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "list_expression",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_selection_expression",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "nameof_expression",
+            "named": true
+          },
+          {
+            "type": "namespace",
             "named": false
           },
           {
-            "type": "$_FILES",
-            "named": false
+            "type": "nullable_as_expression",
+            "named": true
           },
           {
-            "type": "$_GET",
-            "named": false
+            "type": "object_creation_expression",
+            "named": true
           },
           {
-            "type": "$_POST",
-            "named": false
+            "type": "package_expression",
+            "named": true
           },
           {
-            "type": "$_SERVER",
-            "named": false
+            "type": "parenthesized_expression",
+            "named": true
           },
           {
-            "type": "$prosecco_tap",
+            "type": "pipe_variable",
+            "named": true
+          },
+          {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "prefix_unary_expression",
+            "named": true
+          },
+          {
+            "type": "prefixed_code",
+            "named": true
+          },
+          {
+            "type": "prefixed_string",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
+            "named": true
+          },
+          {
+            "type": "safe_member_selection_expression",
+            "named": true
+          },
+          {
+            "type": "scope_resolution_expression",
+            "named": true
+          },
+          {
+            "type": "shape_expression",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_expression",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          },
+          {
+            "type": "varray_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "vector_intrinsic_expression",
+            "named": true
+          },
+          {
+            "type": "xhp_expression",
+            "named": true
+          },
+          {
+            "type": "yield_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "pipe_variable",
+    "named": true,
+    "fields": {
+      "expression": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "$$",
             "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "postfix_unary_expression",
+    "named": true,
+    "fields": {
+      "operand": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "XHP_category_name",
+            "named": true
           },
           {
             "type": "XHP_class_name",
@@ -12851,6 +11985,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -12887,10 +12025,6 @@
             "named": true
           },
           {
-            "type": "unset",
-            "named": false
-          },
-          {
             "type": "variable",
             "named": true
           },
@@ -12903,91 +12037,15 @@
             "named": true
           },
           {
+            "type": "xhp_children_parenthesized_list",
+            "named": true
+          },
+          {
             "type": "xhp_expression",
             "named": true
           },
           {
             "type": "yield_expression",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "pipe_variable",
-    "named": true,
-    "fields": {
-      "expression": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "$$",
-            "named": false
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "postfix_unary_expression",
-    "named": true,
-    "fields": {
-      "operand": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "XHP_category_name",
-            "named": true
-          },
-          {
-            "type": "XHP_class_name",
-            "named": true
-          },
-          {
-            "type": "list_expression",
-            "named": true
-          },
-          {
-            "type": "member_selection_expression",
-            "named": true
-          },
-          {
-            "type": "name",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "prefix_unary_expression",
-            "named": true
-          },
-          {
-            "type": "scope_resolution_expression",
-            "named": true
-          },
-          {
-            "type": "shape_expression",
-            "named": true
-          },
-          {
-            "type": "subscript_expression",
-            "named": true
-          },
-          {
-            "type": "tuple_expression",
-            "named": true
-          },
-          {
-            "type": "variable",
-            "named": true
-          },
-          {
-            "type": "xhp_children_parenthesized_list",
             "named": true
           }
         ]
@@ -13028,34 +12086,6 @@
         "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -13193,6 +12223,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -13227,10 +12261,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -13330,34 +12360,6 @@
         "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -13491,6 +12493,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -13525,10 +12531,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -13620,7 +12622,7 @@
       },
       "modifiers": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "list",
@@ -13883,34 +12885,6 @@
         "required": false,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -14039,6 +13013,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -14073,10 +13051,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -14137,34 +13111,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -14293,6 +13239,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -14327,10 +13277,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -14391,6 +13337,10 @@
             "named": true
           },
           {
+            "type": "qualified_name",
+            "named": true
+          },
+          {
             "type": "variable",
             "named": true
           }
@@ -14410,34 +13360,6 @@
         "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -14575,6 +13497,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -14621,10 +13547,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -14692,34 +13614,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -14848,6 +13742,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -14882,10 +13780,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -14952,34 +13846,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -15108,6 +13974,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -15142,10 +14012,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -15308,34 +14174,6 @@
         "required": false,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -15464,6 +14302,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -15498,10 +14340,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -15530,34 +14368,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -15686,6 +14496,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -15720,10 +14534,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -15770,7 +14580,7 @@
       },
       "labels": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "list",
@@ -15798,34 +14608,6 @@
         "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -15955,6 +14737,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -15989,10 +14775,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -16037,34 +14819,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -16193,6 +14947,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -16227,10 +14985,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -16771,6 +15525,10 @@
             "named": true
           },
           {
+            "type": "type_refinement",
+            "named": true
+          },
+          {
             "type": "union_type_specifier",
             "named": true
           },
@@ -16872,34 +15630,6 @@
         "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -17067,10 +15797,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -17311,34 +16037,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -17467,6 +16165,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -17501,10 +16203,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -17855,34 +16553,6 @@
         "required": true,
         "types": [
           {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
-          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -18011,6 +16681,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -18045,10 +16719,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -18087,34 +16757,6 @@
         "multiple": false,
         "required": false,
         "types": [
-          {
-            "type": "$GLOBALS",
-            "named": false
-          },
-          {
-            "type": "$_ENV",
-            "named": false
-          },
-          {
-            "type": "$_FILES",
-            "named": false
-          },
-          {
-            "type": "$_GET",
-            "named": false
-          },
-          {
-            "type": "$_POST",
-            "named": false
-          },
-          {
-            "type": "$_SERVER",
-            "named": false
-          },
-          {
-            "type": "$prosecco_tap",
-            "named": false
-          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -18248,6 +16890,10 @@
             "named": true
           },
           {
+            "type": "postfix_unary_expression",
+            "named": true
+          },
+          {
             "type": "prefix_unary_expression",
             "named": true
           },
@@ -18282,10 +16928,6 @@
           {
             "type": "tuple_expression",
             "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
           },
           {
             "type": "variable",
@@ -18333,38 +16975,6 @@
   },
   {
     "type": "$$",
-    "named": false
-  },
-  {
-    "type": "$GLOBALS",
-    "named": false
-  },
-  {
-    "type": "$_ENV",
-    "named": false
-  },
-  {
-    "type": "$_FILES",
-    "named": false
-  },
-  {
-    "type": "$_GET",
-    "named": false
-  },
-  {
-    "type": "$_POST",
-    "named": false
-  },
-  {
-    "type": "$_SERVER",
-    "named": false
-  },
-  {
-    "type": "$prosecco_tap",
-    "named": false
-  },
-  {
-    "type": "$this",
     "named": false
   },
   {
