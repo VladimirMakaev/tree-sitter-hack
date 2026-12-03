@@ -346,6 +346,261 @@ function f(): void { $x = 1; $e = Code`1 + ${$x}`; $g = Code`() ==> { return 1; 
                           expression: (decimal_literal))))))))))))))
 
 ========================================================================
+foreach_collection_operators
+========================================================================
+<?hh
+
+// The collection of a foreach ends at its first `as`.
+function f1(vec<int> $a, vec<int> $b): void { foreach ($a ?? $b as $x) {} }
+function f2(bool $c, vec<int> $a, vec<int> $b): void { foreach ($c ? $a : $b as $x) {} }
+function f3(vec<int> $a): void { foreach ($a |> g($$) as $x) {} }
+async function f4(Awaitable<vec<int>> $a): Awaitable<void> { foreach (await $a as $x) {} }
+function f5(?vec<int> $a): void {
+  foreach ($a as $k => $v) {}
+  foreach ($a ?? vec[] as $k => $v) {}
+}
+function f6(mixed $a): void {
+  foreach (($a as vec<int>) as $x) {}
+  foreach (g($a as vec<int>) as $x) {}
+  foreach ($a ?as vec<int> as $x) {}
+}
+async function f7(AsyncIterator<int> $a): Awaitable<void> { foreach ($a await as $x) {} }
+function f8(vec<int> $a, vec<int> $b): void { foreach (!$a ? $a : $b as $x) {} }
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (vector_type_specifier
+              type: (simple_type_specifier))
+            name: (variable))
+          (parameter_declaration
+            type: (vector_type_specifier
+              type: (simple_type_specifier))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (foreach_statement
+            collection: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (variable
+                expression: (variable)))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement)))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable))
+          (parameter_declaration
+            type: (vector_type_specifier
+              type: (simple_type_specifier))
+            name: (variable))
+          (parameter_declaration
+            type: (vector_type_specifier
+              type: (simple_type_specifier))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (foreach_statement
+            collection: (conditional_expression
+              test: (variable
+                expression: (variable))
+              consequence: (variable
+                expression: (variable))
+              alternative: (variable
+                expression: (variable)))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement)))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (vector_type_specifier
+              type: (simple_type_specifier))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (foreach_statement
+            collection: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_call_expression
+                receiver: (name)
+                argument_list: (list
+                  (pipe_variable))))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement)))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (generic_type_specifier
+              class_type: (name)
+              argument_list: (type_arguments
+                types: (list
+                  (vector_type_specifier
+                    type: (simple_type_specifier)))))
+            name: (variable)))
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list
+          (foreach_statement
+            collection: (prefix_unary_expression
+              operand: (variable
+                expression: (variable)))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement)))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (nullable_type_specifier
+              type: (vector_type_specifier
+                type: (simple_type_specifier)))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (foreach_statement
+            collection: (variable
+              expression: (variable))
+            key: (variable
+              expression: (variable))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement))
+          (foreach_statement
+            collection: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (vector_intrinsic_expression))
+            key: (variable
+              expression: (variable))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement)))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (foreach_statement
+            collection: (parenthesized_expression
+              expression: (as_expression
+                left_operand: (variable
+                  expression: (variable))
+                right_operand: (vector_type_specifier
+                  type: (simple_type_specifier))))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement))
+          (foreach_statement
+            collection: (function_call_expression
+              receiver: (name)
+              argument_list: (list
+                (as_expression
+                  left_operand: (variable
+                    expression: (variable))
+                  right_operand: (vector_type_specifier
+                    type: (simple_type_specifier)))))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement))
+          (foreach_statement
+            collection: (nullable_as_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (vector_type_specifier
+                type: (simple_type_specifier)))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement)))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (generic_type_specifier
+              class_type: (name)
+              argument_list: (type_arguments
+                types: (list
+                  (simple_type_specifier))))
+            name: (variable)))
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list
+          (foreach_statement
+            collection: (variable
+              expression: (variable))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement)))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (vector_type_specifier
+              type: (simple_type_specifier))
+            name: (variable))
+          (parameter_declaration
+            type: (vector_type_specifier
+              type: (simple_type_specifier))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (foreach_statement
+            collection: (conditional_expression
+              test: (prefix_unary_expression
+                operand: (variable
+                  expression: (variable)))
+              consequence: (variable
+                expression: (variable))
+              alternative: (variable
+                expression: (variable)))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement)))))))
+
+========================================================================
 hashbang
 ========================================================================
 #!/usr/bin/env hhvm

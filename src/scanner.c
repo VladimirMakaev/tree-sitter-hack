@@ -48,6 +48,7 @@ enum TokenType {
   EXPRESSION_TREE_CLOSE,
   SPLICE_OPEN,
   SPLICE_CLOSE,
+  FOREACH_AS,
   NEVER,
   ERROR_SENTINEL,
 };
@@ -613,6 +614,17 @@ bool tree_sitter_hack_external_scanner_scan(void *payload, TSLexer *lexer, const
   }
 
   skip_whitespace(lexer);
+
+  // The `as` of a foreach wherever the collection can end there.
+  if (valid_symbols[FOREACH_AS] && lexer->lookahead == 'a') {
+    advance(lexer);
+    if (lexer->lookahead != 's') return false;
+    advance(lexer);
+    if (is_name_char(lexer->lookahead)) return false;
+    lexer->mark_end(lexer);
+    lexer->result_symbol = FOREACH_AS;
+    return true;
+  }
 
   if ((valid_symbols[COLLECTION_VALUES] || valid_symbols[COLLECTION_KEYS_AND_VALUES] ||
        valid_symbols[COLLECTION_ANY]) &&

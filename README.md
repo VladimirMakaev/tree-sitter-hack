@@ -49,7 +49,7 @@ fields, node for node (hhvm
 | --- | ---: | ---: | ---: | ---: |
 | `hphp/hack/test` | 11,083 | 9,114 | 9,113 | 1 |
 | `hphp/test` | 14,886 | 13,102 | 13,101 | 1 |
-| `test/repros` | 42 | 42 | 42 | 0 |
+| `test/repros` | 43 | 43 | 43 | 0 |
 
 The two known differences are the same construct (see
 [Differences](#differences)). 215 of the 264 full-fidelity error cases parse

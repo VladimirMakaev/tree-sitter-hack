@@ -201,6 +201,9 @@ export default grammar({
     $._expression_tree_close,
     $._splice_open,
     $._splice_close,
+    // The `as` of a foreach, where the collection can end: Hack ends the
+    // collection at its first `as`, so `$a ?? $b as $x` is not `$b as ...`.
+    $._foreach_as,
     // Never read: a rule that ends with it rejects what it starts with, like
     // Hack's parser does (`empty(...)`, a superglobal).
     $._never,
@@ -1247,7 +1250,7 @@ export default grammar({
       '(',
       field('collection', $._expression),
       optional(field('await_keyword', 'await')),
-      'as',
+      alias($._foreach_as, 'as'),
       optional(seq(field('key', $._expression), '=>')),
       field('value', $._expression),
       ')',

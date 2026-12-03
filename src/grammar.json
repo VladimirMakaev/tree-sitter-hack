@@ -7707,7 +7707,12 @@
           ]
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_foreach_as"
+          },
+          "named": false,
           "value": "as"
         },
         {
@@ -20698,6 +20703,10 @@
     {
       "type": "SYMBOL",
       "name": "_splice_close"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_foreach_as"
     },
     {
       "type": "SYMBOL",
