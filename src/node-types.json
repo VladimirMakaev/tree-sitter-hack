@@ -178,6 +178,10 @@
         "named": true
       },
       {
+        "type": "namespace",
+        "named": false
+      },
+      {
         "type": "nullable_as_expression",
         "named": true
       },
@@ -3699,6 +3703,10 @@
             "named": false
           },
           {
+            "type": "member_selection_expression",
+            "named": true
+          },
+          {
             "type": "mixed",
             "named": false
           },
@@ -3725,6 +3733,14 @@
           {
             "type": "resource",
             "named": false
+          },
+          {
+            "type": "safe_member_selection_expression",
+            "named": true
+          },
+          {
+            "type": "scope_resolution_expression",
+            "named": true
           },
           {
             "type": "string",
@@ -5888,6 +5904,10 @@
           {
             "type": "name",
             "named": true
+          },
+          {
+            "type": "namespace",
+            "named": false
           },
           {
             "type": "noreturn",

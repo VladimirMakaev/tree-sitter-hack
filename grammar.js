@@ -267,6 +267,10 @@ export default grammar({
     [$.qualified_name, $._qualified_name_from_namespace],
     [$.trait_use, $.simple_type_specifier],
     [$.qualified_name, $.constructor_call, $._qualified_name_from_root],
+    [$._type_arguments_receiver, $.generic_type_specifier],
+    [$.function_pointer_expression, $._expression_generic_type_specifier],
+    [$.namespace_declaration_header, $._expression],
+    [$._expression, $.lambda_expression],
     // (end of conflicts)
   ],
 
@@ -475,7 +479,7 @@ export default grammar({
     ),
 
     enumerator: $ => seq(
-      field('name', $.name),
+      field('name', choice($.name, alias($._keyword_as_name, $.name))),
       '=',
       field('value', $._expression),
       ';',
@@ -501,7 +505,7 @@ export default grammar({
     enum_class_enumerator: $ => seq(
       repeat(field('modifiers', 'abstract')),
       field('type', $._type_specifier),
-      field('name', $.name),
+      field('name', choice($.name, alias($._keyword_as_name, $.name))),
       optional(field('initializer', $.simple_initializer)),
       ';',
     ),
@@ -513,7 +517,7 @@ export default grammar({
 
     namespace_declaration_header: $ => seq(
       'namespace',
-      optional(field('name', $._class_name)),
+      optional(field('name', choice($._class_name, alias($._non_reserved_keyword, $.name)))),
     ),
 
     namespace_body: $ => seq(
@@ -1148,6 +1152,10 @@ export default grammar({
       $.qualified_name,
       $.XHP_class_name,
       alias($._keyword_name, $.name),
+      // Hack reads a lone `namespace` as an expression, and `async` that
+      // starts no lambda or async block as a name.
+      'namespace',
+      alias('async', $.name),
       $.prefixed_string,
       $.prefixed_code,
       $.collection_literal_expression,
@@ -1865,6 +1873,7 @@ export default grammar({
         $.XHP_class_name,
         $._null,
         'this',
+        'namespace',
         ...GENERIC_KEYWORDS,
       )),
       // vec, dict and the like without type arguments.
@@ -1886,11 +1895,11 @@ export default grammar({
     _expression_generic_type: $ => alias($._expression_generic_type_specifier, $.generic_type_specifier),
 
     // Preferred over a function pointer before `::` and `{`, as Hack's parser
-    // reads `C<T>::f()` and `Vector<T> {}`.
-    _expression_generic_type_specifier: $ => prec.dynamic(1, seq(
-      field('class_type', choice($._class_name, $.XHP_class_name)),
+    // reads `C<T>::f()`, `$o->m<T>::f()` and `Vector<T> {}`.
+    _expression_generic_type_specifier: $ => prec(PREC.call, prec.dynamic(1, seq(
+      field('class_type', $._type_arguments_receiver),
       field('argument_list', $.type_arguments),
-    )),
+    ))),
 
     // The `<` of type arguments is an external token: like Hack's parser, the
     // scanner reads `<` after a name as the start of type arguments when a

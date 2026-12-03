@@ -306,7 +306,9 @@ static bool scan_type_arguments(TSLexer *lexer) {
       case '=':
         advance(lexer);
         if (lexer->lookahead == '>') {
-          advance(lexer); // => in a shape
+          // => only in a shape.
+          if (stack[depth - 1] != '(') return false;
+          advance(lexer);
         } else if (stack[depth - 1] != '{') {
           return false; // = only in a refinement
         }
@@ -320,12 +322,24 @@ static bool scan_type_arguments(TSLexer *lexer) {
         advance(lexer);
         if (!is_name_start(lexer->lookahead)) return false;
         break;
+      case '|':
+      case '&':
+        // Only in a parenthesized union or intersection: not `||` or `&&`.
+        advance(lexer);
+        if (stack[depth - 1] != '(' || lexer->lookahead == c) return false;
+        break;
+      case ':':
+        // `::`, an XHP class name, or the return type of a function type.
+        advance(lexer);
+        if (lexer->lookahead == ':') {
+          advance(lexer);
+        } else if (!is_name_start(lexer->lookahead) && stack[depth - 1] != '(') {
+          return false;
+        }
+        break;
       case ',':
       case '?':
       case '~':
-      case '|':
-      case '&':
-      case ':':
       case '@':
         advance(lexer);
         break;
@@ -338,6 +352,7 @@ static bool scan_type_arguments(TSLexer *lexer) {
       case '\'':
       case '"': {
         // A shape key.
+        if (stack[depth - 1] != '(') return false;
         int32_t quote = c;
         advance(lexer);
         while (!lexer->eof(lexer) && lexer->lookahead != quote) {

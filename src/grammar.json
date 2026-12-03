@@ -2021,8 +2021,22 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "SYMBOL",
-            "name": "name"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "name"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_keyword_as_name"
+                },
+                "named": true,
+                "value": "name"
+              }
+            ]
           }
         },
         {
@@ -2220,8 +2234,22 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "SYMBOL",
-            "name": "name"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "name"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_keyword_as_name"
+                },
+                "named": true,
+                "value": "name"
+              }
+            ]
           }
         },
         {
@@ -2290,8 +2318,22 @@
               "type": "FIELD",
               "name": "name",
               "content": {
-                "type": "SYMBOL",
-                "name": "_class_name"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_class_name"
+                  },
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_non_reserved_keyword"
+                    },
+                    "named": true,
+                    "value": "name"
+                  }
+                ]
               }
             },
             {
@@ -6906,6 +6948,19 @@
           "content": {
             "type": "SYMBOL",
             "name": "_keyword_name"
+          },
+          "named": true,
+          "value": "name"
+        },
+        {
+          "type": "STRING",
+          "value": "namespace"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "async"
           },
           "named": true,
           "value": "name"
@@ -12672,6 +12727,10 @@
               },
               {
                 "type": "STRING",
+                "value": "namespace"
+              },
+              {
+                "type": "STRING",
                 "value": "arraykey"
               },
               {
@@ -12951,37 +13010,32 @@
       "value": "generic_type_specifier"
     },
     "_expression_generic_type_specifier": {
-      "type": "PREC_DYNAMIC",
-      "value": 1,
+      "type": "PREC",
+      "value": 26,
       "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "class_type",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_class_name"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "XHP_class_name"
-                }
-              ]
+        "type": "PREC_DYNAMIC",
+        "value": 1,
+        "content": {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "class_type",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_type_arguments_receiver"
+              }
+            },
+            {
+              "type": "FIELD",
+              "name": "argument_list",
+              "content": {
+                "type": "SYMBOL",
+                "name": "type_arguments"
+              }
             }
-          },
-          {
-            "type": "FIELD",
-            "name": "argument_list",
-            "content": {
-              "type": "SYMBOL",
-              "name": "type_arguments"
-            }
-          }
-        ]
+          ]
+        }
       }
     },
     "type_arguments": {
@@ -15227,6 +15281,22 @@
       "qualified_name",
       "constructor_call",
       "_qualified_name_from_root"
+    ],
+    [
+      "_type_arguments_receiver",
+      "generic_type_specifier"
+    ],
+    [
+      "function_pointer_expression",
+      "_expression_generic_type_specifier"
+    ],
+    [
+      "namespace_declaration_header",
+      "_expression"
+    ],
+    [
+      "_expression",
+      "lambda_expression"
     ]
   ],
   "precedences": [],
