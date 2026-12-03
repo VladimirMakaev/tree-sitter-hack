@@ -148,14 +148,21 @@ the first child with that field. To test the items of a list, go through the
 an argument that matches `y`, and `has: {field: modifiers, has: {regex:
 ^final$}}` a final class.
 
+A delimited list holds its brackets, so a pattern matches lists of its own
+length: `g($A)` matches `g(1)` but not `g(1, 2)` or `g()`, and `g($$$A)`
+matches all three. In ast-grep's default `smart` strictness, unnamed tokens of
+the code are skipped, so `shape('a' => $T)` also matches the open shape
+`shape('a' => int, ...)`; use `strictness: cst` to tell them apart.
+
 To see how a pattern parses, use `--debug-query=pattern`: it shows the
 pattern that ast-grep matches with (`$X` as a metavariable). `--debug-query=ast`,
 `cst` and `sexp` show the raw parse of the pattern text before ast-grep puts
 `µ` for `$`, so they can show an `ERROR` where the pattern is fine.
 
 `test/ast-grep/run.mjs` checks 28 patterns (expressions, names, types,
-statements, members, parameters, arguments, attributes, class members) and 3
-rules against expected matches with ast-grep 0.51.
+statements, members, parameters, arguments, attributes, class members) and 16
+rules (list items, list arity, shapes and tuples) against expected matches with
+ast-grep 0.51.
 
 ## Performance
 
@@ -164,10 +171,10 @@ tree-sitter 0.27.2 CLI, best of three runs (`node script/perf.mjs`):
 
 | Parser | Time | Speed | Files with an error |
 | --- | ---: | ---: | ---: |
-| tree-sitter-hack | 0.92 s | 10.1 MB/s | 0 |
-| [slackhq/tree-sitter-hack](https://github.com/slackhq/tree-sitter-hack) `bc5b3a1` | 0.88 s | 10.6 MB/s | 1,642 |
+| tree-sitter-hack | 0.96 s | 9.7 MB/s | 0 |
+| [slackhq/tree-sitter-hack](https://github.com/slackhq/tree-sitter-hack) `bc5b3a1` | 0.87 s | 10.7 MB/s | 1,642 |
 
-`src/parser.c` has 9,200 states (slackhq's has 6,500).
+`src/parser.c` has 8,300 states (slackhq's has 6,500).
 
 ## Naming
 
@@ -179,9 +186,13 @@ The tree is hh's full-fidelity parse tree (`hh_parse
 - a child has the field that hh's schema names, without the kind's prefix:
   hh's `function_call_receiver` is the field `receiver` of
   `function_call_expression`;
-- a non-empty list is one `list` node with the list's field, as in hh; hh's
+- a list is one `list` node with the list's field, as in hh; hh's
   `list_item` wrappers are flattened into it, so the items and separators of
-  the list are its children, without a field (an empty list is absent);
+  the list are its children, without a field. A delimited list, between `(`
+  and `)`, `{` and `}`, `[` and `]`, `<` and `>` or `<<` and `>>`, also holds
+  those tokens and is there even when empty (`f()` has `argument_list: (list)`
+  with `(` and `)` in it); an undelimited list (modifiers, `extends`, name parts,
+  ...) is absent when empty. The List slots table lists which is which;
 - missing children are absent;
 - tokens with variable text are named leaf nodes with hh's token kind names
   (`name`, `variable`, `decimal_literal`, `XHP_element_name`, ...); keywords
@@ -194,7 +205,7 @@ run mapping-table`); CI checks that it is current.
 
 | hh kind | tree-sitter-hack node | Fields | Children without a field (fixed tokens) |
 | --- | --- | --- | --- |
-| `list` | `list` | | The items and separators of a non-empty list |
+| `list` | `list` | | The items and separators of a list, and the tokens around a delimited list (see List slots) |
 | `end_of_file` | (none) | | hh ends every script with a zero-width `end_of_file` node; tree-sitter-hack leaves it out (see Differences). |
 | `script` | `script` | `declarations` |  |
 | `qualified_name` | `qualified_name` | `parts` |  |
@@ -357,11 +368,11 @@ run mapping-table`); CI checks that it is current.
 | `field_specifier` | `field_specifier` | `name`, `question`, `type` | `arrow` |
 | `absent_field_specifier` | `absent_field_specifier` | `name` | `keyword` |
 | `field_initializer` | `field_initializer` | `name`, `value` | `arrow` |
-| `shape_type_specifier` | `shape_type_specifier` | `ellipsis`, `ellipsis_type`, `fields` | `keyword`, `left_paren`, `right_paren` |
+| `shape_type_specifier` | `shape_type_specifier` | `fields` | `keyword`, `left_paren`, `ellipsis_type`, `ellipsis`, `right_paren` |
 | `shape_splat_specifier` | `shape_splat_specifier` | `type` | `ellipsis` |
 | `shape_splat_expression` | `shape_splat_expression` | `expression` | `ellipsis` |
-| `shape_expression` | `shape_expression` | `ellipsis`, `fields` | `keyword`, `left_paren`, `right_paren` |
-| `tuple_expression` | `tuple_expression` | `ellipsis`, `items` | `keyword`, `left_paren`, `right_paren` |
+| `shape_expression` | `shape_expression` | `fields` | `keyword`, `left_paren`, `ellipsis`, `right_paren` |
+| `tuple_expression` | `tuple_expression` | `items` | `keyword`, `left_paren`, `ellipsis`, `right_paren` |
 | `generic_type_specifier` | `generic_type_specifier` | `argument_list`, `class_type` |  |
 | `nullable_type_specifier` | `nullable_type_specifier` | `type` | `question` |
 | `like_type_specifier` | `like_type_specifier` | `type` | `tilde` |
@@ -378,6 +389,102 @@ run mapping-table`); CI checks that it is current.
 | `module_declaration` | `module_declaration` | `attribute_spec`, `name` | `new_keyword`, `module_keyword`, `left_brace`, `right_brace` |
 | `module_membership_declaration` | `module_membership_declaration` | `name` | `module_keyword`, `semicolon` |
 | `package_expression` | `package_expression` | `name` | `keyword` |
+
+### List slots
+
+A delimited list is one `list` node from its opening to its closing token, present even when empty; an
+undelimited list is a `list` node only when it has items. A slot is delimited when the list sits directly between
+`left_X` and `right_X` children in hh's schema (and before the `...` of an open shape or a tuple, which is in the
+list).
+
+| hh kind | Field | Delimited | Between (in hh's schema) |
+| --- | --- | --- | --- |
+| `alias_declaration` | `constraint` | no | `generic_parameter`, `equal` |
+| `alias_declaration` | `modifiers` | no | `attribute_spec`, `module_kw_opt` |
+| `anonymous_function_use_clause` | `variables` | yes | `left_paren`, `right_paren` |
+| `anonymous_function` | `parameters` | yes | `left_paren`, `right_paren` |
+| `case_type_declaration` | `bounds` | no | `as`, `equal` |
+| `case_type_declaration` | `modifiers` | no | `attribute_spec`, `case_keyword` |
+| `case_type_declaration` | `variants` | no | `equal`, `semicolon` |
+| `classish_body` | `elements` | yes | `left_brace`, `right_brace` |
+| `classish_declaration` | `extends_list` | no | `extends_keyword`, `implements_keyword` |
+| `classish_declaration` | `implements_list` | no | `implements_keyword`, `body` |
+| `classish_declaration` | `modifiers` | no | `attribute`, `xhp` |
+| `closure_type_specifier` | `parameter_list` | yes | `inner_left_paren`, `inner_right_paren` |
+| `collection_literal_expression` | `initializers` | yes | `left_brace`, `right_brace` |
+| `compound_statement` | `statements` | yes | `left_brace`, `right_brace` |
+| `const_declaration` | `declarators` | no | `type_specifier`, `semicolon` |
+| `const_declaration` | `modifiers` | no | `attribute_spec`, `keyword` |
+| `constructor_call` | `argument_list` | yes | `left_paren`, `right_paren` |
+| `constructor_pattern` | `members` | yes | `left_paren`, `right_paren` |
+| `context_alias_declaration` | `as_constraint` | no | `generic_parameter`, `equal` |
+| `context_const_declaration` | `constraint` | no | `type_parameters`, `equal` |
+| `context_const_declaration` | `modifiers` | no | `(start)`, `const_keyword` |
+| `contexts` | `types` | yes | `left_bracket`, `right_bracket` |
+| `ctx_in_refinement` | `constraints` | no | `type_parameters`, `equal` |
+| `darray_intrinsic_expression` | `members` | yes | `left_bracket`, `right_bracket` |
+| `dictionary_intrinsic_expression` | `members` | yes | `left_bracket`, `right_bracket` |
+| `dictionary_type_specifier` | `members` | yes | `left_angle`, `right_angle` |
+| `echo_statement` | `expressions` | no | `keyword`, `semicolon` |
+| `enum_class_declaration` | `elements` | yes | `left_brace`, `right_brace` |
+| `enum_class_declaration` | `extends_list` | no | `extends`, `left_brace` |
+| `enum_class_declaration` | `modifiers` | no | `attribute_spec`, `enum_keyword` |
+| `enum_class_enumerator` | `modifiers` | no | `(start)`, `type` |
+| `enum_declaration` | `enumerators` | no | `use_clauses`, `right_brace` |
+| `enum_declaration` | `modifiers` | no | `attribute_spec`, `keyword` |
+| `enum_declaration` | `use_clauses` | no | `left_brace`, `enumerators` |
+| `enum_use` | `names` | no | `keyword`, `semicolon` |
+| `file_attribute_specification` | `attributes` | no | `colon`, `right_double_angle` |
+| `for_statement` | `end_of_loop` | no | `second_semicolon`, `right_paren` |
+| `for_statement` | `initializer` | no | `left_paren`, `first_semicolon` |
+| `function_call_expression` | `argument_list` | yes | `left_paren`, `right_paren` |
+| `function_declaration_header` | `modifiers` | no | `(start)`, `keyword` |
+| `function_declaration_header` | `parameter_list` | yes | `left_paren`, `right_paren` |
+| `intersection_type_specifier` | `types` | yes | `left_paren`, `right_paren` |
+| `isset_expression` | `argument_list` | yes | `left_paren`, `right_paren` |
+| `keyset_intrinsic_expression` | `members` | yes | `left_bracket`, `right_bracket` |
+| `lambda_signature` | `parameters` | yes | `left_paren`, `right_paren` |
+| `list_expression` | `members` | yes | `left_paren`, `right_paren` |
+| `literal` | `expression` | no | `(start)`, `(end)` |
+| `match_statement` | `arms` | yes | `left_brace`, `right_brace` |
+| `module_name` | `parts` | no | `(start)`, `(end)` |
+| `namespace_body` | `declarations` | yes | `left_brace`, `right_brace` |
+| `namespace_group_use_declaration` | `clauses` | yes | `left_brace`, `right_brace` |
+| `namespace_use_declaration` | `clauses` | no | `kind`, `semicolon` |
+| `old_attribute_specification` | `attributes` | yes | `left_double_angle`, `right_double_angle` |
+| `property_declaration` | `declarators` | no | `type`, `semicolon` |
+| `property_declaration` | `modifiers` | no | `attribute_spec`, `type` |
+| `qualified_name` | `parts` | no | `(start)`, `(end)` |
+| `script` | `declarations` | no | `(start)`, `(end)` |
+| `shape_expression` | `fields` | yes | `left_paren`, `ellipsis`, `right_paren` |
+| `shape_type_specifier` | `fields` | yes | `left_paren`, `ellipsis_type`, `ellipsis`, `right_paren` |
+| `switch_section` | `labels` | no | `(start)`, `statements` |
+| `switch_section` | `statements` | no | `labels`, `fallthrough` |
+| `switch_statement` | `sections` | yes | `left_brace`, `right_brace` |
+| `trait_use` | `names` | no | `keyword`, `semicolon` |
+| `try_statement` | `catch_clauses` | no | `compound_statement`, `finally_clause` |
+| `tuple_expression` | `items` | yes | `left_paren`, `ellipsis`, `right_paren` |
+| `tuple_type_explicit_specifier` | `types` | yes | `left_angle`, `right_angle` |
+| `tuple_type_specifier` | `types` | yes | `left_paren`, `right_paren` |
+| `type_arguments` | `types` | yes | `left_angle`, `right_angle` |
+| `type_const_declaration` | `modifiers` | no | `attribute_spec`, `keyword` |
+| `type_const_declaration` | `type_constraints` | no | `type_parameters`, `equal` |
+| `type_in_refinement` | `constraints` | no | `type_parameters`, `equal` |
+| `type_parameter` | `constraints` | no | `name`, `(end)` |
+| `type_parameters` | `parameters` | yes | `left_angle`, `right_angle` |
+| `type_refinement` | `members` | yes | `left_brace`, `right_brace` |
+| `union_type_specifier` | `types` | yes | `left_paren`, `right_paren` |
+| `unset_statement` | `variables` | yes | `left_paren`, `right_paren` |
+| `using_statement_block_scoped` | `expressions` | yes | `left_paren`, `right_paren` |
+| `varray_intrinsic_expression` | `members` | yes | `left_bracket`, `right_bracket` |
+| `vector_intrinsic_expression` | `members` | yes | `left_bracket`, `right_bracket` |
+| `where_clause` | `constraints` | no | `keyword`, `(end)` |
+| `xhp_category_declaration` | `categories` | no | `keyword`, `semicolon` |
+| `xhp_children_parenthesized_list` | `xhp_children` | yes | `left_paren`, `right_paren` |
+| `xhp_class_attribute_declaration` | `attributes` | no | `keyword`, `semicolon` |
+| `xhp_enum_type` | `values` | yes | `left_brace`, `right_brace` |
+| `xhp_expression` | `body` | no | `open`, `close` |
+| `xhp_open` | `attributes` | no | `name`, `right_angle` |
 
 | hh token kind | tree-sitter-hack node |
 | --- | --- |
@@ -425,7 +532,8 @@ run mapping-table`); CI checks that it is current.
 | Difference | |
 | --- | --- |
 | `end_of_file` | hh ends every script with a zero-width `end_of_file` node, which holds nothing. tree-sitter-hack leaves it out: a zero-width last child would make every ast-grep pattern that is a whole statement or declaration two nodes (ast-grep's `MultipleNode` error). The script still ends at the end of the file. |
-| `list_item` | Flattened into `list`. A non-empty list is one `list` node with the list's field, as in hh; its items and separators are children of the `list` node, without a field. (The list is kept because ast-grep's `field:` checks only the first child with a field.) |
+| `list_item` | Flattened into `list`: a list is one `list` node with the list's field, its items and separators children of it without a field. (Lists are kept because ast-grep's `field:` checks only the first child with a field.) |
+| delimited lists | hh puts the tokens around a list (`(` `)`, `{` `}`, `[` `]`, `<` `>`, `<<` `>>`) in the parent, and has no list when it is empty. tree-sitter-hack puts them in the `list` node, which is there even when empty: `f()` is `argument_list: (list)` with `(` and `)` in it. The `...` of an open shape or a tuple is an anonymous token in the list, before `)`, and a shape type's `ellipsis_type` keeps its field there. With the tokens in the list, ast-grep matches the arity of a list: `g($A)` does not match `g(1, 2)`. See List slots. |
 | `hashbang` | hh's `#!` token also spans the blank lines before it; tree-sitter-hack's starts at `#!`, the blank lines being whitespace (so that a file can start with a blank line and a heredoc). The script then starts at `#!` too. |
 | `script` | Starts at the first comment of the file, where tree-sitter's root node starts; hh starts it at the first token. |
 | `context_const_declaration` | hh accepts an attribute before a context constant but drops it from its tree (as skipped tokens); tree-sitter-hack keeps it as an `old_attribute_specification` child without a field. |

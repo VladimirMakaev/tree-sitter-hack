@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import {ROOT, SCHEMA} from './hh-tree.mjs';
+import {LIST_SLOTS, neighbours} from './list-slots.mjs';
 import {DIFFERENCES, NOT_PRODUCED, TOKENS_NOT_PRODUCED} from './naming.mjs';
 
 const nodeTypes = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/node-types.json'), 'utf8'));
@@ -22,7 +23,7 @@ const out = [];
 out.push('| hh kind | tree-sitter-hack node | Fields | Children without a field (fixed tokens) |', '| --- | --- | --- | --- |');
 // hh's list is not in its schema.
 if (!named.has('list')) problems.push('list is not a node type');
-out.push(`| ${code('list')} | ${code('list')} | | The items and separators of a non-empty list |`);
+out.push(`| ${code('list')} | ${code('list')} | | The items and separators of a list, and the tokens around a delimited list (see List slots) |`);
 for (const [kind, spec] of Object.entries(SCHEMA.kinds)) {
   if (NOT_PRODUCED[kind]) {
     out.push(`| ${code(kind)} | (none) | | ${NOT_PRODUCED[kind]} |`);
@@ -38,6 +39,17 @@ for (const [kind, spec] of Object.entries(SCHEMA.kinds)) {
   for (const f of fields) if (!spec.fields.includes(f)) problems.push(`${kind}: field ${f} is not in hh's schema`);
   const fixed = spec.fields.filter(f => !fields.includes(f));
   out.push(`| ${code(kind)} | ${code(kind)} | ${fields.map(code).join(', ')} | ${fixed.map(code).join(', ')} |`);
+}
+out.push('', '### List slots', '');
+out.push('A delimited list is one `list` node from its opening to its closing token, present even when empty; an',
+  'undelimited list is a `list` node only when it has items. A slot is delimited when the list sits directly between',
+  "`left_X` and `right_X` children in hh's schema (and before the `...` of an open shape or a tuple, which is in the",
+  'list).', '');
+out.push('| hh kind | Field | Delimited | Between (in hh\'s schema) |', '| --- | --- | --- | --- |');
+for (const slot of [...LIST_SLOTS].sort((a, b) => (a.kind + a.field).localeCompare(b.kind + b.field))) {
+  const [before, after] = neighbours(slot);
+  const around = slot.delimited ? [slot.open, ...slot.inside, slot.close] : [before ?? '(start)', after ?? '(end)'];
+  out.push(`| ${code(slot.kind)} | ${code(slot.field)} | ${slot.delimited ? 'yes' : 'no'} | ${around.map(code).join(', ')} |`);
 }
 out.push('', '| hh token kind | tree-sitter-hack node |', '| --- | --- |');
 for (const token of SCHEMA.variableTokens) {
