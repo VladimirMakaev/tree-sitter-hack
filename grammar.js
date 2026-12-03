@@ -1398,12 +1398,13 @@ export default grammar({
       field('body', $._statement),
     ),
 
-    using_statement_function_scoped: $ => seq(
+    // `using (e);` is this, not a block-scoped using with an empty body.
+    using_statement_function_scoped: $ => prec.dynamic(1, seq(
       optional(field('await_keyword', 'await')),
       'using',
       field('expression', $._statement_expression),
       ';',
-    ),
+    )),
 
     // ------------------------------------------------------------------
     // Constant expressions: what Hack allows in the initializer of a
