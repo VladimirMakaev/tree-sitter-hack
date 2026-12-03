@@ -173,6 +173,7 @@ class ImpureIteratorImpl extends ImpureIterator {
 ========================================================================
 coeffects/ctx_const_redeclared.php
 :error
+:skip
 ========================================================================
 <?hh
 

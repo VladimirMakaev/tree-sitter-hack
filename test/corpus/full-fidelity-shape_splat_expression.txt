@@ -411,6 +411,7 @@ function unexpected_eof(mixed $fields): void {
 ========================================================================
 shape_splat_expression/write_context.php
 :error
+:skip
 ========================================================================
 <?hh
 <<file:__EnableUnstableFeatures(

@@ -13,7 +13,9 @@
 // - an input with expected errors becomes an `:error` test: the parse must
 //   have an error.
 //
-// Inputs listed in script/known-differences.txt are left out.
+// Inputs listed in script/known-differences.txt are left out. Error cases
+// listed in script/hh-only-errors.txt, whose errors hh finds with checks
+// beyond its grammar, are marked :skip.
 //
 // With hh_parse on PATH, the synthetic inputs of test/repros (written for this
 // repository) also become test/corpus/repros.txt, with hh_parse's trees.
@@ -130,11 +132,11 @@ function delimiters(input) {
   return /^(===|---)/m.test(input) ? '|||' : '';
 }
 
-function corpusTest(name, input, tree, error) {
+function corpusTest(name, input, tree, error, skip = false) {
   const suffix = delimiters(input);
   const bar = '='.repeat(72) + suffix;
   const body = `${input}${input.endsWith('\n') ? '' : '\n'}---${suffix}\n\n`;
-  if (error) return `${bar}\n${name}\n:error\n${bar}\n${body}`;
+  if (error) return `${bar}\n${name}\n:error\n${skip ? ':skip\n' : ''}${bar}\n${body}`;
   placeComments(tree);
   return `${bar}\n${name}\n${bar}\n${body}${sexp(tree)}\n`;
 }
@@ -160,6 +162,9 @@ function main() {
     process.exit(1);
   }
   const known = loadKnownDifferences();
+  const hhOnly = new Set(fs.readFileSync(path.join(ROOT, 'script/hh-only-errors.txt'), 'utf8').split('\n')
+    .map(l => l.replace(/#.*/, '').trim()).filter(Boolean));
+  let skippedErrors = 0;
   const groups = new Map();
   let valid = 0;
   let errors = 0;
@@ -181,8 +186,10 @@ function main() {
     const hasErrors = fs.existsSync(errorsFile) && fs.readFileSync(errorsFile, 'utf8').trim() !== '';
     if (hasErrors) errors++;
     else valid++;
+    const skip = hasErrors && hhOnly.has(rel.split(path.sep).join('/'));
+    if (skip) skippedErrors++;
     const test = corpusTest(rel, input, hasErrors ? null : buildTree(JSON.parse(fs.readFileSync(jsonFile, 'utf8'))),
-      hasErrors);
+      hasErrors, skip);
     const group = rel.includes(path.sep) ? rel.split(path.sep)[0] : 'cases';
     if (!groups.has(group)) groups.set(group, []);
     groups.get(group).push(test);
@@ -192,7 +199,8 @@ function main() {
   for (const [group, tests] of groups) {
     fs.writeFileSync(path.join(OUT, `full-fidelity-${group}.txt`), tests.join('\n'), 'latin1');
   }
-  console.log(`${valid} tests with trees, ${errors} error tests, ${skipped} inputs left out, ${groups.size} files`);
+  console.log(`${valid} tests with trees, ${errors} error tests (${skippedErrors} marked :skip), ` +
+    `${skipped} inputs left out, ${groups.size} files`);
   if (hasHhParse()) repros();
   else console.log('hh_parse not found: test/corpus/repros.txt left as it is');
 }

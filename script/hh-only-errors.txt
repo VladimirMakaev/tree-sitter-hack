@@ -1,0 +1,53 @@
+# Full-fidelity error cases whose errors hh finds with checks beyond its
+# grammar (names, enclosing declarations, enabled features, ...). They stay in
+# test/corpus marked :skip; tree-sitter-hack parses them without an error.
+# The path is relative to hphp/hack/test/full_fidelity/cases.
+case_types/case_type_where_clause.php  # needs the file's enabled unstable features
+collection_initializers14.php  # depends on the current namespace (`HH\Vector` only outside namespaces)
+collection_initializers15.php  # depends on the current namespace (`HH\Vector` only outside namespaces)
+inout_in_new.php  # depends on the method name (`__construct`)
+invalid_modifiers_class.php  # modifiers in any order without repeats are not encoded
+invalid_modifiers_method.php  # combinations of method modifiers are not encoded
+method_dispatch_06.php  # needs the enclosing function or method
+method_dispatch_07.php  # needs the enclosing function or method
+method_dispatch_15.php  # needs the enclosing function or method
+method_dispatch_16.php  # needs the enclosing function or method
+module_default.php  # compound module names are not checked
+named_params_closure_type_duplicate_name_bad.php  # needs the names declared so far
+named_params_variadic_position_bad.php  # where a parameter or fallthrough falls in its list is not encoded
+parameter_promotion.php  # needs the names declared so far
+scope_resolution_expression_lval.php  # the targets of assignments are checked except for class constants and shape splats
+test_abstract_methodish_errors.php  # depends on the kind or modifiers of the enclosing class
+test_async_errors.php  # depends on the kind or modifiers of the enclosing class
+test_class_method_declaration.php  # depends on the kind or modifiers of the enclosing class
+test_constructor_destructor.php  # needs the names declared so far
+test_declaration_errors.php  # depends on the kind or modifiers of the enclosing class
+test_errors_array_type.php  # needs the names declared so far
+test_errors_class.php  # modifiers in any order without repeats are not encoded
+test_errors_dynamic_method_call.php  # a dynamic method call with type arguments reads as a call of a function pointer
+test_errors_method.php  # depends on the kind or modifiers of the enclosing class
+test_errors_properties.php  # modifiers in any order without repeats are not encoded
+test_errors_statements.php  # where a parameter or fallthrough falls in its list is not encoded
+test_errors_variadic_param.php  # needs the names declared so far
+test_inout_params_errors.php  # where a parameter or fallthrough falls in its list is not encoded
+test_interface_method_errors.php  # depends on the kind or modifiers of the enclosing class
+test_lambda_variadic_errors.php  # where a parameter or fallthrough falls in its list is not encoded
+test_method_modifier_errors.php  # depends on the kind or modifiers of the enclosing class
+test_visibility_modifier_errors.php  # depends on the kind or modifiers of the enclosing class
+test_xhp_repeated_decl_errors.php  # needs the members declared so far
+this_in_static.php  # needs the enclosing function or method
+use_const_as.php  # needs the names declared so far
+coeffects/ctx_const_redeclared.php  # needs the names declared so far
+concurrent/error/concurrent_nested_with_async_closure_1.php  # needs the statements of the concurrent block
+concurrent/error/concurrent_no_await.php  # needs the statements of the concurrent block
+concurrent/error/concurrent_reuse_lval_2.php  # needs the statements of the concurrent block
+lambda_default_args/static_const.php  # `static::` in a default value: the constant expression rules are shared with constants, where it is allowed
+match_statement/basic_match_statement.php  # needs the file's enabled unstable features
+namespaces/namespace_as_namespace_name3.php  # hh reads `Namespace` as the keyword `namespace` (keywords are case-insensitive there)
+namespaces/namespace_as_namespace_name4.php  # hh reads `namespace namespace\Foo` as two namespaces
+namespaces/preceding_backslash_group_use_clause.php  # names in group use clauses are qualified names
+namespaces/reserved_namespace_token.php  # hh reads `Namespace` as the keyword `namespace` (keywords are case-insensitive there)
+package_v2/require_package_bad2.php  # depends on the attribute name
+package_v2/require_package_bad3.php  # depends on the attribute name
+shape_splat_expression/write_context.php  # the targets of assignments are checked except for class constants and shape splats
+type-refinements/refinement-duplicate-member.php  # needs the names declared so far
