@@ -49,7 +49,7 @@ fields, node for node (hhvm
 | --- | ---: | ---: | ---: | ---: |
 | `hphp/hack/test` | 11,083 | 9,114 | 9,113 | 1 |
 | `hphp/test` | 14,886 | 13,102 | 13,101 | 1 |
-| `test/repros` | 43 | 43 | 43 | 0 |
+| `test/repros` | 54 | 54 | 54 | 0 |
 
 The two known differences are the same construct (see
 [Differences](#differences)). 215 of the 264 full-fidelity error cases parse
@@ -148,6 +148,11 @@ the first child with that field. To test the items of a list, go through the
 an argument that matches `y`, and `has: {field: modifiers, has: {regex:
 ^final$}}` a final class.
 
+To see how a pattern parses, use `--debug-query=pattern`: it shows the
+pattern that ast-grep matches with (`$X` as a metavariable). `--debug-query=ast`,
+`cst` and `sexp` show the raw parse of the pattern text before ast-grep puts
+`µ` for `$`, so they can show an `ERROR` where the pattern is fine.
+
 `test/ast-grep/run.mjs` checks 28 patterns (expressions, names, types,
 statements, members, parameters, arguments, attributes, class members) and 3
 rules against expected matches with ast-grep 0.51.
@@ -227,7 +232,7 @@ run mapping-table`); CI checks that it is current.
 | `methodish_declaration` | `methodish_declaration` | `attribute`, `function_body`, `function_decl_header`, `semicolon` |  |
 | `methodish_trait_resolution` | `methodish_trait_resolution` | `attribute`, `function_decl_header`, `name` | `equal`, `semicolon` |
 | `classish_declaration` | `classish_declaration` | `attribute`, `body`, `extends_keyword`, `extends_list`, `implements_keyword`, `implements_list`, `keyword`, `modifiers`, `name`, `type_parameters`, `xhp` |  |
-| `class_alias_declaration` | `class_alias_declaration` | `name`, `original_name`, `original_type_parameters`, `type_parameters` | `attribute`, `modifiers`, `xhp`, `keyword`, `equal`, `semicolon` |
+| `class_alias_declaration` | `class_alias_declaration` | `keyword`, `name`, `original_name`, `original_type_parameters`, `type_parameters` | `attribute`, `modifiers`, `xhp`, `equal`, `semicolon` |
 | `classish_body` | `classish_body` | `elements` | `left_brace`, `right_brace` |
 | `trait_use` | `trait_use` | `names` | `keyword`, `semicolon` |
 | `require_clause` | `require_clause` | `kind`, `name` | `keyword`, `semicolon` |
@@ -421,6 +426,7 @@ run mapping-table`); CI checks that it is current.
 | --- | --- |
 | `end_of_file` | hh ends every script with a zero-width `end_of_file` node, which holds nothing. tree-sitter-hack leaves it out: a zero-width last child would make every ast-grep pattern that is a whole statement or declaration two nodes (ast-grep's `MultipleNode` error). The script still ends at the end of the file. |
 | `list_item` | Flattened into `list`. A non-empty list is one `list` node with the list's field, as in hh; its items and separators are children of the `list` node, without a field. (The list is kept because ast-grep's `field:` checks only the first child with a field.) |
+| `hashbang` | hh's `#!` token also spans the blank lines before it; tree-sitter-hack's starts at `#!`, the blank lines being whitespace (so that a file can start with a blank line and a heredoc). The script then starts at `#!` too. |
 | `script` | Starts at the first comment of the file, where tree-sitter's root node starts; hh starts it at the first token. |
 | `context_const_declaration` | hh accepts an attribute before a context constant but drops it from its tree (as skipped tokens); tree-sitter-hack keeps it as an `old_attribute_specification` child without a field. |
 | comments | Comments are extras named after hh's trivia kinds (`single_line_comment`, `delimited_comment`, `fix_me`, `ignore_error`, `ignore`, `fall_through`); whitespace is not a node. |
