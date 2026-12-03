@@ -345,6 +345,7 @@ export default grammar({
     [$._parameter_name, $._lvalue_variable],
     [$._list_members, $._lvalue_list],
     [$.list_expression, $._lvalue_list],
+    [$._namespace_use, $._declaration],
     // (end of conflicts)
   ],
 
@@ -354,10 +355,23 @@ export default grammar({
 
     // hh ends the script with a zero-width end_of_file node; tree-sitter-hack
     // leaves it out (README.md: Differences).
+    // Once a file has a namespace in braces, all its code is in such
+    // namespaces (but `use`, file attributes and `module`).
     script: $ => seq(
       optional(field('declarations', $.markup_section)),
-      repeat(field('declarations', choice($._declaration, $._metavariable_name))),
+      choice(
+        repeat(field('declarations', choice($._declaration, $._metavariable_name))),
+        seq(
+          repeat(field('declarations', $._namespace_use)),
+          field('declarations', alias($._bracketed_namespace, $.namespace_declaration)),
+          repeat(field('declarations', choice(alias($._bracketed_namespace, $.namespace_declaration),
+            $._namespace_use))),
+        ),
+      ),
     ),
+
+    _namespace_use: $ => choice($.namespace_use_declaration, $.namespace_group_use_declaration,
+      $.file_attribute_specification, $.module_membership_declaration),
 
     markup_section: $ => choice(
       seq(field('hashbang', $.hashbang), optional(field('suffix', $.markup_suffix))),
@@ -444,7 +458,7 @@ export default grammar({
       $.case_type_declaration,
       $.enum_declaration,
       $.enum_class_declaration,
-      $.namespace_declaration,
+      alias($._unbracketed_namespace, $.namespace_declaration),
       $.namespace_use_declaration,
       $.namespace_group_use_declaration,
       $.classish_declaration,
@@ -493,17 +507,18 @@ export default grammar({
       'readonly', 'static'),
 
     // Only a newtype has constraints; a type alias is not a type constant.
+    // `module newtype` has no modifiers.
     alias_declaration: $ => seq(
       optional(field('attribute_spec', $.old_attribute_specification)),
-      optional(field('modifiers', $._toplevel_modifiers)),
-      optional(field('module_kw_opt', 'module')),
       choice(
         seq(
+          optional(field('modifiers', $._toplevel_modifiers)),
           field('keyword', 'type'),
           field('name', $.name),
           optional(field('generic_parameter', $.type_parameters)),
         ),
         seq(
+          choice(optional(field('modifiers', $._toplevel_modifiers)), field('module_kw_opt', 'module')),
           field('keyword', 'newtype'),
           field('name', $.name),
           optional(field('generic_parameter', $.type_parameters)),
@@ -579,7 +594,7 @@ export default grammar({
     enumerator: $ => seq(
       // Any keyword but `class`.
       field('name', choice($.name, alias(choice(...KEYWORDS.filter(k => k !== 'class'), ...anyCase('null'),
-        ...anyCase('true'), ...anyCase('false')), $.name))),
+        ...anyCase('true'), ...anyCase('false')), $.name), seq('class', $._never))),
       '=',
       field('value', $._constant_expression),
       ';',
@@ -615,6 +630,16 @@ export default grammar({
       field('body', choice($.namespace_body, $.namespace_empty_body)),
     ),
 
+    _bracketed_namespace: $ => seq(
+      field('header', $.namespace_declaration_header),
+      field('body', $.namespace_body),
+    ),
+
+    _unbracketed_namespace: $ => seq(
+      field('header', $.namespace_declaration_header),
+      field('body', $.namespace_empty_body),
+    ),
+
     namespace_declaration_header: $ => seq(
       'namespace',
       optional(field('name', choice($._class_name, alias($._non_reserved_keyword, $.name)))),
@@ -622,7 +647,8 @@ export default grammar({
 
     namespace_body: $ => seq(
       '{',
-      repeat(field('declarations', choice($._declaration, $._metavariable_name))),
+      repeat(field('declarations', choice($._declaration, alias($._bracketed_namespace, $.namespace_declaration),
+        $._metavariable_name))),
       '}',
     ),
 
@@ -1088,7 +1114,8 @@ export default grammar({
       field('left_operand', $._lvalue),
       field('operator', choice('=', '+=', '-=', '*=', '/=', '**=', '.=', '%=', '&=', '|=', '^=', '<<=', '>>=',
         '??=')),
-      field('right_operand', choice($._expression, $._assignment)),
+      // Hack rejects `$a = $b = 1`.
+      field('right_operand', $._expression),
     )),
 
     _update: $ => choice(
@@ -1138,6 +1165,7 @@ export default grammar({
     // An `inout` argument: a variable or an element of one.
     _inout_lvalue: $ => choice(
       alias($._inout_variable, $.variable),
+      $._rejected_variable,
       alias($._inout_subscript, $.subscript_expression),
       alias($._inout_parenthesized, $.parenthesized_expression),
       alias($._dollar_expression, $.prefix_unary_expression),
@@ -2506,16 +2534,25 @@ export default grammar({
       ')',
     ),
 
+    // Only a named parameter has a name, and it needs one (unless variadic).
     closure_parameter_type_specifier: $ => choice(
       seq(
         optional(field('optional', 'optional')),
         optional(field('call_convention', 'inout')),
-        optional(field('named', 'named')),
         optional(field('readonly', 'readonly')),
         optional(field('pre_ellipsis', '...')),
         field('type', $._type_specifier),
-        optional(field('name', alias($._variable_token, $.variable))),
         optional(field('ellipsis', '...')),
+      ),
+      seq(
+        optional(field('optional', 'optional')),
+        field('named', 'named'),
+        optional(field('readonly', 'readonly')),
+        field('type', $._type_specifier),
+        choice(
+          field('name', alias($._variable_token, $.variable)),
+          field('ellipsis', '...'),
+        ),
       ),
       field('ellipsis', '...'),
     ),

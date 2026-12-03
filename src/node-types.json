@@ -6567,9 +6567,13 @@
     "named": true,
     "fields": {
       "name": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
+          {
+            "type": "class",
+            "named": false
+          },
           {
             "type": "name",
             "named": true
