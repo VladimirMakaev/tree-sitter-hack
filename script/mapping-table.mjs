@@ -20,6 +20,9 @@ const problems = [];
 
 const out = [];
 out.push('| hh kind | tree-sitter-hack node | Fields | Children without a field (fixed tokens) |', '| --- | --- | --- | --- |');
+// hh's list is not in its schema.
+if (!named.has('list')) problems.push('list is not a node type');
+out.push(`| ${code('list')} | ${code('list')} | | The items and separators of a non-empty list |`);
 for (const [kind, spec] of Object.entries(SCHEMA.kinds)) {
   if (NOT_PRODUCED[kind]) {
     out.push(`| ${code(kind)} | (none) | | ${NOT_PRODUCED[kind]} |`);
@@ -58,7 +61,7 @@ out.push('', '## Differences', '', '| Difference | |', '| --- | --- |');
 for (const [what, why] of DIFFERENCES) out.push(`| ${what} | ${why} |`);
 
 // Every named node type must be an hh kind, token or trivia.
-const known = new Set([...Object.keys(SCHEMA.kinds), ...SCHEMA.variableTokens, ...SCHEMA.trivia]);
+const known = new Set(['list', ...Object.keys(SCHEMA.kinds), ...SCHEMA.variableTokens, ...SCHEMA.trivia]);
 for (const type of named.keys()) {
   if (!known.has(type) && !type.startsWith('_')) problems.push(`node type ${type} is not an hh kind, token or trivia`);
 }

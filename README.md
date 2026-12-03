@@ -16,21 +16,25 @@ function greet(string $name): string {
 
 ```
 (script
-  declarations: (markup_section suffix: (markup_suffix name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (return_statement
-        expression: (literal
-          expression: (double_quoted_string_literal_head)
-          expression: (embedded_braced_expression
-            expression: (variable expression: (variable)))
-          expression: (double_quoted_string_literal_tail))))))
+  declarations: (list
+    (markup_section suffix: (markup_suffix name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (return_statement
+            expression: (literal
+              expression: (list
+                (double_quoted_string_literal_head)
+                (embedded_braced_expression
+                  expression: (variable expression: (variable)))
+                (double_quoted_string_literal_tail)))))))))
 ```
 
 ## Status
@@ -138,9 +142,15 @@ customLanguages:
 ast-grep run --custom-languages allow --lang hack --pattern 'class $C extends $P { $$$BODY }'
 ```
 
+Lists are `list` nodes because a `field:` in an ast-grep rule checks only
+the first child with that field. To test the items of a list, go through the
+`list` node: `has: {field: argument_list, has: {regex: y}}` finds a call with
+an argument that matches `y`, and `has: {field: modifiers, has: {regex:
+^final$}}` a final class.
+
 `test/ast-grep/run.mjs` checks 28 patterns (expressions, names, types,
-statements, members, parameters, arguments, attributes, class members)
-against expected matches with ast-grep 0.51.
+statements, members, parameters, arguments, attributes, class members) and 3
+rules against expected matches with ast-grep 0.51.
 
 ## Performance
 
@@ -152,8 +162,7 @@ tree-sitter 0.27.2 CLI, best of three runs (`node script/perf.mjs`):
 | tree-sitter-hack | 0.92 s | 10.1 MB/s | 0 |
 | [slackhq/tree-sitter-hack](https://github.com/slackhq/tree-sitter-hack) `bc5b3a1` | 0.88 s | 10.6 MB/s | 1,642 |
 
-`src/parser.c` has 14,000 states (slackhq's has 6,500), most of them for
-hh's tree shapes and the errors above.
+`src/parser.c` has 9,200 states (slackhq's has 6,500).
 
 ## Naming
 
@@ -165,8 +174,9 @@ The tree is hh's full-fidelity parse tree (`hh_parse
 - a child has the field that hh's schema names, without the kind's prefix:
   hh's `function_call_receiver` is the field `receiver` of
   `function_call_expression`;
-- hh's `list` and `list_item` wrappers are flattened: the items and separators
-  of a list are children of the node that holds the list, in the list's field;
+- a non-empty list is one `list` node with the list's field, as in hh; hh's
+  `list_item` wrappers are flattened into it, so the items and separators of
+  the list are its children, without a field (an empty list is absent);
 - missing children are absent;
 - tokens with variable text are named leaf nodes with hh's token kind names
   (`name`, `variable`, `decimal_literal`, `XHP_element_name`, ...); keywords
@@ -179,6 +189,7 @@ run mapping-table`); CI checks that it is current.
 
 | hh kind | tree-sitter-hack node | Fields | Children without a field (fixed tokens) |
 | --- | --- | --- | --- |
+| `list` | `list` | | The items and separators of a non-empty list |
 | `end_of_file` | (none) | | hh ends every script with a zero-width `end_of_file` node; tree-sitter-hack leaves it out (see Differences). |
 | `script` | `script` | `declarations` |  |
 | `qualified_name` | `qualified_name` | `parts` |  |
@@ -357,7 +368,7 @@ run mapping-table`); CI checks that it is current.
 | `union_type_specifier` | `union_type_specifier` | `types` | `left_paren`, `right_paren` |
 | `intersection_type_specifier` | `intersection_type_specifier` | `types` | `left_paren`, `right_paren` |
 | `error` | (none) | | hh's error recovery node; tree-sitter produces `ERROR` and `MISSING` nodes instead. |
-| `list_item` | (none) | | Lists are flattened: the items and separators of a list are children of the node that holds the list. |
+| `list_item` | (none) | | Flattened into `list`: the items and separators of a list are children of its `list` node, without a field. |
 | `enum_class_label` | `enum_class_label` | `expression`, `qualifier` | `hash` |
 | `module_declaration` | `module_declaration` | `attribute_spec`, `name` | `new_keyword`, `module_keyword`, `left_brace`, `right_brace` |
 | `module_membership_declaration` | `module_membership_declaration` | `name` | `module_keyword`, `semicolon` |
@@ -409,6 +420,7 @@ run mapping-table`); CI checks that it is current.
 | Difference | |
 | --- | --- |
 | `end_of_file` | hh ends every script with a zero-width `end_of_file` node, which holds nothing. tree-sitter-hack leaves it out: a zero-width last child would make every ast-grep pattern that is a whole statement or declaration two nodes (ast-grep's `MultipleNode` error). The script still ends at the end of the file. |
+| `list_item` | Flattened into `list`. A non-empty list is one `list` node with the list's field, as in hh; its items and separators are children of the `list` node, without a field. (The list is kept because ast-grep's `field:` checks only the first child with a field.) |
 | `script` | Starts at the first comment of the file, where tree-sitter's root node starts; hh starts it at the first token. |
 | `context_const_declaration` | hh accepts an attribute before a context constant but drops it from its tree (as skipped tokens); tree-sitter-hack keeps it as an `old_attribute_specification` child without a field. |
 | comments | Comments are extras named after hh's trivia kinds (`single_line_comment`, `delimited_comment`, `fix_me`, `ignore_error`, `ignore`, `fall_through`); whitespace is not a node. |
