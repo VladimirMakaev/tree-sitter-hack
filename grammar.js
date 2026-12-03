@@ -119,6 +119,16 @@ function listMembers(member) {
   return choice(seq(optional(member), repeat1(seq(',', optional(member)))), member);
 }
 
+function cxIntrinsic($, keyword, member) {
+  return seq(
+    keyword,
+    optional(field('explicit_type', $.type_arguments)),
+    '[',
+    commaList('members', member),
+    ']',
+  );
+}
+
 function classishNameAndParents($, canExtend, canImplement) {
   return [
     field('name', choice($.name, $.XHP_class_name, $._reserved_type_name)),
@@ -571,7 +581,7 @@ export default grammar({
       field('name', choice($.name, alias(choice(...KEYWORDS.filter(k => k !== 'class'), ...anyCase('null'),
         ...anyCase('true'), ...anyCase('false')), $.name))),
       '=',
-      field('value', $._expression),
+      field('value', $._constant_expression),
       ';',
     ),
 
@@ -681,12 +691,12 @@ export default grammar({
 
     constant_declarator: $ => seq(
       field('name', $._constant_name),
-      field('initializer', $.simple_initializer),
+      field('initializer', alias($._constant_initializer, $.simple_initializer)),
     ),
 
     _abstract_constant_declarator: $ => seq(
       field('name', $._constant_name),
-      optional(field('initializer', $.simple_initializer)),
+      optional(field('initializer', alias($._constant_initializer, $.simple_initializer))),
     ),
 
     _constant_name: $ => choice($.name, alias($._keyword_as_name, $.name)),
@@ -734,11 +744,11 @@ export default grammar({
       optional(field('readonly', 'readonly')),
       choice(
         seq(field('type', $._type_specifier), optional($._parameter_name),
-          optional(field('default_value', $.simple_initializer))),
-        seq($._parameter_name, optional(field('default_value', $.simple_initializer))),
+          optional(field('default_value', alias($._constant_initializer, $.simple_initializer)))),
+        seq($._parameter_name, optional(field('default_value', alias($._constant_initializer, $.simple_initializer)))),
         seq(optional(field('type', $._type_specifier)), field('ellipsis', '...'), optional($._parameter_name)),
         seq(field('pre_ellipsis', '...'), field('type', $._type_specifier), optional($._parameter_name),
-          optional(field('default_value', $.simple_initializer))),
+          optional(field('default_value', alias($._constant_initializer, $.simple_initializer)))),
       ),
     ),
 
@@ -895,7 +905,7 @@ export default grammar({
 
     property_declarator: $ => seq(
       field('name', alias($._variable_token, $.variable)),
-      optional(field('initializer', $.simple_initializer)),
+      optional(field('initializer', alias($._constant_initializer, $.simple_initializer))),
     ),
 
     type_const_declaration: $ => seq(
@@ -956,7 +966,7 @@ export default grammar({
     xhp_class_attribute: $ => seq(
       field('type', choice($._type_specifier, $.xhp_enum_type, alias($._var_type_specifier, $.simple_type_specifier))),
       field('name', $.XHP_element_name),
-      optional(field('initializer', $.simple_initializer)),
+      optional(field('initializer', alias($._constant_initializer, $.simple_initializer))),
       optional(field('required', choice($.xhp_required, $.xhp_lateinit))),
     ),
 
@@ -1359,6 +1369,182 @@ export default grammar({
       field('expression', $._statement_expression),
       ';',
     ),
+
+    // ------------------------------------------------------------------
+    // Constant expressions: what Hack allows in the initializer of a
+    // constant, property, enumerator or XHP attribute, and as the default
+    // value of a parameter. Literals without interpolation, names, class
+    // constants, `nameof`, arithmetic, comparisons, `?:`, collections of
+    // constants, calls of `array_mark_legacy`, `array_unmark_legacy`,
+    // `UNSAFE_CAST` and `UNSAFE_NONNULL_CAST`, and `new` (in enum classes).
+    // The nodes are those of the same expressions anywhere else.
+
+    _constant_initializer: $ => seq(
+      '=',
+      field('value', $._constant_expression),
+    ),
+
+    _constant_expression: $ => choice(
+      alias($._cx_literal, $.literal),
+      $.name,
+      $.qualified_name,
+      $.prefixed_string,
+      alias($._cx_prefix_unary, $.prefix_unary_expression),
+      alias($._cx_binary, $.binary_expression),
+      alias($._cx_conditional, $.conditional_expression),
+      alias($._cx_parenthesized, $.parenthesized_expression),
+      alias($._cx_collection, $.collection_literal_expression),
+      alias($._cx_tuple, $.tuple_expression),
+      alias($._cx_vec, $.vector_intrinsic_expression),
+      alias($._cx_keyset, $.keyset_intrinsic_expression),
+      alias($._cx_varray, $.varray_intrinsic_expression),
+      alias($._cx_dict, $.dictionary_intrinsic_expression),
+      alias($._cx_darray, $.darray_intrinsic_expression),
+      alias($._cx_shape, $.shape_expression),
+      alias($._cx_scope_resolution, $.scope_resolution_expression),
+      alias($._cx_nameof, $.nameof_expression),
+      alias($._cx_call, $.function_call_expression),
+      // Allowed in enum classes.
+      $.object_creation_expression,
+    ),
+
+    _cx_literal: $ => field('expression', choice(
+      $.decimal_literal,
+      $.octal_literal,
+      $.hexadecimal_literal,
+      $.binary_literal,
+      $.floating_literal,
+      $.single_quoted_string_literal,
+      $.double_quoted_string_literal,
+      $.heredoc_string_literal,
+      $.nowdoc_string_literal,
+      $._boolean_literal,
+      $._null,
+    )),
+
+    _cx_prefix_unary: $ => prec.right(PREC.unary, seq(
+      field('operator', choice('!', '~', '-', '+')),
+      field('operand', $._constant_expression),
+    )),
+
+    _cx_binary: $ => choice(
+      ...[
+        [PREC.conditional, '?:'],
+        [PREC.logical_or, '||'],
+        [PREC.logical_and, '&&'],
+        [PREC.bit_or, '|'],
+        [PREC.bit_xor, '^'],
+        [PREC.bit_and, '&'],
+        [PREC.equality, choice('==', '===', '!=', '!==')],
+        [PREC.comparison, choice('<=>', '<', '<=', '>', '>=')],
+        [PREC.shift, choice('<<', '>>')],
+        [PREC.additive, choice('+', '-', '.')],
+        [PREC.multiplicative, choice('*', '/', '%')],
+      ].map(([p, op]) => prec.left(p, seq(
+        field('left_operand', $._constant_expression),
+        field('operator', op),
+        field('right_operand', $._constant_expression),
+      ))),
+      prec.right(PREC.cast, seq(
+        field('left_operand', $._constant_expression),
+        field('operator', '**'),
+        field('right_operand', $._constant_expression),
+      )),
+    ),
+
+    _cx_conditional: $ => prec.left(PREC.conditional, seq(
+      field('test', $._constant_expression),
+      '?',
+      optional(field('consequence', $._constant_expression)),
+      ':',
+      field('alternative', $._constant_expression),
+    )),
+
+    _cx_parenthesized: $ => seq(
+      '(',
+      field('expression', $._constant_expression),
+      ')',
+    ),
+
+    _cx_collection: $ => choice(
+      seq(
+        $._collection_values,
+        field('name', $._collection_name),
+        '{',
+        commaList('initializers', $._constant_expression),
+        '}',
+      ),
+      seq(
+        $._collection_keys_and_values,
+        field('name', $._collection_name),
+        '{',
+        commaList('initializers', alias($._cx_element, $.element_initializer)),
+        '}',
+      ),
+    ),
+
+    _cx_element: $ => seq(
+      field('key', $._constant_expression),
+      '=>',
+      field('value', $._constant_expression),
+    ),
+
+    _cx_tuple: $ => seq(
+      'tuple',
+      '(',
+      optional(field('items', commaSep1Trailing($._constant_expression))),
+      ')',
+    ),
+
+    _cx_vec: $ => cxIntrinsic($, 'vec', $._constant_expression),
+    _cx_keyset: $ => cxIntrinsic($, 'keyset', $._constant_expression),
+    _cx_varray: $ => cxIntrinsic($, 'varray', $._constant_expression),
+    _cx_dict: $ => cxIntrinsic($, 'dict', alias($._cx_element, $.element_initializer)),
+    _cx_darray: $ => cxIntrinsic($, 'darray', alias($._cx_element, $.element_initializer)),
+
+    _cx_shape: $ => seq(
+      'shape',
+      '(',
+      optional(field('fields', commaSep1Trailing(choice(
+        alias($._cx_field, $.field_initializer),
+        alias($._cx_shape_splat, $.shape_splat_expression),
+      )))),
+      ')',
+    ),
+
+    _cx_field: $ => seq(
+      field('name', choice(alias($._plain_string_literal, $.literal),
+        alias($._cx_scope_resolution, $.scope_resolution_expression), alias($._cx_nameof, $.nameof_expression))),
+      '=>',
+      field('value', $._constant_expression),
+    ),
+
+    _cx_shape_splat: $ => seq(
+      '...',
+      field('expression', $._constant_expression),
+    ),
+
+    _cx_scope_resolution: $ => prec(PREC.scope, seq(
+      field('qualifier', choice($.name, $.qualified_name, $.XHP_class_name, 'self', 'parent', 'static')),
+      field('operator', '::'),
+      field('name', choice($.name, 'class')),
+    )),
+
+    _cx_nameof: $ => prec.right(PREC.clone, seq(
+      'nameof',
+      field('target', choice($.name, $.qualified_name, $.XHP_class_name, alias('self', $.name))),
+    )),
+
+    _cx_call: $ => prec(PREC.call, seq(
+      field('receiver', choice(
+        alias(choice('array_mark_legacy', 'array_unmark_legacy', 'UNSAFE_CAST', 'UNSAFE_NONNULL_CAST'), $.name),
+        $.qualified_name,
+      )),
+      optional(field('type_args', $.type_arguments)),
+      '(',
+      commaList('argument_list', $._constant_expression),
+      ')',
+    )),
 
     // ------------------------------------------------------------------
     // Expressions

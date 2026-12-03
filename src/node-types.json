@@ -6578,30 +6578,10 @@
       },
       "value": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
           {
-            "type": "XHP_class_name",
-            "named": true
-          },
-          {
-            "type": "anonymous_function",
-            "named": true
-          },
-          {
-            "type": "as_expression",
-            "named": true
-          },
-          {
-            "type": "awaitable_creation_expression",
-            "named": true
-          },
-          {
             "type": "binary_expression",
-            "named": true
-          },
-          {
-            "type": "cast_expression",
             "named": true
           },
           {
@@ -6621,39 +6601,7 @@
             "named": true
           },
           {
-            "type": "empty",
-            "named": false
-          },
-          {
-            "type": "enum_class_label",
-            "named": true
-          },
-          {
-            "type": "et_splice_expression",
-            "named": true
-          },
-          {
-            "type": "eval_expression",
-            "named": true
-          },
-          {
             "type": "function_call_expression",
-            "named": true
-          },
-          {
-            "type": "function_pointer_expression",
-            "named": true
-          },
-          {
-            "type": "inclusion_expression",
-            "named": true
-          },
-          {
-            "type": "is_expression",
-            "named": true
-          },
-          {
-            "type": "isset_expression",
             "named": true
           },
           {
@@ -6661,19 +6609,7 @@
             "named": true
           },
           {
-            "type": "lambda_expression",
-            "named": true
-          },
-          {
-            "type": "list_expression",
-            "named": true
-          },
-          {
             "type": "literal",
-            "named": true
-          },
-          {
-            "type": "member_selection_expression",
             "named": true
           },
           {
@@ -6685,19 +6621,7 @@
             "named": true
           },
           {
-            "type": "namespace",
-            "named": false
-          },
-          {
-            "type": "nullable_as_expression",
-            "named": true
-          },
-          {
             "type": "object_creation_expression",
-            "named": true
-          },
-          {
-            "type": "package_expression",
             "named": true
           },
           {
@@ -6705,15 +6629,7 @@
             "named": true
           },
           {
-            "type": "pipe_variable",
-            "named": true
-          },
-          {
             "type": "prefix_unary_expression",
-            "named": true
-          },
-          {
-            "type": "prefixed_code",
             "named": true
           },
           {
@@ -6725,10 +6641,6 @@
             "named": true
           },
           {
-            "type": "safe_member_selection_expression",
-            "named": true
-          },
-          {
             "type": "scope_resolution_expression",
             "named": true
           },
@@ -6737,19 +6649,7 @@
             "named": true
           },
           {
-            "type": "subscript_expression",
-            "named": true
-          },
-          {
             "type": "tuple_expression",
-            "named": true
-          },
-          {
-            "type": "unset",
-            "named": false
-          },
-          {
-            "type": "variable",
             "named": true
           },
           {
@@ -6758,14 +6658,6 @@
           },
           {
             "type": "vector_intrinsic_expression",
-            "named": true
-          },
-          {
-            "type": "xhp_expression",
-            "named": true
-          },
-          {
-            "type": "yield_expression",
             "named": true
           }
         ]
