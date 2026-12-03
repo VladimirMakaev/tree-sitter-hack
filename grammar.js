@@ -1337,7 +1337,7 @@ export default grammar({
     lambda_signature: $ => seq(
       optional(seq(
         field('function_keyword', 'function'),
-        field('type_parameters', $.type_parameters),
+        optional(field('type_parameters', $.type_parameters)),
       )),
       '(',
       commaList('parameters', $.parameter_declaration),
