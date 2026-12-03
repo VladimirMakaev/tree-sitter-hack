@@ -1,0 +1,392 @@
+// External scanner for tree-sitter-hack.
+//
+// Hack's lexer (hphp/hack/src/parser/core/lexer.rs) reads a few tokens with
+// rules that a context-free lexer cannot express; this scanner reads them:
+//
+// - the zero-width end-of-file token, which Hack keeps in the tree;
+// - a `#!` line at the start of the file;
+// - `$$` (the pipe variable), which is `$` followed by a variable in `$$x`;
+// - double-quoted strings and heredocs, split into head, body and tail
+//   pieces around embedded expressions, nowdocs, and the `->` and `[` that
+//   continue an embedded variable;
+// - XHP body text and XHP comments, where `//` and `/*` are text;
+// - `?as`, which is `?` followed by a name in `?asx`.
+
+#include "tree_sitter/parser.h"
+
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+
+enum TokenType {
+  END_OF_FILE,
+  HASHBANG,
+  DOLLAR_DOLLAR,
+  DQ_LITERAL,
+  DQ_HEAD,
+  STRING_BODY,
+  DQ_TAIL,
+  HEREDOC_LITERAL,
+  HEREDOC_HEAD,
+  HEREDOC_TAIL,
+  NOWDOC_LITERAL,
+  EMBEDDED_ARROW,
+  EMBEDDED_LEFT_BRACKET,
+  XHP_BODY,
+  XHP_COMMENT,
+  QUESTION_AS,
+  ERROR_SENTINEL,
+};
+
+// The strings being read: a stack, since an embedded braced expression can
+// hold another string.
+#define MAX_DEPTH 32
+#define MAX_LABEL 64
+
+typedef struct {
+  bool heredoc;
+  uint8_t label_length;
+  char label[MAX_LABEL];
+} String;
+
+typedef struct {
+  uint8_t depth;
+  String strings[MAX_DEPTH];
+} Scanner;
+
+static inline void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
+
+static inline void skip(TSLexer *lexer) { lexer->advance(lexer, true); }
+
+// A name starts with a letter, `_` or any character from 0x7f up.
+static inline bool is_name_start(int32_t c) {
+  return c == '_' || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c >= 0x7f;
+}
+
+static inline bool is_name_char(int32_t c) { return is_name_start(c) || (c >= '0' && c <= '9'); }
+
+static inline bool is_newline(int32_t c) { return c == '\n' || c == '\r'; }
+
+static void skip_whitespace(TSLexer *lexer) {
+  while (lexer->lookahead == ' ' || lexer->lookahead == '\t' || lexer->lookahead == '\r' ||
+         lexer->lookahead == '\n') {
+    skip(lexer);
+  }
+}
+
+// Consumes a newline (\n, \r or \r\n).
+static void advance_newline(TSLexer *lexer) {
+  if (lexer->lookahead == '\r') {
+    advance(lexer);
+    if (lexer->lookahead == '\n') advance(lexer);
+  } else if (lexer->lookahead == '\n') {
+    advance(lexer);
+  }
+}
+
+// At the start of a line: whether the heredoc label follows, then a newline
+// or `;` and a newline. Consumes the label (and more when it does not match);
+// the caller marks the end first.
+static bool scan_heredoc_tail(TSLexer *lexer, const String *s) {
+  for (unsigned i = 0; i < s->label_length; i++) {
+    if (lexer->lookahead != (unsigned char)s->label[i]) return false;
+    advance(lexer);
+  }
+  lexer->mark_end(lexer);
+  if (is_newline(lexer->lookahead)) return true;
+  if (lexer->lookahead == ';') {
+    advance(lexer);
+    return is_newline(lexer->lookahead);
+  }
+  return false;
+}
+
+// Reads the text of a string up to its end or to an embedded expression.
+// `start` is true when the opening delimiter was just read: then the piece is
+// a head, or the whole literal if the string has no embedded expression.
+static bool scan_string_text(Scanner *scanner, TSLexer *lexer, const String *s, bool start,
+                             bool at_line_start, bool has_text) {
+  has_text = has_text || start;
+  lexer->mark_end(lexer);
+  for (;;) {
+    int32_t c = lexer->lookahead;
+    if (lexer->eof(lexer)) return false;
+    if (s->heredoc && at_line_start && c == (unsigned char)s->label[0]) {
+      if (scan_heredoc_tail(lexer, s)) {
+        lexer->result_symbol = start ? HEREDOC_LITERAL : HEREDOC_TAIL;
+        if (!start) scanner->depth--;
+        return true;
+      }
+      // Not the end: the label characters are text.
+      lexer->mark_end(lexer);
+      has_text = true;
+      at_line_start = false;
+      continue;
+    }
+    at_line_start = false;
+    if (!s->heredoc && c == '"') {
+      advance(lexer);
+      lexer->mark_end(lexer);
+      lexer->result_symbol = start ? DQ_LITERAL : DQ_TAIL;
+      if (!start) scanner->depth--;
+      return true;
+    }
+    if (c == '\\') {
+      advance(lexer);
+      if (!lexer->eof(lexer)) {
+        at_line_start = is_newline(lexer->lookahead);
+        if (lexer->lookahead == '\r') {
+          advance(lexer);
+          if (lexer->lookahead == '\n') advance(lexer);
+        } else {
+          advance(lexer);
+        }
+      }
+      lexer->mark_end(lexer);
+      has_text = true;
+      continue;
+    }
+    if (c == '$' || c == '{') {
+      advance(lexer);
+      int32_t d = lexer->lookahead;
+      bool embedded = c == '$' ? (is_name_start(d) || d == '{') : d == '$';
+      if (embedded) break;
+      lexer->mark_end(lexer);
+      has_text = true;
+      continue;
+    }
+    if (is_newline(c)) {
+      advance_newline(lexer);
+      at_line_start = true;
+    } else {
+      advance(lexer);
+    }
+    lexer->mark_end(lexer);
+    has_text = true;
+  }
+  // An embedded expression follows the text read so far.
+  if (!has_text) return false;
+  if (start) {
+    lexer->result_symbol = s->heredoc ? HEREDOC_HEAD : DQ_HEAD;
+    if (scanner->depth < MAX_DEPTH) {
+      scanner->strings[scanner->depth++] = *s;
+    }
+  } else {
+    lexer->result_symbol = STRING_BODY;
+  }
+  return true;
+}
+
+// At `<<<`: a heredoc or a nowdoc.
+static bool scan_heredoc(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
+  for (int i = 0; i < 3; i++) {
+    if (lexer->lookahead != '<') return false;
+    advance(lexer);
+  }
+  while (lexer->lookahead == ' ' || lexer->lookahead == '\t') advance(lexer);
+  int32_t quote = 0;
+  if (lexer->lookahead == '\'' || lexer->lookahead == '"') {
+    quote = lexer->lookahead;
+    advance(lexer);
+  }
+  String s = {.heredoc = true, .label_length = 0};
+  if (!is_name_start(lexer->lookahead)) return false;
+  while (is_name_char(lexer->lookahead)) {
+    if (s.label_length == MAX_LABEL) return false;
+    s.label[s.label_length++] = (char)lexer->lookahead;
+    advance(lexer);
+  }
+  if (quote) {
+    if (lexer->lookahead != quote) return false;
+    advance(lexer);
+  }
+  if (!is_newline(lexer->lookahead)) return false;
+  advance_newline(lexer);
+  if (quote == '\'') {
+    if (!valid_symbols[NOWDOC_LITERAL]) return false;
+    // A nowdoc: lines up to the label.
+    for (;;) {
+      if (scan_heredoc_tail(lexer, &s)) {
+        lexer->result_symbol = NOWDOC_LITERAL;
+        return true;
+      }
+      while (!lexer->eof(lexer) && !is_newline(lexer->lookahead)) advance(lexer);
+      if (lexer->eof(lexer)) return false;
+      advance_newline(lexer);
+    }
+  }
+  if (!valid_symbols[HEREDOC_LITERAL] && !valid_symbols[HEREDOC_HEAD]) return false;
+  return scan_string_text(scanner, lexer, &s, true, true, false);
+}
+
+void *tree_sitter_hack_external_scanner_create(void) {
+  Scanner *scanner = calloc(1, sizeof(Scanner));
+  return scanner;
+}
+
+void tree_sitter_hack_external_scanner_destroy(void *payload) { free(payload); }
+
+unsigned tree_sitter_hack_external_scanner_serialize(void *payload, char *buffer) {
+  Scanner *scanner = payload;
+  unsigned size = 0;
+  buffer[size++] = (char)scanner->depth;
+  for (unsigned i = 0; i < scanner->depth; i++) {
+    const String *s = &scanner->strings[i];
+    if (size + 2 + s->label_length > TREE_SITTER_SERIALIZATION_BUFFER_SIZE) break;
+    buffer[size++] = (char)s->heredoc;
+    buffer[size++] = (char)s->label_length;
+    memcpy(&buffer[size], s->label, s->label_length);
+    size += s->label_length;
+  }
+  return size;
+}
+
+void tree_sitter_hack_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
+  Scanner *scanner = payload;
+  scanner->depth = 0;
+  if (length == 0) return;
+  unsigned size = 0;
+  uint8_t depth = (uint8_t)buffer[size++];
+  for (unsigned i = 0; i < depth && size + 2 <= length; i++) {
+    String *s = &scanner->strings[i];
+    s->heredoc = buffer[size++];
+    s->label_length = (uint8_t)buffer[size++];
+    if (size + s->label_length > length) break;
+    memcpy(s->label, &buffer[size], s->label_length);
+    size += s->label_length;
+    scanner->depth = (uint8_t)(i + 1);
+  }
+}
+
+bool tree_sitter_hack_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
+  Scanner *scanner = payload;
+
+  // Error recovery: let the internal lexer read.
+  if (valid_symbols[ERROR_SENTINEL]) return false;
+
+  // Inside a string, after an embedded expression.
+  if ((valid_symbols[STRING_BODY] || valid_symbols[DQ_TAIL] || valid_symbols[HEREDOC_TAIL]) &&
+      scanner->depth > 0) {
+    const String *s = &scanner->strings[scanner->depth - 1];
+    if (valid_symbols[EMBEDDED_ARROW] && lexer->lookahead == '-') {
+      advance(lexer);
+      if (lexer->lookahead == '>') {
+        advance(lexer);
+        lexer->mark_end(lexer);
+        if (is_name_start(lexer->lookahead)) {
+          lexer->result_symbol = EMBEDDED_ARROW;
+          return true;
+        }
+      }
+      // Text: read on from here.
+      String copy = *s;
+      return scan_string_text(scanner, lexer, &copy, false, false, true);
+    }
+    if (valid_symbols[EMBEDDED_LEFT_BRACKET] && lexer->lookahead == '[') {
+      advance(lexer);
+      lexer->mark_end(lexer);
+      lexer->result_symbol = EMBEDDED_LEFT_BRACKET;
+      return true;
+    }
+    String copy = *s;
+    return scan_string_text(scanner, lexer, &copy, false, false, false);
+  }
+
+  if (valid_symbols[HASHBANG] && (lexer->lookahead == '#' || lexer->lookahead == ' ' || lexer->lookahead == '\t' ||
+                                  is_newline(lexer->lookahead))) {
+    // Hack's #! token starts at the start of the file and spans the blank
+    // lines before it.
+    while (lexer->lookahead == ' ' || lexer->lookahead == '\t' || is_newline(lexer->lookahead)) advance(lexer);
+    if (lexer->lookahead != '#') return false;
+    advance(lexer);
+    if (lexer->lookahead != '!') return false;
+    while (!lexer->eof(lexer) && !is_newline(lexer->lookahead)) advance(lexer);
+    lexer->mark_end(lexer);
+    lexer->result_symbol = HASHBANG;
+    return true;
+  }
+
+  if (valid_symbols[XHP_BODY] || valid_symbols[XHP_COMMENT]) {
+    skip_whitespace(lexer);
+    int32_t c = lexer->lookahead;
+    if (lexer->eof(lexer)) return false;
+    if (c == '<') {
+      advance(lexer);
+      if (!valid_symbols[XHP_COMMENT] || lexer->lookahead != '!') return false;
+      advance(lexer);
+      if (lexer->lookahead != '-') return false;
+      advance(lexer);
+      if (lexer->lookahead != '-') return false;
+      advance(lexer);
+      // Up to the first -->.
+      unsigned dashes = 0;
+      for (;;) {
+        if (lexer->eof(lexer)) return false;
+        if (lexer->lookahead == '>' && dashes >= 2) {
+          advance(lexer);
+          lexer->mark_end(lexer);
+          lexer->result_symbol = XHP_COMMENT;
+          return true;
+        }
+        dashes = lexer->lookahead == '-' ? dashes + 1 : 0;
+        advance(lexer);
+      }
+    }
+    if (c == '{' || c == '}' || !valid_symbols[XHP_BODY]) return false;
+    while (!lexer->eof(lexer) && lexer->lookahead != ' ' && lexer->lookahead != '\t' &&
+           !is_newline(lexer->lookahead) && lexer->lookahead != '{' && lexer->lookahead != '}' &&
+           lexer->lookahead != '<') {
+      advance(lexer);
+    }
+    lexer->mark_end(lexer);
+    lexer->result_symbol = XHP_BODY;
+    return true;
+  }
+
+  skip_whitespace(lexer);
+
+  if (valid_symbols[END_OF_FILE] && lexer->eof(lexer)) {
+    lexer->mark_end(lexer);
+    lexer->result_symbol = END_OF_FILE;
+    return true;
+  }
+
+  switch (lexer->lookahead) {
+    case '$':
+      if (!valid_symbols[DOLLAR_DOLLAR]) return false;
+      advance(lexer);
+      if (lexer->lookahead != '$') return false;
+      advance(lexer);
+      // `$$x`, `$$$` and `$${` start with `$`.
+      if (lexer->lookahead == '$' || lexer->lookahead == '{' || is_name_start(lexer->lookahead)) return false;
+      lexer->mark_end(lexer);
+      lexer->result_symbol = DOLLAR_DOLLAR;
+      return true;
+    case '"':
+      if (!valid_symbols[DQ_LITERAL] && !valid_symbols[DQ_HEAD]) return false;
+      advance(lexer);
+      {
+        String s = {.heredoc = false, .label_length = 0};
+        return scan_string_text(scanner, lexer, &s, true, false, false);
+      }
+    case '<':
+      if (!valid_symbols[HEREDOC_LITERAL] && !valid_symbols[HEREDOC_HEAD] && !valid_symbols[NOWDOC_LITERAL]) {
+        return false;
+      }
+      return scan_heredoc(scanner, lexer, valid_symbols);
+    case '?':
+      if (!valid_symbols[QUESTION_AS]) return false;
+      advance(lexer);
+      if (lexer->lookahead != 'a') return false;
+      advance(lexer);
+      if (lexer->lookahead != 's') return false;
+      advance(lexer);
+      if (is_name_char(lexer->lookahead)) return false;
+      lexer->mark_end(lexer);
+      lexer->result_symbol = QUESTION_AS;
+      return true;
+    default:
+      return false;
+  }
+}
