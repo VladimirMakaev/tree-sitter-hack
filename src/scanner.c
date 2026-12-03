@@ -41,6 +41,13 @@ enum TokenType {
   QUESTION_AS,
   TYPE_ARGUMENTS_LESS_THAN,
   METAVARIABLE,
+  COLLECTION_VALUES,
+  COLLECTION_KEYS_AND_VALUES,
+  COLLECTION_ANY,
+  EXPRESSION_TREE_OPEN,
+  EXPRESSION_TREE_CLOSE,
+  SPLICE_OPEN,
+  SPLICE_CLOSE,
   NEVER,
   ERROR_SENTINEL,
 };
@@ -56,12 +63,30 @@ typedef struct {
   char label[MAX_LABEL];
 } String;
 
+// Expression trees and the splices in them nest: bit i of `nesting` is set if
+// level i is an expression tree, clear if it is a splice.
+#define MAX_NESTING 32
+
 typedef struct {
+  uint32_t nesting;
+  uint8_t nesting_depth;
   uint8_t depth;
   String strings[MAX_DEPTH];
 } Scanner;
 
 static inline void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
+
+static inline bool in_expression_tree(const Scanner *scanner) {
+  return scanner->nesting_depth > 0 && (scanner->nesting >> (scanner->nesting_depth - 1)) & 1;
+}
+
+static inline bool push_nesting(Scanner *scanner, bool expression_tree) {
+  if (scanner->nesting_depth >= MAX_NESTING) return false;
+  uint32_t bit = 1u << scanner->nesting_depth;
+  scanner->nesting = expression_tree ? scanner->nesting | bit : scanner->nesting & ~bit;
+  scanner->nesting_depth++;
+  return true;
+}
 
 static inline void skip(TSLexer *lexer) { lexer->advance(lexer, true); }
 
@@ -389,6 +414,9 @@ void tree_sitter_hack_external_scanner_destroy(void *payload) { free(payload); }
 unsigned tree_sitter_hack_external_scanner_serialize(void *payload, char *buffer) {
   Scanner *scanner = payload;
   unsigned size = 0;
+  memcpy(&buffer[size], &scanner->nesting, sizeof scanner->nesting);
+  size += sizeof scanner->nesting;
+  buffer[size++] = (char)scanner->nesting_depth;
   buffer[size++] = (char)scanner->depth;
   for (unsigned i = 0; i < scanner->depth; i++) {
     const String *s = &scanner->strings[i];
@@ -404,8 +432,13 @@ unsigned tree_sitter_hack_external_scanner_serialize(void *payload, char *buffer
 void tree_sitter_hack_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
   Scanner *scanner = payload;
   scanner->depth = 0;
-  if (length == 0) return;
+  scanner->nesting = 0;
+  scanner->nesting_depth = 0;
+  if (length < sizeof scanner->nesting + 2) return;
   unsigned size = 0;
+  memcpy(&scanner->nesting, &buffer[size], sizeof scanner->nesting);
+  size += sizeof scanner->nesting;
+  scanner->nesting_depth = (uint8_t)buffer[size++];
   uint8_t depth = (uint8_t)buffer[size++];
   for (unsigned i = 0; i < depth && size + 2 <= length; i++) {
     String *s = &scanner->strings[i];
@@ -416,6 +449,82 @@ void tree_sitter_hack_external_scanner_deserialize(void *payload, const char *bu
     size += s->label_length;
     scanner->depth = (uint8_t)(i + 1);
   }
+}
+
+// Reads a name, keeping it in `word` in lower case if it fits (an empty
+// `word` otherwise). False if there is no name.
+static bool read_lower_name(TSLexer *lexer, char *word, unsigned size) {
+  unsigned n = 0;
+  bool fits = true;
+  if (!is_name_start(lexer->lookahead)) return false;
+  while (is_name_char(lexer->lookahead)) {
+    int32_t c = lexer->lookahead;
+    if (n + 1 >= size || c > 127) fits = false;
+    if (fits) word[n++] = (char)(c >= 'A' && c <= 'Z' ? c + 32 : c);
+    advance(lexer);
+  }
+  word[fits ? n : 0] = 0;
+  return true;
+}
+
+// Before the name of a collection literal: a zero-width token for the kind of
+// its initializers, if the name is `Map` or `ImmMap` (keys and values) or
+// `Vector`, `ImmVector`, `Set`, `ImmSet` or `Pair` (values), in any case,
+// alone or after `HH\` or `\HH\`, and `{` (after type arguments) follows.
+// Hack rejects collection initializers of any other class.
+static bool scan_collection_name(TSLexer *lexer, bool in_expression_tree) {
+  lexer->mark_end(lexer);
+  char word[16];
+  bool leading_backslash = lexer->lookahead == '\\';
+  if (leading_backslash) advance(lexer);
+  if (!read_lower_name(lexer, word, sizeof word)) return false;
+  if (lexer->lookahead == '\\') {
+    if (strcmp(word, "hh") != 0) return false;
+    advance(lexer);
+    if (!read_lower_name(lexer, word, sizeof word)) return false;
+  } else if (leading_backslash) {
+    return false;
+  }
+  if (lexer->lookahead == '\\') return false;
+  enum TokenType kind;
+  if (strcmp(word, "vec") == 0 || strcmp(word, "dict") == 0 || strcmp(word, "keyset") == 0) {
+    return false;
+  } else if (in_expression_tree) {
+    // Keywords that a block follows.
+    static const char *const keywords[] = {"async", "concurrent", "do", "else", "finally", "try"};
+    for (unsigned i = 0; i < sizeof keywords / sizeof keywords[0]; i++) {
+      if (strcmp(word, keywords[i]) == 0) return false;
+    }
+    kind = COLLECTION_ANY;
+  } else if (strcmp(word, "map") == 0 || strcmp(word, "immmap") == 0) {
+    kind = COLLECTION_KEYS_AND_VALUES;
+  } else if (strcmp(word, "vector") == 0 || strcmp(word, "immvector") == 0 || strcmp(word, "set") == 0 ||
+             strcmp(word, "immset") == 0 || strcmp(word, "pair") == 0) {
+    kind = COLLECTION_VALUES;
+  } else {
+    return false;
+  }
+  skip_trivia(lexer);
+  if (lexer->lookahead == '<') {
+    unsigned depth = 0;
+    for (unsigned i = 0; i < MAX_TYPE_LOOKAHEAD && !lexer->eof(lexer); i++) {
+      int32_t c = lexer->lookahead;
+      if (c == ';' || c == '{' || c == '}') return false;
+      advance(lexer);
+      if (c == '<') {
+        depth++;
+      } else if (c == '=' && lexer->lookahead == '>') {
+        advance(lexer); // => in a shape
+      } else if (c == '>' && --depth == 0) {
+        break;
+      }
+    }
+    if (depth != 0) return false;
+    skip_trivia(lexer);
+  }
+  if (lexer->lookahead != '{') return false;
+  lexer->result_symbol = kind;
+  return true;
 }
 
 bool tree_sitter_hack_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
@@ -505,6 +614,47 @@ bool tree_sitter_hack_external_scanner_scan(void *payload, TSLexer *lexer, const
 
   skip_whitespace(lexer);
 
+  if ((valid_symbols[COLLECTION_VALUES] || valid_symbols[COLLECTION_KEYS_AND_VALUES] ||
+       valid_symbols[COLLECTION_ANY]) &&
+      (lexer->lookahead == '\\' || (is_name_start(lexer->lookahead) && lexer->lookahead != 0xB5))) {
+    if (in_expression_tree(scanner)) {
+      if (!valid_symbols[COLLECTION_ANY]) return false;
+    } else if (!valid_symbols[COLLECTION_VALUES] && !valid_symbols[COLLECTION_KEYS_AND_VALUES]) {
+      return false;
+    }
+    return scan_collection_name(lexer, in_expression_tree(scanner));
+  }
+
+  // The `}` that closes a splice.
+  if (valid_symbols[SPLICE_CLOSE] && lexer->lookahead == '}' && scanner->nesting_depth > 0 &&
+      !in_expression_tree(scanner)) {
+    advance(lexer);
+    lexer->mark_end(lexer);
+    scanner->nesting_depth--;
+    lexer->result_symbol = SPLICE_CLOSE;
+    return true;
+  }
+
+  // A backtick closes the expression tree we are in, if it can; it opens one
+  // otherwise (in a block or a splice in an expression tree too). As in
+  // Hack, `A`B`1``` is `A`B` followed by `1`.
+  if (lexer->lookahead == '`') {
+    if (valid_symbols[EXPRESSION_TREE_CLOSE] && in_expression_tree(scanner)) {
+      advance(lexer);
+      lexer->mark_end(lexer);
+      scanner->nesting_depth--;
+      lexer->result_symbol = EXPRESSION_TREE_CLOSE;
+      return true;
+    }
+    if (valid_symbols[EXPRESSION_TREE_OPEN] && push_nesting(scanner, true)) {
+      advance(lexer);
+      lexer->mark_end(lexer);
+      lexer->result_symbol = EXPRESSION_TREE_OPEN;
+      return true;
+    }
+    return false;
+  }
+
   // An ast-grep metavariable (µ, µµ or µµµ and a name in capitals) followed
   // by the end of its list: `}`, `)`, `]`, `,` or the end of the pattern.
   if (valid_symbols[METAVARIABLE] && lexer->lookahead == 0xB5) {
@@ -526,9 +676,19 @@ bool tree_sitter_hack_external_scanner_scan(void *payload, TSLexer *lexer, const
 
   switch (lexer->lookahead) {
     case '$':
-      if (!valid_symbols[DOLLAR_DOLLAR]) return false;
+      if (!valid_symbols[DOLLAR_DOLLAR] && !valid_symbols[SPLICE_OPEN]) return false;
       advance(lexer);
-      if (lexer->lookahead != '$') return false;
+      if (lexer->lookahead == '{') {
+        // `${`: a splice, only in an expression tree.
+        if (!valid_symbols[SPLICE_OPEN] || !in_expression_tree(scanner) || !push_nesting(scanner, false)) {
+          return false;
+        }
+        advance(lexer);
+        lexer->mark_end(lexer);
+        lexer->result_symbol = SPLICE_OPEN;
+        return true;
+      }
+      if (!valid_symbols[DOLLAR_DOLLAR] || lexer->lookahead != '$') return false;
       advance(lexer);
       // `$$x`, `$$$` and `$${` start with `$`.
       if (lexer->lookahead == '$' || lexer->lookahead == '{' || is_name_start(lexer->lookahead)) return false;
