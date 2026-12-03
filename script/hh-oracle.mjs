@@ -33,8 +33,17 @@ function whichSync(cmd) {
   throw new Error(`${cmd} not found`);
 }
 
+// The cache holds mapped trees, so the key covers the mapping code too.
+const MAPPING = crypto.createHash('sha1');
+for (const f of ['hh-tree.mjs', 'list-slots.mjs', 'hh-schema.json']) {
+  MAPPING.update(fs.readFileSync(path.join(ROOT, 'script', f)));
+}
+MAPPING.update(fs.readFileSync(path.join(ROOT, 'src/node-types.json')));
+const MAPPING_HASH = MAPPING.digest('hex');
+
 function cacheKey(file, bytes) {
-  return crypto.createHash('sha1').update(path.extname(file)).update('\0').update(bytes).digest('hex');
+  return crypto.createHash('sha1').update(MAPPING_HASH).update(path.extname(file)).update('\0').update(bytes)
+    .digest('hex');
 }
 
 // Runs hh_parse on one file: {valid, errors: [string], nodes}.
