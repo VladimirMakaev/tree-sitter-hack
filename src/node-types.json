@@ -2063,6 +2063,10 @@
         "required": true,
         "types": [
           {
+            "type": "XHP_class_name",
+            "named": true
+          },
+          {
             "type": "generic_type_specifier",
             "named": true
           },
@@ -2310,6 +2314,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "old_attribute_specification",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -3512,7 +3526,7 @@
       },
       "name": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "__construct",
@@ -3593,7 +3607,23 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "member_selection_expression",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
+            "named": true
+          },
+          {
+            "type": "safe_member_selection_expression",
+            "named": true
+          },
+          {
+            "type": "scope_resolution_expression",
             "named": true
           }
         ]
@@ -5445,6 +5475,10 @@
           {
             "type": "_type_specifier",
             "named": true
+          },
+          {
+            "type": "name",
+            "named": true
           }
         ]
       }
@@ -5590,6 +5624,10 @@
         "types": [
           {
             "type": "_expression",
+            "named": true
+          },
+          {
+            "type": "generic_type_specifier",
             "named": true
           },
           {
@@ -7546,6 +7584,30 @@
     "named": false
   },
   {
+    "type": "FALSE",
+    "named": false
+  },
+  {
+    "type": "False",
+    "named": false
+  },
+  {
+    "type": "NULL",
+    "named": false
+  },
+  {
+    "type": "Null",
+    "named": false
+  },
+  {
+    "type": "TRUE",
+    "named": false
+  },
+  {
+    "type": "True",
+    "named": false
+  },
+  {
     "type": "XHP_body",
     "named": true
   },
@@ -7755,6 +7817,10 @@
     "named": true
   },
   {
+    "type": "endif",
+    "named": false
+  },
+  {
     "type": "enum",
     "named": false
   },
@@ -7773,6 +7839,10 @@
   },
   {
     "type": "fallthrough",
+    "named": false
+  },
+  {
+    "type": "false",
     "named": false
   },
   {
@@ -7810,6 +7880,10 @@
   },
   {
     "type": "function",
+    "named": false
+  },
+  {
+    "type": "global",
     "named": false
   },
   {
@@ -7860,6 +7934,14 @@
   },
   {
     "type": "inout",
+    "named": false
+  },
+  {
+    "type": "instanceof",
+    "named": false
+  },
+  {
+    "type": "insteadof",
     "named": false
   },
   {
@@ -8065,6 +8147,10 @@
   },
   {
     "type": "trait",
+    "named": false
+  },
+  {
+    "type": "true",
     "named": false
   },
   {

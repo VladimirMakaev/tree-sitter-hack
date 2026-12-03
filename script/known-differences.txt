@@ -1,0 +1,3 @@
+# Inputs whose tree differs from hh's on purpose, with the reason.
+# npm run compare reports an entry that matches again.
+hphp/hack/test/full_fidelity/cases/coeffects/ctx_const_reifiable.php  # hh drops the attribute of a context constant from its tree (as skipped tokens); tree-sitter keeps it as an old_attribute_specification child

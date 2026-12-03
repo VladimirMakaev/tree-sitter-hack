@@ -75,6 +75,38 @@ const NON_RESERVED = ['arraykey', 'attribute', 'binary', 'bool', 'boolean', 'cat
   'mixed', 'newctx', 'newtype', 'noreturn', 'num', 'parent', 'real', 'reify', 'resource', 'self', 'string', 'super',
   'this', 'type', 'varray', 'vec', 'void', 'with', 'where', 'xhp', 'internal', 'let', 'optional', 'absent'];
 
+// Every keyword of Hack's lexer (Hack reads any of them as a name in some
+// positions, such as the name of a constant).
+const KEYWORDS = [
+  '__construct', 'absent', 'abstract', 'arraykey', 'as', 'async', 'attribute', 'await', 'binary', 'bool',
+  'boolean', 'break', 'case', 'catch', 'category', 'children', 'class', 'classname', 'clone', 'concurrent',
+  'const', 'continue', 'ctx', 'darray', 'default', 'delay', 'dict', 'do', 'double', 'echo',
+  'else', 'empty', 'endif', 'enum', 'eval', 'extends', 'fallthrough', 'file', 'final', 'finally',
+  'float', 'for', 'foreach', 'function', 'global', 'if', 'implements', 'include', 'include_once', 'inout',
+  'instanceof', 'insteadof', 'int', 'integer', 'interface', 'internal', 'is', 'isset', 'keyset', 'lateinit',
+  'let', 'list', 'match', 'mixed', 'module', 'named', 'nameof', 'namespace', 'new', 'newctx',
+  'newtype', 'noreturn', 'num', 'optional', 'package', 'parent', 'print', 'private', 'protected', 'public',
+  'readonly', 'real', 'reify', 'require', 'require_once', 'required', 'resource', 'return', 'self', 'shape',
+  'static', 'string', 'super', 'switch', 'this', 'throw', 'trait', 'try', 'tuple', 'type',
+  'unset', 'use', 'using', 'var', 'varray', 'vec', 'void', 'where', 'while', 'with',
+  'xhp', 'yield',
+];
+
+function functionHeader($, named) {
+  return seq(
+    optional(field('modifiers', $._modifiers)),
+    'function',
+    ...(named ? [field('name', choice($.name, '__construct'))] : []),
+    optional(field('type_parameter_list', $.type_parameters)),
+    '(',
+    commaList('parameter_list', $.parameter_declaration),
+    ')',
+    optional(field('contexts', $.contexts)),
+    optional($._return_type),
+    optional(field('where_clause', $.where_clause)),
+  );
+}
+
 function sep1(separator, rule) {
   return seq(rule, repeat(seq(separator, rule)));
 }
@@ -111,6 +143,7 @@ export default grammar({
     $.XHP_body,
     $.XHP_comment,
     $._question_as,
+    $._type_arguments_less_than,
     $._error_sentinel,
   ],
 
@@ -150,41 +183,75 @@ export default grammar({
     [$.scope_resolution_expression, $.generic_type_specifier],
     [$._expression, $.generic_type_specifier],
     [$._modifier, $.anonymous_function],
+    [$._type_arguments_receiver, $._expression_generic_type_specifier],
     [$._modifier, $.lambda_expression, $.anonymous_function],
+    [$.match_statement, $._non_reserved_keyword],
+    [$._non_reserved_keyword, $.darray_intrinsic_expression],
+    [$._non_reserved_keyword, $._type_arguments_receiver, $.darray_intrinsic_expression],
+    [$._non_reserved_keyword, $.dictionary_intrinsic_expression],
+    [$._non_reserved_keyword, $._type_arguments_receiver, $.dictionary_intrinsic_expression],
+    [$._non_reserved_keyword, $.keyset_intrinsic_expression],
+    [$._non_reserved_keyword, $._type_arguments_receiver, $.keyset_intrinsic_expression],
+    [$._non_reserved_keyword, $.varray_intrinsic_expression],
+    [$._non_reserved_keyword, $._type_arguments_receiver, $.varray_intrinsic_expression],
+    [$._non_reserved_keyword, $.vector_intrinsic_expression],
+    [$._non_reserved_keyword, $._type_arguments_receiver, $.vector_intrinsic_expression],
     [$.inclusion_directive, $._expression],
-    [$.function_call_expression, $.function_pointer_expression, $.prefix_unary_expression, $.binary_expression],
-    [$.qualified_name, $._namespace_use_kind],
-    [$._namespace_use_kind, $.namespace_use_clause],
-    [$.constructor_call, $._designator],
+    [$.constructor_call, $._class_name_type_specifier],
     [$.constructor_call, $._designator_scope_resolution],
-    [$.constructor_call, $.generic_type_specifier],
+    [$._expression, $.type_constant],
+    [$._type_arguments_receiver, $.generic_type_specifier, $._expression_generic_type_specifier],
     [$._parameter_name, $.variable],
-    [$._keyword_name, $.simple_type_specifier],
+    [$.variable, $.type_constant],
+    [$.parameter_declaration, $._non_reserved_keyword],
+    [$._non_reserved_keyword, $.class_ptr_type_specifier],
+    [$._non_reserved_keyword, $.simple_type_specifier],
+    [$._non_reserved_keyword, $.generic_type_specifier],
+    [$._non_reserved_keyword, $.type_constant],
+    [$._non_reserved_keyword, $.classname_type_specifier],
+    [$._non_reserved_keyword, $._type_arguments_receiver, $.darray_intrinsic_expression, $.darray_type_specifier],
+    [$._non_reserved_keyword, $._type_arguments_receiver, $.dictionary_intrinsic_expression, $.dictionary_type_specifier],
+    [$._non_reserved_keyword, $._type_arguments_receiver, $.keyset_intrinsic_expression, $.keyset_type_specifier],
+    [$._non_reserved_keyword, $._type_arguments_receiver, $.varray_intrinsic_expression, $.varray_type_specifier],
+    [$._non_reserved_keyword, $._type_arguments_receiver, $.vector_intrinsic_expression, $.vector_type_specifier],
     [$.literal, $.simple_type_specifier],
-    [$._expression, $.prefixed_code],
-    [$.function_call_expression, $.function_pointer_expression, $.binary_expression, $.nameof_expression],
+    [$._expression, $._prefix_type_specifier],
+    [$.parameter_declaration, $._non_reserved_keyword, $.tuple_or_union_or_intersection_element_type_specifier],
     [$.parameter_declaration, $.tuple_or_union_or_intersection_element_type_specifier],
     [$._statement_expression, $.parenthesized_expression],
-    [$.function_call_expression, $.function_pointer_expression, $.binary_expression],
+    [$._non_reserved_keyword, $._optional_expression],
+    [$._type_specifier, $.type_constant],
+    [$._expression, $.type_constant, $._shape_key_constant],
+    [$._non_reserved_keyword, $.absent_field_specifier],
     [$._parameter_name, $.tuple_or_union_or_intersection_element_type_specifier],
-    [$.cast_expression, $.function_call_expression, $.function_pointer_expression, $.binary_expression],
+    [$._scope_member_name, $.type_constant],
     [$.shape_expression, $.shape_type_specifier],
     [$.qualified_name, $.simple_type_specifier],
+    [$.qualified_name, $._expression],
     [$._parameter_name, $.closure_parameter_type_specifier],
     [$.parameter_declaration, $.closure_parameter_type_specifier],
-    [$._keyword_name, $.simple_type_specifier, $.generic_type_specifier],
+    [$._expression, $.simple_type_specifier, $.type_constant],
+    [$._non_reserved_keyword, $.simple_type_specifier, $.type_constant],
+    [$._non_reserved_keyword, $.darray_intrinsic_expression, $.simple_type_specifier],
+    [$._non_reserved_keyword, $.dictionary_intrinsic_expression, $.simple_type_specifier],
+    [$._non_reserved_keyword, $.keyset_intrinsic_expression, $.simple_type_specifier],
+    [$._non_reserved_keyword, $.varray_intrinsic_expression, $.simple_type_specifier],
+    [$._non_reserved_keyword, $.vector_intrinsic_expression, $.simple_type_specifier],
+    [$._null, $._keyword_as_name],
+    [$._keyword_as_name, $.simple_type_specifier],
+    [$._keyword_as_name, $.classname_type_specifier],
+    [$._scope_member_name, $._shape_key_constant],
+    [$.qualified_name, $.constructor_call],
     [$.type_arguments, $.darray_type_specifier],
     [$.type_arguments, $.dictionary_type_specifier],
+    [$.generic_type_specifier, $._expression_generic_type_specifier],
     [$.lambda_signature, $.tuple_type_specifier],
     [$._modifier, $.enum_class_enumerator],
+    [$.switch_fallthrough, $._non_reserved_keyword],
+    [$._expression, $._shape_key_constant],
     [$.type_arguments, $.keyset_type_specifier],
     [$.type_arguments, $.varray_type_specifier],
     [$.type_arguments, $.vector_type_specifier],
-    [$._expression, $.type_constant],
-    [$.constructor_call, $._name_type_specifier],
-    [$._expression, $._prefix_type_specifier],
-    [$.qualified_name, $._expression],
-    [$.qualified_name, $.constructor_call],
     // (end of conflicts)
   ],
 
@@ -217,7 +284,8 @@ export default grammar({
     _variable_token: _ => new RegExp('\\$' + NAME),
 
     decimal_literal: _ => /[1-9][0-9]*|0/,
-    octal_literal: _ => /0[0-7]+/,
+    // Hack reads 09 as an octal literal and reports the digit later.
+    octal_literal: _ => /0[0-9]+/,
     hexadecimal_literal: _ => /0[xX][0-9a-fA-F]+/,
     binary_literal: _ => /0[bB][01]+/,
     floating_literal: _ => token(choice(
@@ -254,6 +322,14 @@ export default grammar({
         repeat1(seq(field('parts', '\\'), field('parts', $.name))),
       ),
       seq(field('parts', '\\'), field('parts', $.name)),
+    ),
+
+    // A qualified name that ends with `\`, before the braces of a group use.
+    _group_use_prefix: $ => seq(
+      optional(field('parts', '\\')),
+      field('parts', choice($.name, 'namespace')),
+      repeat(seq(field('parts', '\\'), field('parts', $.name))),
+      field('parts', '\\'),
     ),
 
     module_name: $ => seq(
@@ -435,7 +511,8 @@ export default grammar({
 
     namespace_empty_body: _ => ';',
 
-    _namespace_use_kind: _ => choice('namespace', 'function', 'type', 'const'),
+    // `use function f;` is a function use declaration, not a function clause.
+    _namespace_use_kind: _ => prec(1, choice('namespace', 'function', 'type', 'const')),
 
     namespace_use_declaration: $ => seq(
       'use',
@@ -447,7 +524,7 @@ export default grammar({
     namespace_group_use_declaration: $ => seq(
       'use',
       optional(field('kind', $._namespace_use_kind)),
-      field('prefix', $.qualified_name),
+      field('prefix', alias($._group_use_prefix, $.qualified_name)),
       '{',
       field('clauses', commaSep1Trailing($.namespace_use_clause)),
       '}',
@@ -485,7 +562,7 @@ export default grammar({
     ),
 
     constant_declarator: $ => seq(
-      field('name', $.name),
+      field('name', choice($.name, alias($._keyword_as_name, $.name))),
       optional(field('initializer', $.simple_initializer)),
     ),
 
@@ -502,18 +579,10 @@ export default grammar({
       field('body', choice($.compound_statement, ';')),
     ),
 
-    function_declaration_header: $ => seq(
-      optional(field('modifiers', $._modifiers)),
-      'function',
-      field('name', choice($.name, '__construct')),
-      optional(field('type_parameter_list', $.type_parameters)),
-      '(',
-      commaList('parameter_list', $.parameter_declaration),
-      ')',
-      optional(field('contexts', $.contexts)),
-      optional($._return_type),
-      optional(field('where_clause', $.where_clause)),
-    ),
+    function_declaration_header: $ => functionHeader($, true),
+
+    // A method may have no name.
+    _nameless_function_header: $ => functionHeader($, false),
 
     _return_type: $ => seq(
       ':',
@@ -636,7 +705,10 @@ export default grammar({
 
     methodish_declaration: $ => seq(
       optional(field('attribute', $.old_attribute_specification)),
-      field('function_decl_header', $.function_declaration_header),
+      field('function_decl_header', choice(
+        $.function_declaration_header,
+        alias($._nameless_function_header, $.function_declaration_header),
+      )),
       choice(
         field('function_body', $.compound_statement),
         field('semicolon', ';'),
@@ -683,6 +755,8 @@ export default grammar({
     ),
 
     context_const_declaration: $ => seq(
+      // hh's parser accepts an attribute here but drops it from its tree.
+      optional($.old_attribute_specification),
       optional(field('modifiers', $._modifiers)),
       'const',
       'ctx',
@@ -702,7 +776,8 @@ export default grammar({
     require_clause: $ => seq(
       'require',
       field('kind', choice('extends', 'implements', 'class')),
-      field('name', $._type_specifier),
+      // Hack reads a keyword here as a name: `require extends this;`.
+      field('name', choice($._type_specifier, prec(1, alias($._keyword_as_name, $.name)))),
       ';',
     ),
 
@@ -926,7 +1001,8 @@ export default grammar({
       optional(field('fallthrough', $.switch_fallthrough)),
     )),
 
-    switch_fallthrough: _ => seq('fallthrough', ';'),
+    // Preferred over an expression statement naming a constant `fallthrough`.
+    switch_fallthrough: _ => prec.dynamic(1, seq('fallthrough', ';')),
 
     case_label: $ => seq(
       'case',
@@ -936,7 +1012,8 @@ export default grammar({
 
     default_label: _ => seq('default', ':'),
 
-    match_statement: $ => seq(
+    // Preferred over a call of a function named `match`.
+    match_statement: $ => prec.dynamic(1, seq(
       'match',
       '(',
       field('expression', $._expression),
@@ -944,7 +1021,7 @@ export default grammar({
       '{',
       repeat(field('arms', $.match_statement_arm)),
       '}',
-    ),
+    )),
 
     match_statement_arm: $ => seq(
       field('pattern', $._pattern),
@@ -1097,7 +1174,12 @@ export default grammar({
     ),
 
     // Keywords that Hack reads as a name in an expression.
-    _keyword_name: _ => prec(-1, choice('self', 'parent', 'static', ...NON_RESERVED.filter(k => !['self', 'parent'].includes(k)))),
+    _keyword_name: $ => choice('self', 'parent', 'static', $._non_reserved_keyword),
+
+    _non_reserved_keyword: _ => choice(...NON_RESERVED.filter(k => !['self', 'parent'].includes(k))),
+
+    // Any keyword, as a name.
+    _keyword_as_name: _ => choice(...KEYWORDS, 'null', 'Null', 'NULL', 'true', 'True', 'TRUE', 'false', 'False', 'FALSE'),
 
     literal: $ => field('expression', choice(
       $.decimal_literal,
@@ -1194,7 +1276,7 @@ export default grammar({
     collection_literal_expression: $ => seq(
       field('name', choice(
         alias($._name_type_specifier, $.simple_type_specifier),
-        $.generic_type_specifier,
+        $._expression_generic_type,
       )),
       '{',
       commaList('initializers', choice($._expression, $.element_initializer)),
@@ -1276,13 +1358,33 @@ export default grammar({
       field('compound_statement', $.compound_statement),
     ),
 
-    function_call_expression: $ => prec(PREC.call, seq(
-      field('receiver', $._expression),
-      optional(field('type_args', $.type_arguments)),
-      '(',
-      commaList('argument_list', $._argument),
-      ')',
+    function_call_expression: $ => prec(PREC.call, choice(
+      seq(
+        field('receiver', $._expression),
+        '(',
+        commaList('argument_list', $._argument),
+        ')',
+      ),
+      seq(
+        field('receiver', $._type_arguments_receiver),
+        field('type_args', $.type_arguments),
+        '(',
+        commaList('argument_list', $._argument),
+        ')',
+      ),
     )),
+
+    // What Hack's parser reads type arguments after in an expression.
+    _type_arguments_receiver: $ => choice(
+      $.name,
+      alias($._keyword_name, $.name),
+      // `vec<>` is a function pointer to the function `vec`.
+      alias(choice('darray', 'dict', 'keyset', 'varray', 'vec'), $.name),
+      $.qualified_name,
+      $.member_selection_expression,
+      $.safe_member_selection_expression,
+      $.scope_resolution_expression,
+    ),
 
     _argument: $ => choice(
       $._expression,
@@ -1302,7 +1404,7 @@ export default grammar({
     ),
 
     function_pointer_expression: $ => prec(PREC.call, seq(
-      field('receiver', $._expression),
+      field('receiver', $._type_arguments_receiver),
       field('type_args', $.type_arguments),
     )),
 
@@ -1332,7 +1434,8 @@ export default grammar({
     ),
 
     scope_resolution_expression: $ => prec(PREC.scope, seq(
-      field('qualifier', $._expression),
+      // `self`, `parent` and `static` stay keywords before `::`.
+      field('qualifier', choice($._expression, $._expression_generic_type, 'self', 'parent', 'static')),
       field('operator', '::'),
       field('name', $._scope_member_name),
     )),
@@ -1371,11 +1474,14 @@ export default grammar({
     // What `new` instantiates: a class name, or an expression without calls
     // (Hack parses it with the precedence of `new`).
     _designator: $ => choice(
-      alias($._name_type_specifier, $.simple_type_specifier),
+      alias($._class_name_type_specifier, $.simple_type_specifier),
       $.generic_type_specifier,
       'self',
       'parent',
       'static',
+      $.XHP_class_name,
+      // `new attribute()`: a non-reserved keyword is a name.
+      alias($._non_reserved_keyword, $.name),
       $._designator_expression,
     ),
 
@@ -1539,45 +1645,45 @@ export default grammar({
       $._expression,
     ),
 
-    vector_intrinsic_expression: $ => seq(
+    vector_intrinsic_expression: $ => prec.dynamic(1, seq(
       'vec',
       optional(field('explicit_type', $.type_arguments)),
       '[',
       commaList('members', $._expression),
       ']',
-    ),
+    )),
 
-    keyset_intrinsic_expression: $ => seq(
+    keyset_intrinsic_expression: $ => prec.dynamic(1, seq(
       'keyset',
       optional(field('explicit_type', $.type_arguments)),
       '[',
       commaList('members', $._expression),
       ']',
-    ),
+    )),
 
-    varray_intrinsic_expression: $ => seq(
+    varray_intrinsic_expression: $ => prec.dynamic(1, seq(
       'varray',
       optional(field('explicit_type', $.type_arguments)),
       '[',
       commaList('members', $._expression),
       ']',
-    ),
+    )),
 
-    dictionary_intrinsic_expression: $ => seq(
+    dictionary_intrinsic_expression: $ => prec.dynamic(1, seq(
       'dict',
       optional(field('explicit_type', $.type_arguments)),
       '[',
       commaList('members', $.element_initializer),
       ']',
-    ),
+    )),
 
-    darray_intrinsic_expression: $ => seq(
+    darray_intrinsic_expression: $ => prec.dynamic(1, seq(
       'darray',
       optional(field('explicit_type', $.type_arguments)),
       '[',
       commaList('members', $.element_initializer),
       ']',
-    ),
+    )),
 
     tuple_expression: $ => seq(
       'tuple',
@@ -1710,7 +1816,9 @@ export default grammar({
     // A class name read as a type: a simple type specifier holding the name.
     _name_type_specifier: $ => field('specifier', choice($._class_name, $.XHP_class_name)),
 
-    _prefix_type_specifier: $ => field('specifier', $.name),
+    _prefix_type_specifier: $ => field('specifier', $._class_name),
+
+    _class_name_type_specifier: $ => field('specifier', $._class_name),
 
     simple_type_specifier: $ => choice(
       field('specifier', choice(
@@ -1729,16 +1837,27 @@ export default grammar({
       field('argument_list', $.type_arguments),
     ),
 
-    // Hack's type parser reads every `::` that follows.
-    type_constant: $ => prec.left(1, seq(
+    type_constant: $ => seq(
       field('left_type', choice($.name, $.qualified_name, $.XHP_class_name, 'this', 'self', 'parent',
         alias($._variable_token, $.variable), $.type_constant)),
       field('separator', '::'),
       field('right_type', $.name),
+    ),
+
+    _expression_generic_type: $ => alias($._expression_generic_type_specifier, $.generic_type_specifier),
+
+    // Preferred over a function pointer before `::` and `{`, as Hack's parser
+    // reads `C<T>::f()` and `Vector<T> {}`.
+    _expression_generic_type_specifier: $ => prec.dynamic(1, seq(
+      field('class_type', choice($._class_name, $.XHP_class_name)),
+      field('argument_list', $.type_arguments),
     )),
 
+    // The `<` of type arguments is an external token: like Hack's parser, the
+    // scanner reads `<` after a name as the start of type arguments when a
+    // valid type argument list follows, and as an operator otherwise.
     type_arguments: $ => seq(
-      '<',
+      alias($._type_arguments_less_than, '<'),
       commaList('types', choice($._type_specifier, $.reified_type_argument)),
       '>',
     ),
@@ -1865,9 +1984,17 @@ export default grammar({
 
     field_specifier: $ => seq(
       optional(field('question', '?')),
-      field('name', $._expression),
+      field('name', choice($._expression, alias($._shape_key_constant, $.scope_resolution_expression))),
       '=>',
       field('type', $._type_specifier),
+    ),
+
+    // `C::KEY` as a shape key, read without deciding first whether `C` starts
+    // an expression or a type.
+    _shape_key_constant: $ => seq(
+      field('qualifier', choice($.name, $.qualified_name, $.XHP_class_name, 'self', 'parent', 'static')),
+      field('operator', '::'),
+      field('name', choice($.name, 'class')),
     ),
 
     absent_field_specifier: $ => seq(
@@ -1882,7 +2009,7 @@ export default grammar({
 
     vector_type_specifier: $ => seq(
       'vec',
-      '<',
+      alias($._type_arguments_less_than, '<'),
       field('type', $._type_specifier),
       optional(field('trailing_comma', ',')),
       '>',
@@ -1890,7 +2017,7 @@ export default grammar({
 
     keyset_type_specifier: $ => seq(
       'keyset',
-      '<',
+      alias($._type_arguments_less_than, '<'),
       field('type', $._type_specifier),
       optional(field('trailing_comma', ',')),
       '>',
@@ -1898,7 +2025,7 @@ export default grammar({
 
     varray_type_specifier: $ => seq(
       'varray',
-      '<',
+      alias($._type_arguments_less_than, '<'),
       field('type', $._type_specifier),
       optional(field('trailing_comma', ',')),
       '>',
@@ -1906,7 +2033,7 @@ export default grammar({
 
     darray_type_specifier: $ => seq(
       'darray',
-      '<',
+      alias($._type_arguments_less_than, '<'),
       field('key', $._type_specifier),
       ',',
       field('value', $._type_specifier),
@@ -1916,14 +2043,14 @@ export default grammar({
 
     dictionary_type_specifier: $ => seq(
       'dict',
-      '<',
+      alias($._type_arguments_less_than, '<'),
       field('members', commaSep1Trailing($._type_specifier)),
       '>',
     ),
 
     tuple_type_explicit_specifier: $ => seq(
       'tuple',
-      '<',
+      alias($._type_arguments_less_than, '<'),
       field('types', commaSep1Trailing($._type_specifier)),
       '>',
     ),
@@ -1931,7 +2058,7 @@ export default grammar({
     classname_type_specifier: $ => prec.right(seq(
       'classname',
       optional(seq(
-        '<',
+        alias($._type_arguments_less_than, '<'),
         field('type', $._type_specifier),
         optional(field('trailing_comma', ',')),
         '>',
@@ -1940,7 +2067,7 @@ export default grammar({
 
     class_ptr_type_specifier: $ => seq(
       field('keyword', choice('class', 'enum')),
-      '<',
+      alias($._type_arguments_less_than, '<'),
       field('type', $._type_specifier),
       optional(field('trailing_comma', ',')),
       '>',

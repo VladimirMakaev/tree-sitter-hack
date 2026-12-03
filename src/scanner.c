@@ -10,7 +10,10 @@
 //   pieces around embedded expressions, nowdocs, and the `->` and `[` that
 //   continue an embedded variable;
 // - XHP body text and XHP comments, where `//` and `/*` are text;
-// - `?as`, which is `?` followed by a name in `?asx`.
+// - `?as`, which is `?` followed by a name in `?asx`;
+// - `<` after a name in an expression, which starts type arguments when a
+//   valid type argument list follows (Hack's parser tries to read one) and is
+//   an operator otherwise.
 
 #include "tree_sitter/parser.h"
 
@@ -36,6 +39,7 @@ enum TokenType {
   XHP_BODY,
   XHP_COMMENT,
   QUESTION_AS,
+  TYPE_ARGUMENTS_LESS_THAN,
   ERROR_SENTINEL,
 };
 
@@ -220,6 +224,139 @@ static bool scan_heredoc(Scanner *scanner, TSLexer *lexer, const bool *valid_sym
   return scan_string_text(scanner, lexer, &s, true, true, false);
 }
 
+// Skips whitespace and comments, consuming them.
+static void skip_trivia(TSLexer *lexer) {
+  for (;;) {
+    int32_t c = lexer->lookahead;
+    if (c == ' ' || c == '\t' || c == '\r' || c == '\n') {
+      advance(lexer);
+    } else if (c == '/') {
+      advance(lexer);
+      if (lexer->lookahead == '/') {
+        while (!lexer->eof(lexer) && !is_newline(lexer->lookahead)) advance(lexer);
+      } else if (lexer->lookahead == '*') {
+        advance(lexer);
+        int32_t prev = 0;
+        while (!lexer->eof(lexer) && !(prev == '*' && lexer->lookahead == '/')) {
+          prev = lexer->lookahead;
+          advance(lexer);
+        }
+        if (!lexer->eof(lexer)) advance(lexer);
+      } else {
+        // A lone `/` cannot appear in a type; the caller sees it next.
+        return;
+      }
+    } else {
+      return;
+    }
+  }
+}
+
+#define MAX_TYPE_DEPTH 64
+#define MAX_TYPE_LOOKAHEAD 65536
+
+// At `<` after a name in an expression: whether a type argument list
+// follows, closed by its matching `>`. Reads the `<` as the token and looks
+// ahead over the tokens that can appear in types.
+static bool scan_type_arguments(TSLexer *lexer) {
+  advance(lexer);
+  lexer->mark_end(lexer);
+  char stack[MAX_TYPE_DEPTH];
+  unsigned depth = 0;
+  stack[depth++] = '<';
+  if (lexer->lookahead == '=') return false; // <= and <=>
+  if (lexer->lookahead == '<') {
+    // Only `<<<` starts type arguments with an attribute; `<<` is a shift.
+    advance(lexer);
+    if (lexer->lookahead != '<') return false;
+    stack[depth++] = '<';
+  }
+  for (unsigned steps = 0; steps < MAX_TYPE_LOOKAHEAD; steps++) {
+    skip_trivia(lexer);
+    int32_t c = lexer->lookahead;
+    if (lexer->eof(lexer)) return false;
+    if (is_name_start(c) || c == '\\') {
+      while (is_name_char(lexer->lookahead) || lexer->lookahead == '\\') advance(lexer);
+      continue;
+    }
+    switch (c) {
+      case '<':
+      case '(':
+      case '[':
+      case '{':
+        if (depth == MAX_TYPE_DEPTH) return false;
+        stack[depth++] = (char)c;
+        advance(lexer);
+        break;
+      case '>':
+        if (stack[depth - 1] != '<') return false;
+        depth--;
+        advance(lexer);
+        if (depth == 0) return true;
+        break;
+      case ')':
+      case ']':
+      case '}': {
+        char open = c == ')' ? '(' : c == ']' ? '[' : '{';
+        if (depth <= 1 || stack[depth - 1] != open) return false;
+        depth--;
+        advance(lexer);
+        break;
+      }
+      case '=':
+        advance(lexer);
+        if (lexer->lookahead == '>') {
+          advance(lexer); // => in a shape
+        } else if (stack[depth - 1] != '{') {
+          return false; // = only in a refinement
+        }
+        break;
+      case ';':
+        if (stack[depth - 1] != '{') return false;
+        advance(lexer);
+        break;
+      case ',':
+      case '?':
+      case '~':
+      case '|':
+      case '&':
+      case ':':
+      case '@':
+        advance(lexer);
+        break;
+      case '.':
+        for (int i = 0; i < 3; i++) {
+          if (lexer->lookahead != '.') return false;
+          advance(lexer);
+        }
+        break;
+      case '\'':
+      case '"': {
+        // A shape key.
+        int32_t quote = c;
+        advance(lexer);
+        while (!lexer->eof(lexer) && lexer->lookahead != quote) {
+          if (lexer->lookahead == '\\') advance(lexer);
+          if (!lexer->eof(lexer)) advance(lexer);
+        }
+        if (lexer->eof(lexer)) return false;
+        advance(lexer);
+        break;
+      }
+      case '$':
+        // A parameter name in a function type, or `ctx $f` in contexts.
+        if (depth < 2) return false;
+        advance(lexer);
+        if (!is_name_start(lexer->lookahead)) return false;
+        while (is_name_char(lexer->lookahead)) advance(lexer);
+        break;
+      default:
+        return false;
+    }
+  }
+  return false;
+}
+
 void *tree_sitter_hack_external_scanner_create(void) {
   Scanner *scanner = calloc(1, sizeof(Scanner));
   return scanner;
@@ -371,6 +508,11 @@ bool tree_sitter_hack_external_scanner_scan(void *payload, TSLexer *lexer, const
         return scan_string_text(scanner, lexer, &s, true, false, false);
       }
     case '<':
+      if (valid_symbols[TYPE_ARGUMENTS_LESS_THAN]) {
+        if (!scan_type_arguments(lexer)) return false;
+        lexer->result_symbol = TYPE_ARGUMENTS_LESS_THAN;
+        return true;
+      }
       if (!valid_symbols[HEREDOC_LITERAL] && !valid_symbols[HEREDOC_HEAD] && !valid_symbols[NOWDOC_LITERAL]) {
         return false;
       }
