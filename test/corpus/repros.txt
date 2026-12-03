@@ -1199,6 +1199,151 @@ class C { internal function f(): void {} }
               statements: (list))))))))
 
 ========================================================================
+interpolation_keywords
+========================================================================
+<?hh
+
+// In a string, a keyword after `->` or as a bare index is a name.
+function f(C $x, dict<string, string> $a): void {
+  $s = "a $x->namespace b";
+  $s = "if($x->then, $x->else)";
+  $s = "($x->const)";
+  $s = "ns=$a[namespace]&class=$a[class]";
+  $s = "$x->Function {$x->static} $a[list]";
+  $h = <<<EOT
+$x->list $x->use $a[new]
+EOT;
+}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier
+              specifier: (name))
+            name: (variable))
+          (parameter_declaration
+            type: (dictionary_type_specifier
+              members: (list
+                (simple_type_specifier)
+                (simple_type_specifier)))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (literal
+                expression: (list
+                  (double_quoted_string_literal_head)
+                  (embedded_member_selection_expression
+                    object: (variable
+                      expression: (variable))
+                    name: (name))
+                  (double_quoted_string_literal_tail)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (literal
+                expression: (list
+                  (double_quoted_string_literal_head)
+                  (embedded_member_selection_expression
+                    object: (variable
+                      expression: (variable))
+                    name: (name))
+                  (string_literal_body)
+                  (embedded_member_selection_expression
+                    object: (variable
+                      expression: (variable))
+                    name: (name))
+                  (double_quoted_string_literal_tail)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (literal
+                expression: (list
+                  (double_quoted_string_literal_head)
+                  (embedded_member_selection_expression
+                    object: (variable
+                      expression: (variable))
+                    name: (name))
+                  (double_quoted_string_literal_tail)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (literal
+                expression: (list
+                  (double_quoted_string_literal_head)
+                  (embedded_subscript_expression
+                    receiver: (variable
+                      expression: (variable))
+                    index: (name))
+                  (string_literal_body)
+                  (embedded_subscript_expression
+                    receiver: (variable
+                      expression: (variable))
+                    index: (name))
+                  (double_quoted_string_literal_tail)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (literal
+                expression: (list
+                  (double_quoted_string_literal_head)
+                  (embedded_member_selection_expression
+                    object: (variable
+                      expression: (variable))
+                    name: (name))
+                  (string_literal_body)
+                  (embedded_braced_expression
+                    expression: (member_selection_expression
+                      object: (variable
+                        expression: (variable))
+                      name: (name)))
+                  (string_literal_body)
+                  (embedded_subscript_expression
+                    receiver: (variable
+                      expression: (variable))
+                    index: (name))
+                  (double_quoted_string_literal_tail)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (literal
+                expression: (list
+                  (heredoc_string_literal_head)
+                  (embedded_member_selection_expression
+                    object: (variable
+                      expression: (variable))
+                    name: (name))
+                  (string_literal_body)
+                  (embedded_member_selection_expression
+                    object: (variable
+                      expression: (variable))
+                    name: (name))
+                  (string_literal_body)
+                  (embedded_subscript_expression
+                    receiver: (variable
+                      expression: (variable))
+                    index: (name))
+                  (heredoc_string_literal_tail))))))))))
+
+========================================================================
 keyword_method_name
 ========================================================================
 <?hh

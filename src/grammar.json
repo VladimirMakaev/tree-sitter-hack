@@ -9436,12 +9436,56 @@
               "value": "$"
             },
             {
-              "type": "SYMBOL",
-              "name": "embedded_braced_expression"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "embedded_braced_expression"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_dollar_braced_keyword"
+                  },
+                  "named": true,
+                  "value": "embedded_braced_expression"
+                }
+              ]
             }
           ]
         }
       ]
+    },
+    "_dollar_braced_keyword": {
+      "type": "PREC_DYNAMIC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "{"
+          },
+          {
+            "type": "FIELD",
+            "name": "expression",
+            "content": {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_keyword_as_name"
+              },
+              "named": true,
+              "value": "name"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "}"
+          }
+        ]
+      }
     },
     "_embedded_variable": {
       "type": "ALIAS",
@@ -9493,8 +9537,22 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "SYMBOL",
-            "name": "name"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "name"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_keyword_as_name"
+                },
+                "named": true,
+                "value": "name"
+              }
+            ]
           }
         }
       ]
@@ -9528,6 +9586,15 @@
               {
                 "type": "SYMBOL",
                 "name": "name"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_keyword_as_name"
+                },
+                "named": true,
+                "value": "name"
               },
               {
                 "type": "SYMBOL",
@@ -19546,6 +19613,26 @@
       "constructor_call",
       "_qualified_name_parts",
       "_qualified_name_from_namespace_parts"
+    ],
+    [
+      "_boolean_literal",
+      "_keyword_as_name"
+    ],
+    [
+      "_non_reserved_keyword",
+      "_keyword_as_name"
+    ],
+    [
+      "_expression",
+      "_keyword_as_name"
+    ],
+    [
+      "_keyword_name",
+      "_keyword_as_name"
+    ],
+    [
+      "_keyword_as_name",
+      "yield_expression"
     ]
   ],
   "precedences": [],

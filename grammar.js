@@ -396,6 +396,11 @@ export default grammar({
     [$._keyword_as_name, $.type_parameter],
     [$.function_declaration_header, $._keyword_as_method_name],
     [$.constructor_call, $._qualified_name_parts, $._qualified_name_from_namespace_parts],
+    [$._boolean_literal, $._keyword_as_name],
+    [$._non_reserved_keyword, $._keyword_as_name],
+    [$._expression, $._keyword_as_name],
+    [$._keyword_name, $._keyword_as_name],
+    [$._keyword_as_name, $.yield_expression],
     // (end of conflicts)
   ],
 
@@ -1378,17 +1383,26 @@ export default grammar({
       $.embedded_member_selection_expression,
       $.embedded_subscript_expression,
       $.embedded_braced_expression,
-      seq('$', $.embedded_braced_expression),
+      seq('$', choice($.embedded_braced_expression, alias($._dollar_braced_keyword, $.embedded_braced_expression))),
     ),
+
+    // `"${class}"`: a keyword alone in `${...}` is a name.
+    _dollar_braced_keyword: $ => prec.dynamic(1, seq(
+      '{',
+      field('expression', alias($._keyword_as_name, $.name)),
+      '}',
+    )),
 
     _embedded_variable: $ => alias($._embedded_variable_expression, $.variable),
 
     _embedded_variable_expression: $ => field('expression', alias($._variable_token, $.variable)),
 
+    // In a string, the name after `->` and a bare index are names, keywords
+    // too: `"$x->class $a[namespace]"`.
     embedded_member_selection_expression: $ => seq(
       field('object', $._embedded_variable),
       field('operator', alias($._embedded_arrow, '->')),
-      field('name', $.name),
+      field('name', choice($.name, alias($._keyword_as_name, $.name))),
     ),
 
     embedded_subscript_expression: $ => seq(
@@ -1396,6 +1410,7 @@ export default grammar({
       alias($._embedded_left_bracket, '['),
       field('index', choice(
         $.name,
+        alias($._keyword_as_name, $.name),
         $._embedded_variable,
         alias($._embedded_integer, $.literal),
       )),
