@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Generated snippets: every reading of `<` (type arguments or comparison)
-// and every keyword in every position where Hack may read it as a name.
+// Generated snippets: every reading of `<` (type arguments or comparison),
+// every keyword in every position where Hack may read it as a name, and
+// `++`/`--` and assignments in every expression position.
 //
 //   npm run generated                 # check every snippet
 //   npm run generated -- --json       # machine-readable result
@@ -9,8 +10,9 @@
 //
 // The snippets are synthetic and deterministic: receivers, type argument
 // lists, continuations and contexts around `<` (every pair of forms, plus a
-// fixed-seed sample of combinations), and each keyword of Hack in about
-// twenty name positions. test/generated.json.gz records, for each snippet,
+// fixed-seed sample of combinations), each keyword of Hack in about twenty
+// name positions, and each update and assignment form in each operator and
+// statement position. test/generated.json.gz records, for each snippet,
 // hh_parse's verdict and mapped tree (script/hh-tree.mjs). A snippet that hh
 // accepts must parse to the same tree (kinds, ranges and fields); a snippet
 // that hh rejects is counted, and must not crash. The exit code is non-zero
@@ -139,6 +141,35 @@ const POSITIONS = [
   'function g(): void { A\\K(); }',
 ];
 
+// --- `++`, `--` and assignments -----------------------------------------------
+
+// Updates and assignments, as expressions; `V` is the operand.
+const UPDATES = [
+  'V++', 'V--', '++V', '--V', 'V++ + 1', 'V-- - 1', '1 + ++V', '1 - --V', 'V++ - -1', '- -V', '-V++', '!V--',
+  '+ +V', 'V+++V', 'V---V', 'V = 1', 'V += 1', 'V ??= 1', 'V = V2 = 1', '!V = f()', 'V .= V2++',
+  'await V++', '(V++)', 'V++ ?? 0', 'V++ ? 1 : 2', 'V++ |> $$', 'V++ is int', 'V++ as int', 'clone V++',
+];
+
+// Operands that can be updated or assigned to.
+const OPERANDS = ['$v', '$a[0]', '$o->p', 'C::$s', '$a[$i++]'];
+
+// Positions of an expression; `X` stands for it.
+const UPDATE_CONTEXTS = [
+  'X;', '$r = X;', 'g(X);', 'g(1, X);', 'return X;', '$r = vec[X];', '$r = $c ? X : 0;', 'if (X) {}',
+  'for (X; X; X) {}', 'echo X;', '$r = $a[X];', '$r = shape(\'k\' => X);', 'throw X;', 'g(inout $v, X);',
+  '$r = () ==> X;', '$r = $x ?? X;', '$r = 1 + X * 2;',
+];
+
+function updateSnippets() {
+  const out = [];
+  for (const u of UPDATES) {
+    for (const c of UPDATE_CONTEXTS) {
+      for (const v of OPERANDS) out.push(`function g(): void { ${c.replaceAll('X', u.replaceAll('V2', '$w').replaceAll('V', v))} }`);
+    }
+  }
+  return out;
+}
+
 function keywordSnippets() {
   const out = [];
   for (const p of POSITIONS) for (const k of KEYWORDS) out.push(p.replaceAll('K', k));
@@ -146,7 +177,7 @@ function keywordSnippets() {
 }
 
 export function snippets() {
-  return [...lessThanSnippets(), ...keywordSnippets()].map(s => `<?hh\n${s}\n`);
+  return [...lessThanSnippets(), ...keywordSnippets(), ...updateSnippets()].map(s => `<?hh\n${s}\n`);
 }
 
 const key = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 16);
