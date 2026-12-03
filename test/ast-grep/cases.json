@@ -170,5 +170,53 @@
   "matches": [
    "try {"
   ]
+ },
+ {
+  "rule": {
+   "kind": "function_call_expression",
+   "has": {
+    "field": "argument_list",
+    "has": {
+     "regex": "y"
+    }
+   }
+  },
+  "source": "<?hh\n$a = f(\"x\", \"y\");\nabstract final class C {}\nfinal class D {}\n",
+  "matches": [
+   "f(\"x\", \"y\")"
+  ]
+ },
+ {
+  "rule": {
+   "kind": "literal",
+   "inside": {
+    "kind": "list",
+    "inside": {
+     "kind": "function_call_expression",
+     "field": "argument_list"
+    }
+   }
+  },
+  "source": "<?hh\n$a = f(\"x\", \"y\");\nabstract final class C {}\nfinal class D {}\n",
+  "matches": [
+   "\"x\"",
+   "\"y\""
+  ]
+ },
+ {
+  "rule": {
+   "kind": "classish_declaration",
+   "has": {
+    "field": "modifiers",
+    "has": {
+     "regex": "^final$"
+    }
+   }
+  },
+  "source": "<?hh\n$a = f(\"x\", \"y\");\nabstract final class C {}\nfinal class D {}\n",
+  "matches": [
+   "abstract final class C {}",
+   "final class D {}"
+  ]
  }
 ]
