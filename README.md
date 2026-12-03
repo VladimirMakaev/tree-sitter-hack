@@ -50,7 +50,7 @@ reject (see [What tree-sitter-hack accepts](#what-tree-sitter-hack-accepts)).
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `hphp/hack/test` | 11,083 | 10,030 | 916 | 10,028 | 2 |
 | `hphp/test` | 14,886 | 14,794 | 1,692 | 14,793 | 1 |
-| `test/repros` | 59 | 59 | 5 | 59 | 0 |
+| `test/repros` | 61 | 61 | 6 | 61 | 0 |
 
 The known differences are attributes that hh drops from its tree (see
 [Differences](#differences)). Every full-fidelity case that hh's parser
@@ -116,12 +116,13 @@ tree-sitter parse file.hack
   `hphp/test`). Without `hh_parse`, `--snapshots` compares with the trees
   stored in `test/snapshots/hack-test.json.gz` (`hphp/hack/test` only, which is
   MIT licensed); CI runs this.
-- `npm run generated`: 8,865 generated snippets for the hard decisions of
+- `npm run generated`: 9,684 generated snippets for the hard decisions of
   the grammar: whether `<` after a name starts type arguments, where a
-  keyword can be a name, and `++`, `--` and assignments in every expression
-  position. `test/generated.json.gz` holds hh's verdict and tree for each;
-  every snippet that hh's parser accepts must give the same tree (all 7,022
-  do), and of the 1,843 that it rejects, 1,467 parse with an error here.
+  keyword can be a name (interpolation in strings and heredocs included), and
+  `++`, `--` and assignments in every expression position.
+  `test/generated.json.gz` holds hh's verdict and tree for each; every snippet
+  that hh's parser accepts must give the same tree (all 7,841 do), and of the
+  1,843 that it rejects, 1,467 parse with an error here.
 - `test/ast-grep`: ast-grep patterns with the matches they must find (see
   [ast-grep](#ast-grep)).
 
@@ -176,9 +177,9 @@ with the tree-sitter 0.27.2 CLI, best of three runs (`npm run perf`):
 | Parser | Time | Speed | Files with an error |
 | --- | ---: | ---: | ---: |
 | tree-sitter-hack | 1.01 s | 9.6 MB/s | 0 |
-| [slackhq/tree-sitter-hack](https://github.com/slackhq/tree-sitter-hack) `bc5b3a1` | 0.94 s | 10.3 MB/s | 1,939 |
+| [slackhq/tree-sitter-hack](https://github.com/slackhq/tree-sitter-hack) `bc5b3a1` | 0.95 s | 10.1 MB/s | 1,939 |
 
-`src/parser.c` has 9,000 states (slackhq's has 6,500).
+`src/parser.c` has 9,100 states (slackhq's has 6,500).
 
 ## Naming
 
