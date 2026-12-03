@@ -54,7 +54,7 @@ for (const trivia of SCHEMA.trivia) {
   if (node.startsWith('`') && !named.has(trivia)) problems.push(`hh trivia ${trivia} is not a node type`);
   out.push(`| ${code(trivia)} | ${node} |`);
 }
-out.push('', '| Difference | |', '| --- | --- |');
+out.push('', '## Differences', '', '| Difference | |', '| --- | --- |');
 for (const [what, why] of DIFFERENCES) out.push(`| ${what} | ${why} |`);
 
 // Every named node type must be an hh kind, token or trivia.

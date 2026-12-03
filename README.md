@@ -33,6 +33,128 @@ function greet(string $name): string {
           expression: (double_quoted_string_literal_tail))))))
 ```
 
+## Status
+
+Every file of Hack's public tests that `hh_parse` accepts parses without an
+`ERROR` or `MISSING` node, and its tree matches hh's: kinds, byte ranges and
+fields, node for node (hhvm
+[`507abc1`](https://github.com/facebook/hhvm/tree/507abc1229fcdbb5ff88936a1cee6d37e9ef4d93), full-fidelity schema
+`2026-11-27-0001`).
+
+| Suite | Inputs | hh accepts | Same tree | Known differences |
+| --- | ---: | ---: | ---: | ---: |
+| `hphp/hack/test` | 11,083 | 9,114 | 9,113 | 1 |
+| `hphp/test` | 14,886 | 13,102 | 13,101 | 1 |
+| `test/repros` | 42 | 42 | 42 | 0 |
+
+The two known differences are the same construct (see
+[Differences](#differences)). 215 of the 264 full-fidelity error cases parse
+with an error; the 49 others have errors that hh finds with checks beyond its
+grammar (see [Errors](#errors)).
+
+## Usage
+
+The package is `tree-sitter-hack` on npm, crates.io and PyPI, with bindings
+for C, Rust, Python, Node, Go and Swift. `tree-sitter.json` claims the
+`.hack`, `.hck` and `.hhi` extensions and files that start with `<?hh` or an
+`hhvm` hashbang.
+
+```sh
+tree-sitter generate   # src/parser.c, from grammar.js
+tree-sitter test       # test/corpus
+tree-sitter parse file.hack
+```
+
+## Tests
+
+- `test/corpus/full-fidelity-*.txt`: every input of
+  [`hphp/hack/test/full_fidelity/cases`](https://github.com/facebook/hhvm/tree/507abc1229fcdbb5ff88936a1cee6d37e9ef4d93/hphp/hack/test/full_fidelity/cases),
+  with hh's expected tree, or `:error` where hh expects errors (`npm run
+  corpus` regenerates them from a checkout of the cases).
+- `test/corpus/repros.txt`: synthetic inputs (`test/repros`) for constructs
+  the cases miss, with `hh_parse`'s trees.
+- `npm run compare`: parses the files of `hphp/hack/test` and, if fetched,
+  `hphp/test`, and compares each tree with `hh_parse`'s: node kinds, byte
+  ranges and fields. It prints a report per file and a summary (`--json` for
+  a machine-readable one), and exits non-zero on a mismatch. `npm run
+  suites:fetch` fetches the inputs at the pinned commit (`-- --hphp-test` adds
+  `hphp/test`). Without `hh_parse`, `--snapshots` compares with the trees
+  stored in `test/snapshots/hack-test.json.gz` (`hphp/hack/test` only, which is
+  MIT licensed); CI runs this.
+- `npm run generated`: 6,400 generated snippets for the two hard decisions of
+  the grammar: whether `<` after a name starts type arguments, and where a
+  keyword can be a name. `test/generated.json.gz` holds hh's verdict and
+  tree for each; every snippet that hh accepts must give the same tree (all
+  4,364 do), and of the 2,036 that hh rejects, 1,050 parse with an error
+  here.
+- `test/ast-grep`: ast-grep patterns with the matches they must find (see
+  [ast-grep](#ast-grep)).
+
+## Errors
+
+tree-sitter-hack rejects what hh's parser rejects where the grammar can say
+it: a call in a constant initializer, an assignment in an expression, a
+write to `$this` or a call, a variadic parameter with a default value,
+`empty(...)`, a property without a visibility, a modifier that a declaration
+cannot have, a collection initializer for a class that is not a collection,
+and so on. Such input parses with an `ERROR` or `MISSING` node.
+
+hh also reports errors that depend on more than the grammar.
+[`script/hh-only-errors.txt`](script/hh-only-errors.txt) lists the 49
+full-fidelity error cases that parse without an error here, with the reason;
+the corpus keeps them marked `:skip`.
+
+| Reason | Cases |
+| --- | ---: |
+| Needs the names declared so far (redeclarations, duplicate names) | 9 |
+| Depends on the kind or modifiers of the enclosing class (interface methods, abstract methods) | 8 |
+| Needs the enclosing function or method (`$this` in a static method) | 5 |
+| Position of a variadic parameter or a `fallthrough` in its list | 4 |
+| Modifiers in any order without repeats (duplicate modifiers, two visibilities, abstract and private) | 4 |
+| Needs the statements of a `concurrent` block | 3 |
+| Depends on the current namespace, a method name or an attribute name | 5 |
+| Needs the file's enabled unstable features | 2 |
+| Case-insensitive keywords (`Namespace`), `namespace namespace\Foo` | 3 |
+| Other: class constant and shape splat targets of assignments, `static::` in a default value, a dynamic method call with type arguments, compound module names, group use clauses | 6 |
+
+## ast-grep
+
+Hack variables start with `$`, so ast-grep needs an expando character for
+its metavariables. tree-sitter-hack reads a name that starts with `µ` as a
+variable where a variable can appear, and a metavariable that stands alone
+in a list where a lone name is not Hack (a class body, a block, an enum, a
+shape). Register the language with `µ` as the expando character:
+
+```yaml
+# sgconfig.yml
+customLanguages:
+  hack:
+    libraryPath: hack.so   # tree-sitter build --output hack.so
+    extensions: [hack, hck, hhi, php]
+    expandoChar: µ
+```
+
+```sh
+ast-grep run --custom-languages allow --lang hack --pattern 'class $C extends $P { $$$BODY }'
+```
+
+`test/ast-grep/run.mjs` checks 28 patterns (expressions, names, types,
+statements, members, parameters, arguments, attributes, class members)
+against expected matches with ast-grep 0.51.
+
+## Performance
+
+All 9,114 files of `hphp/hack/test` that hh accepts (9.3 MB), parsed with the
+tree-sitter 0.27.2 CLI, best of three runs (`node script/perf.mjs`):
+
+| Parser | Time | Speed | Files with an error |
+| --- | ---: | ---: | ---: |
+| tree-sitter-hack | 0.92 s | 10.1 MB/s | 0 |
+| [slackhq/tree-sitter-hack](https://github.com/slackhq/tree-sitter-hack) `bc5b3a1` | 0.88 s | 10.6 MB/s | 1,642 |
+
+`src/parser.c` has 14,000 states (slackhq's has 6,500), most of them for
+hh's tree shapes and the errors above.
+
 ## Naming
 
 The tree is hh's full-fidelity parse tree (`hh_parse
@@ -94,7 +216,7 @@ run mapping-table`); CI checks that it is current.
 | `methodish_declaration` | `methodish_declaration` | `attribute`, `function_body`, `function_decl_header`, `semicolon` |  |
 | `methodish_trait_resolution` | `methodish_trait_resolution` | `attribute`, `function_decl_header`, `name` | `equal`, `semicolon` |
 | `classish_declaration` | `classish_declaration` | `attribute`, `body`, `extends_keyword`, `extends_list`, `implements_keyword`, `implements_list`, `keyword`, `modifiers`, `name`, `type_parameters`, `xhp` |  |
-| `class_alias_declaration` | `class_alias_declaration` | `attribute`, `modifiers`, `name`, `original_name`, `original_type_parameters`, `type_parameters`, `xhp` | `keyword`, `equal`, `semicolon` |
+| `class_alias_declaration` | `class_alias_declaration` | `name`, `original_name`, `original_type_parameters`, `type_parameters` | `attribute`, `modifiers`, `xhp`, `keyword`, `equal`, `semicolon` |
 | `classish_body` | `classish_body` | `elements` | `left_brace`, `right_brace` |
 | `trait_use` | `trait_use` | `names` | `keyword`, `semicolon` |
 | `require_clause` | `require_clause` | `kind`, `name` | `keyword`, `semicolon` |
@@ -281,6 +403,8 @@ run mapping-table`); CI checks that it is current.
 | `ignore_error` | `ignore_error` |
 | `fall_through` | `fall_through` |
 | `extra_token_error` | (none): error recovery |
+
+## Differences
 
 | Difference | |
 | --- | --- |
