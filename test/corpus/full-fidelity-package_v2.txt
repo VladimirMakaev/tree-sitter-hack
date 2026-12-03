@@ -1,7 +1,5 @@
 ========================================================================
 package_v2/require_package_bad2.php
-:error
-:skip
 ========================================================================
 <?hh
 
@@ -13,11 +11,48 @@ class C {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            attribute: (old_attribute_specification
+              attributes: (list
+                (constructor_call
+                  type: (simple_type_specifier
+                    specifier: (name))
+                  argument_list: (list
+                    (name)
+                    (literal
+                      expression: (decimal_literal))))))
+            function_decl_header: (function_declaration_header
+              name: (name)
+              parameter_list: (list)
+              type: (simple_type_specifier))
+            function_body: (compound_statement
+              statements: (list)))
+          (methodish_declaration
+            attribute: (old_attribute_specification
+              attributes: (list
+                (constructor_call
+                  type: (simple_type_specifier
+                    specifier: (name))
+                  argument_list: (list
+                    (name)))))
+            function_decl_header: (function_declaration_header
+              name: (name)
+              parameter_list: (list)
+              type: (simple_type_specifier))
+            function_body: (compound_statement
+              statements: (list))))))))
 
 ========================================================================
 package_v2/require_package_bad3.php
-:error
-:skip
 ========================================================================
 <?hh
 
@@ -33,3 +68,59 @@ class C {
 function h(): void {}
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            attribute: (old_attribute_specification
+              attributes: (list
+                (constructor_call
+                  type: (simple_type_specifier
+                    specifier: (name))
+                  argument_list: (list
+                    (literal
+                      expression: (double_quoted_string_literal))))))
+            function_decl_header: (function_declaration_header
+              name: (name)
+              parameter_list: (list)
+              type: (simple_type_specifier))
+            function_body: (compound_statement
+              statements: (list)))
+          (methodish_declaration
+            attribute: (old_attribute_specification
+              attributes: (list
+                (constructor_call
+                  type: (simple_type_specifier
+                    specifier: (name))
+                  argument_list: (list
+                    (literal
+                      expression: (double_quoted_string_literal))
+                    (literal
+                      expression: (double_quoted_string_literal))))))
+            function_decl_header: (function_declaration_header
+              name: (name)
+              parameter_list: (list)
+              type: (simple_type_specifier))
+            function_body: (compound_statement
+              statements: (list))))))
+    (function_declaration
+      attribute_spec: (old_attribute_specification
+        attributes: (list
+          (constructor_call
+            type: (simple_type_specifier
+              specifier: (name))
+            argument_list: (list
+              (literal
+                expression: (double_quoted_string_literal))))))
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))))

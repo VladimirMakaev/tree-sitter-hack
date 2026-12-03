@@ -1,6 +1,5 @@
 ========================================================================
 parameter_modifiers/parameter_modifiers_double.php
-:error
 ========================================================================
 <?hh
 // Duplicate parameter modifiers are invalid.
@@ -11,10 +10,60 @@ function f3(named named int $x): void {}
 function f3(readonly readonly int $x): void {}
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (closure_type_specifier
+              parameter_list: (list
+                (closure_parameter_type_specifier
+                  type: (simple_type_specifier)
+                  name: (variable)))
+              return_type: (simple_type_specifier))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 parameter_modifiers/parameter_modifiers_inout_inout.php
-:error
 ========================================================================
 <?hh
 // Repeating the inout modifier is invalid.
@@ -24,10 +73,28 @@ interface I1 {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              parameter_list: (list
+                (parameter_declaration
+                  type: (simple_type_specifier)
+                  name: (variable)))
+              type: (simple_type_specifier))))))))
 
 ========================================================================
 parameter_modifiers/parameter_modifiers_named_inout.php
-:error
 ========================================================================
 <?hh
 // Named and inout modifiers are incompatible in either order.
@@ -37,6 +104,40 @@ function f1(named inout bool $x): void {}
 function f2(inout named bool $y): void {}
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 parameter_modifiers/parameter_modifiers_optional.php
@@ -79,7 +180,6 @@ class C1 {
 
 ========================================================================
 parameter_modifiers/parameter_modifiers_optional_inout.php
-:error
 ========================================================================
 <?hh
 // Optional and inout modifiers are incompatible in either order.
@@ -88,10 +188,35 @@ function f1(optional inout bool $x): void {}
 function f2(inout optional bool $y): void {}
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 parameter_modifiers/parameter_modifiers_optional_named.php
-:error
 ========================================================================
 <?hh
 
@@ -102,10 +227,39 @@ type NamedOptional = (function(named optional int $value): void);
 // Optional must precede named.
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (alias_declaration
+      name: (name)
+      type: (closure_type_specifier
+        parameter_list: (list
+          (closure_parameter_type_specifier
+            type: (simple_type_specifier)
+            name: (variable)))
+        return_type: (simple_type_specifier)))
+    (alias_declaration
+      name: (name)
+      type: (closure_type_specifier
+        parameter_list: (list
+          (closure_parameter_type_specifier
+            type: (simple_type_specifier)
+            name: (variable)))
+        return_type: (simple_type_specifier))))
+  (single_line_comment))
 
 ========================================================================
 parameter_modifiers/parameter_modifiers_optional_optional.php
-:error
 ========================================================================
 <?hh
 // Repeating the optional modifier is invalid.
@@ -113,10 +267,29 @@ parameter_modifiers/parameter_modifiers_optional_optional.php
 function f1((function(optional optional bool): void) $_): void {}
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (closure_type_specifier
+              parameter_list: (list
+                (closure_parameter_type_specifier
+                  type: (simple_type_specifier)))
+              return_type: (simple_type_specifier))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 parameter_modifiers/parameter_modifiers_optional_readonly.php
-:error
 ========================================================================
 <?hh
 // Optional must precede readonly.
@@ -125,6 +298,40 @@ function f1((function(optional readonly bool): void) $_): void {}
 function f2((function(readonly optional bool): void) $_): void {}
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (closure_type_specifier
+              parameter_list: (list
+                (closure_parameter_type_specifier
+                  type: (simple_type_specifier)))
+              return_type: (simple_type_specifier))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (closure_type_specifier
+              parameter_list: (list
+                (closure_parameter_type_specifier
+                  type: (simple_type_specifier)))
+              return_type: (simple_type_specifier))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 parameter_modifiers/parameter_modifiers_promoted.php
@@ -144,7 +351,6 @@ class C2 {
 
 ========================================================================
 parameter_modifiers/parameter_modifiers_readonly_inout.php
-:error
 ========================================================================
 <?hh
 // Readonly and inout modifiers are incompatible in either order.
@@ -155,10 +361,37 @@ interface I1 {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              parameter_list: (list
+                (parameter_declaration
+                  type: (simple_type_specifier)
+                  name: (variable)))
+              type: (simple_type_specifier)))
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              parameter_list: (list
+                (parameter_declaration
+                  type: (simple_type_specifier)
+                  name: (variable)))
+              type: (simple_type_specifier))))))))
 
 ========================================================================
 parameter_modifiers/parameter_modifiers_readonly_readonly.php
-:error
 ========================================================================
 <?hh
 // Repeating the readonly modifier is invalid.
@@ -168,3 +401,22 @@ interface I1 {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              parameter_list: (list
+                (parameter_declaration
+                  type: (simple_type_specifier)
+                  name: (variable)))
+              type: (simple_type_specifier))))))))

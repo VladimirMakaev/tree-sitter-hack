@@ -1,6 +1,5 @@
 ========================================================================
 function_default_args/array_non_static.php
-:error
 ========================================================================
 <?hh
 
@@ -11,20 +10,75 @@ function get(): int {
 function f(array<int> $vec = vec[get(), 2]): void{}
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (return_statement
+            expression: (literal
+              expression: (decimal_literal))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (generic_type_specifier
+              class_type: (name)
+              argument_list: (type_arguments
+                types: (list
+                  (simple_type_specifier))))
+            name: (variable)
+            default_value: (simple_initializer
+              value: (vector_intrinsic_expression
+                members: (list
+                  (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))
+                  (literal
+                    expression: (decimal_literal)))))))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 function_default_args/await_expression.php
-:error
 ========================================================================
 <?hh
 
 function f(bool $v = await genx()): void{}
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)
+            default_value: (simple_initializer
+              value: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (list))))))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 function_default_args/call_in_static_vec.php
-:error
 ========================================================================
 <?hh
 
@@ -37,10 +91,45 @@ class C {
 function f1($x = vec[C::f()]): void{}
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              parameter_list: (list))
+            function_body: (compound_statement
+              statements: (list
+                (return_statement
+                  expression: (literal
+                    expression: (double_quoted_string_literal)))))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            name: (variable)
+            default_value: (simple_initializer
+              value: (vector_intrinsic_expression
+                members: (list
+                  (function_call_expression
+                    receiver: (scope_resolution_expression
+                      qualifier: (name)
+                      name: (name))
+                    argument_list: (list)))))))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 function_default_args/call_in_static_vec_like_array.php
-:error
 ========================================================================
 <?hh
 
@@ -53,10 +142,45 @@ class C {
 function f($x = vec[C::f()]): void{}
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              parameter_list: (list))
+            function_body: (compound_statement
+              statements: (list
+                (return_statement
+                  expression: (literal
+                    expression: (double_quoted_string_literal)))))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            name: (variable)
+            default_value: (simple_initializer
+              value: (vector_intrinsic_expression
+                members: (list
+                  (function_call_expression
+                    receiver: (scope_resolution_expression
+                      qualifier: (name)
+                      name: (name))
+                    argument_list: (list)))))))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 function_default_args/func_arg.php
-:error
 ========================================================================
 <?hh
 // Copyright 2004-present Facebook. All Rights Reserved.
@@ -69,10 +193,47 @@ class A {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              parameter_list: (list)
+              type: (simple_type_specifier))
+            function_body: (compound_statement
+              statements: (list
+                (return_statement
+                  expression: (literal
+                    expression: (decimal_literal))))))
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              parameter_list: (list
+                (parameter_declaration
+                  type: (simple_type_specifier)
+                  name: (variable)
+                  default_value: (simple_initializer
+                    value: (function_call_expression
+                      receiver: (scope_resolution_expression
+                        qualifier: (name)
+                        name: (name))
+                      argument_list: (list)))))
+              type: (simple_type_specifier))
+            function_body: (compound_statement
+              statements: (list))))))))
 
 ========================================================================
 function_default_args/list_expression.php
-:error
 ========================================================================
 <?hh
 // Copyright 2004-present Facebook. All Rights Reserved.
@@ -86,10 +247,76 @@ class A {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (const_declaration
+            type_specifier: (simple_type_specifier)
+            declarators: (list
+              (constant_declarator
+                name: (name)
+                initializer: (simple_initializer
+                  value: (literal
+                    expression: (double_quoted_string_literal))))))
+          (property_declaration
+            modifiers: (list)
+            type: (simple_type_specifier)
+            declarators: (list
+              (property_declarator
+                name: (variable)
+                initializer: (simple_initializer
+                  value: (literal
+                    expression: (list
+                      (double_quoted_string_literal_head)
+                      (embedded_braced_expression
+                        expression: (scope_resolution_expression
+                          qualifier: (name)
+                          name: (name)))
+                      (double_quoted_string_literal_tail)))))))
+          (const_declaration
+            type_specifier: (simple_type_specifier)
+            declarators: (list
+              (constant_declarator
+                name: (name)
+                initializer: (simple_initializer
+                  value: (literal
+                    expression: (list
+                      (double_quoted_string_literal_head)
+                      (embedded_braced_expression
+                        expression: (scope_resolution_expression
+                          qualifier: (name)
+                          name: (name)))
+                      (double_quoted_string_literal_tail)))))))
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              parameter_list: (list
+                (parameter_declaration
+                  type: (simple_type_specifier)
+                  name: (variable)
+                  default_value: (simple_initializer
+                    value: (literal
+                      expression: (list
+                        (double_quoted_string_literal_head)
+                        (embedded_braced_expression
+                          expression: (scope_resolution_expression
+                            qualifier: (name)
+                            name: (name)))
+                        (double_quoted_string_literal_tail))))))
+              type: (simple_type_specifier))
+            function_body: (compound_statement
+              statements: (list))))))))
 
 ========================================================================
 function_default_args/list_non_static.php
-:error
 ========================================================================
 <?hh
 
@@ -100,10 +327,51 @@ function get(): int {
 function f((int, int, int) $list_tuple = list(get(), 3, 4)): void{}
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (return_statement
+            expression: (literal
+              expression: (decimal_literal))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (tuple_type_specifier
+              types: (list
+                (tuple_or_union_or_intersection_element_type_specifier
+                  type: (simple_type_specifier))
+                (tuple_or_union_or_intersection_element_type_specifier
+                  type: (simple_type_specifier))
+                (tuple_or_union_or_intersection_element_type_specifier
+                  type: (simple_type_specifier))))
+            name: (variable)
+            default_value: (simple_initializer
+              value: (list_expression
+                members: (list
+                  (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))
+                  (literal
+                    expression: (decimal_literal))
+                  (literal
+                    expression: (decimal_literal)))))))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 function_default_args/tuple_as_constant.php
-:error
 ========================================================================
 <?hh
 // Copyright 2004-present Facebook. All Rights Reserved.
@@ -119,13 +387,101 @@ class A {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (return_statement
+            expression: (literal
+              expression: (decimal_literal))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (tuple_type_specifier
+              types: (list
+                (tuple_or_union_or_intersection_element_type_specifier
+                  type: (simple_type_specifier))
+                (tuple_or_union_or_intersection_element_type_specifier
+                  type: (simple_type_specifier))))
+            name: (variable)
+            default_value: (simple_initializer
+              value: (tuple_expression
+                items: (list
+                  (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))
+                  (function_call_expression
+                    receiver: (name)
+                    argument_list: (list)))))))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              parameter_list: (list
+                (parameter_declaration
+                  type: (tuple_type_specifier
+                    types: (list
+                      (tuple_or_union_or_intersection_element_type_specifier
+                        type: (simple_type_specifier))
+                      (tuple_or_union_or_intersection_element_type_specifier
+                        type: (simple_type_specifier))))
+                  name: (variable)
+                  default_value: (simple_initializer
+                    value: (tuple_expression
+                      items: (list
+                        (function_call_expression
+                          receiver: (name)
+                          argument_list: (list))
+                        (function_call_expression
+                          receiver: (name)
+                          argument_list: (list)))))))
+              type: (simple_type_specifier))
+            function_body: (compound_statement
+              statements: (list))))))))
 
 ========================================================================
 function_default_args/yield_expression.php
-:error
 ========================================================================
 <?hh
 
 function f(int $v = yield genx()): void{}
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)
+            default_value: (simple_initializer
+              value: (yield_expression
+                operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (list))))))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))))

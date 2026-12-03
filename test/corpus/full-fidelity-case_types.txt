@@ -35,7 +35,6 @@ case type CT7 = int;
 
 ========================================================================
 case_types/case_type_errors_inside_module.php
-:error
 ========================================================================
 <?hh
 <<file:__EnableUnstableFeatures('case_types')>>
@@ -49,10 +48,50 @@ internal case type CT2 = int;
 public case type CT3 = int | C::T;
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (module_membership_declaration
+      name: (module_name
+        parts: (list
+          (name)
+          (name))))
+    (case_type_declaration
+      name: (name)
+      variants: (list
+        (case_type_variant
+          type: (type_constant
+            left_type: (name)
+            right_type: (name)))))
+    (case_type_declaration
+      modifiers: (list)
+      name: (name)
+      variants: (list
+        (case_type_variant
+          type: (simple_type_specifier))))
+    (case_type_declaration
+      modifiers: (list)
+      name: (name)
+      variants: (list
+        (case_type_variant
+          type: (simple_type_specifier))
+        (case_type_variant
+          type: (type_constant
+            left_type: (name)
+            right_type: (name)))))))
 
 ========================================================================
 case_types/case_type_errors_outside_module.php
-:error
 ========================================================================
 <?hh
 <<file:__EnableUnstableFeatures('case_types')>>
@@ -64,11 +103,45 @@ internal case type CT2 = int;
 public case type CT3 = int | C::T;
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (case_type_declaration
+      name: (name)
+      variants: (list
+        (case_type_variant
+          type: (type_constant
+            left_type: (name)
+            right_type: (name)))))
+    (case_type_declaration
+      modifiers: (list)
+      name: (name)
+      variants: (list
+        (case_type_variant
+          type: (simple_type_specifier))))
+    (case_type_declaration
+      modifiers: (list)
+      name: (name)
+      variants: (list
+        (case_type_variant
+          type: (simple_type_specifier))
+        (case_type_variant
+          type: (type_constant
+            left_type: (name)
+            right_type: (name)))))))
 
 ========================================================================
 case_types/case_type_where_clause.php
-:error
-:skip
 ========================================================================
 <?hh
 
@@ -91,6 +164,134 @@ function foo(string $b): CMultipleConstraints<MyString, nothing> {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list)))
+    (case_type_declaration
+      name: (name)
+      generic_parameter: (type_parameters
+        parameters: (list
+          (type_parameter
+            name: (name))))
+      variants: (list
+        (case_type_variant
+          type: (simple_type_specifier)
+          where_clause: (where_clause
+            constraints: (list
+              (where_constraint
+                left_type: (simple_type_specifier
+                  specifier: (name))
+                right_type: (simple_type_specifier
+                  specifier: (name))))))))
+    (case_type_declaration
+      name: (name)
+      generic_parameter: (type_parameters
+        parameters: (list
+          (type_parameter
+            name: (name))))
+      variants: (list
+        (case_type_variant
+          type: (simple_type_specifier)
+          where_clause: (where_clause
+            constraints: (list
+              (where_constraint
+                left_type: (simple_type_specifier
+                  specifier: (name))
+                right_type: (simple_type_specifier
+                  specifier: (name))))))
+        (case_type_variant
+          type: (simple_type_specifier)
+          where_clause: (where_clause
+            constraints: (list
+              (where_constraint
+                left_type: (simple_type_specifier
+                  specifier: (name))
+                right_type: (simple_type_specifier
+                  specifier: (name))))))))
+    (case_type_declaration
+      name: (name)
+      generic_parameter: (type_parameters
+        parameters: (list
+          (type_parameter
+            name: (name))))
+      variants: (list
+        (case_type_variant
+          type: (simple_type_specifier)
+          where_clause: (where_clause
+            constraints: (list
+              (where_constraint
+                left_type: (simple_type_specifier
+                  specifier: (name))
+                right_type: (simple_type_specifier
+                  specifier: (name))))))
+        (case_type_variant
+          type: (simple_type_specifier))))
+    (case_type_declaration
+      name: (name)
+      generic_parameter: (type_parameters
+        parameters: (list
+          (type_parameter
+            name: (name))
+          (type_parameter
+            name: (name))))
+      variants: (list
+        (case_type_variant
+          type: (simple_type_specifier)
+          where_clause: (where_clause
+            constraints: (list
+              (where_constraint
+                left_type: (simple_type_specifier
+                  specifier: (name))
+                right_type: (simple_type_specifier
+                  specifier: (name)))
+              (where_constraint
+                left_type: (simple_type_specifier
+                  specifier: (name))
+                right_type: (simple_type_specifier
+                  specifier: (name))))))
+        (case_type_variant
+          type: (simple_type_specifier)
+          where_clause: (where_clause
+            constraints: (list
+              (where_constraint
+                left_type: (simple_type_specifier
+                  specifier: (name))
+                right_type: (simple_type_specifier
+                  specifier: (name))))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier
+                specifier: (name))
+              (simple_type_specifier
+                specifier: (name))))))
+      body: (compound_statement
+        statements: (list
+          (return_statement
+            expression: (variable
+              expression: (variable))))))))
 
 ========================================================================
 case_types/case_types_basic.php

@@ -1,6 +1,5 @@
 ========================================================================
 final_interface_trait/final_interface.php
-:error
 ========================================================================
 <?hh
 // Copyright 2004-present Facebook. All Rights Reserved.
@@ -10,10 +9,20 @@ final interface I {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (classish_declaration
+      modifiers: (list)
+      name: (name)
+      body: (classish_body
+        elements: (list)))))
 
 ========================================================================
 final_interface_trait/final_trait.php
-:error
 ========================================================================
 <?hh
 // Copyright 2004-present Facebook. All Rights Reserved.
@@ -22,3 +31,14 @@ final trait T {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (classish_declaration
+      modifiers: (list)
+      name: (name)
+      body: (classish_body
+        elements: (list)))))

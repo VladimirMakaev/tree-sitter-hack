@@ -2,3 +2,6 @@
 # npm run compare reports an entry that matches again.
 hphp/hack/test/full_fidelity/cases/coeffects/ctx_const_reifiable.php  # hh drops the attribute of a context constant from its tree (as skipped tokens); tree-sitter keeps it as an old_attribute_specification child
 hphp/test/slow/coeffects/ctx_const.php  # hh drops the attribute of a context constant from its tree (as skipped tokens); tree-sitter keeps it as an old_attribute_specification child
+hphp/hack/test/typecheck/enum_class_enumerator_attr.php  # hh drops the attribute of an enum class enumerator from its tree (hh's checks reject the attribute); tree-sitter keeps it as an old_attribute_specification child
+hphp/hack/test/full_fidelity/cases/namespaces/reserved_namespace_token.php  # hh reads `Namespace` as the reserved keyword `namespace` everywhere, so `class Namespace {}` is an error; tree-sitter-hack reads uppercase keywords only where a keyword can appear, and `Namespace` as a class name
+hphp/hack/test/full_fidelity/cases/keyword_as_function_allowed.php  # hh reads `enum` at the start of a statement as the start of an enum declaration, so `enum();` is an error; tree-sitter-hack reads it as a call of a function named enum

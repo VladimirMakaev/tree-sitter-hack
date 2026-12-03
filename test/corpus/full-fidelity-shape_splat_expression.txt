@@ -1,6 +1,5 @@
 ========================================================================
 shape_splat_expression/constant_context.php
-:error
 ========================================================================
 <?hh
 <<file:__EnableUnstableFeatures('shape_splat_expression')>>
@@ -9,6 +8,45 @@ const GOOD = shape(...shape('x' => 1));
 const BAD = shape(...not_constant());
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (const_declaration
+      declarators: (list
+        (constant_declarator
+          name: (name)
+          initializer: (simple_initializer
+            value: (shape_expression
+              fields: (list
+                (shape_splat_expression
+                  expression: (shape_expression
+                    fields: (list
+                      (field_initializer
+                        name: (literal
+                          expression: (single_quoted_string_literal))
+                        value: (literal
+                          expression: (decimal_literal))))))))))))
+    (const_declaration
+      declarators: (list
+        (constant_declarator
+          name: (name)
+          initializer: (simple_initializer
+            value: (shape_expression
+              fields: (list
+                (shape_splat_expression
+                  expression: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list)))))))))))
 
 ========================================================================
 shape_splat_expression/disabled.php
@@ -452,8 +490,6 @@ function unexpected_eof(mixed $fields): void {
 
 ========================================================================
 shape_splat_expression/write_context.php
-:error
-:skip
 ========================================================================
 <?hh
 <<file:__EnableUnstableFeatures(
@@ -472,3 +508,84 @@ function test(mixed $source): void {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))
+            (literal
+              expression: (single_quoted_string_literal))
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (shape_expression
+                fields: (list
+                  (field_initializer
+                    name: (literal
+                      expression: (single_quoted_string_literal))
+                    value: (variable
+                      expression: (variable)))))
+              right_operand: (variable
+                expression: (variable))))
+          (foreach_statement
+            collection: (variable
+              expression: (variable))
+            value: (shape_expression
+              fields: (list
+                (prefix_unary_expression
+                  operand: (variable
+                    expression: (variable)))))
+            body: (compound_statement
+              statements: (list)))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (shape_expression
+                fields: (list
+                  (shape_splat_expression
+                    expression: (literal
+                      expression: (decimal_literal)))))
+              right_operand: (variable
+                expression: (variable))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (shape_expression
+                fields: (list
+                  (field_initializer
+                    name: (literal
+                      expression: (single_quoted_string_literal))
+                    value: (variable
+                      expression: (variable)))
+                  (shape_splat_expression
+                    expression: (variable
+                      expression: (variable)))))
+              right_operand: (variable
+                expression: (variable))))
+          (foreach_statement
+            collection: (variable
+              expression: (variable))
+            value: (shape_expression
+              fields: (list
+                (shape_splat_expression
+                  expression: (literal
+                    expression: (decimal_literal)))))
+            body: (compound_statement
+              statements: (list))))))))

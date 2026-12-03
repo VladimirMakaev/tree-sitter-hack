@@ -56,6 +56,84 @@ abstract class C { abstract const type T as I super J; }
                   specifier: (name))))))))))
 
 ========================================================================
+assignment_expressions
+========================================================================
+<?hh
+
+function f(): void {
+  $a = $b = 1;
+  if (!$x = g()) {}
+  $c = $a || $d = 2;
+  $e = list($p, $q) = $r;
+  f() = 1;
+}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (variable
+                  expression: (variable))
+                right_operand: (literal
+                  expression: (decimal_literal)))))
+          (if_statement
+            condition: (prefix_unary_expression
+              operand: (binary_expression
+                left_operand: (variable
+                  expression: (variable))
+                right_operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (list))))
+            statement: (compound_statement
+              statements: (list)))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (variable
+                  expression: (variable))
+                right_operand: (binary_expression
+                  left_operand: (variable
+                    expression: (variable))
+                  right_operand: (literal
+                    expression: (decimal_literal))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (list_expression
+                  members: (list
+                    (variable
+                      expression: (variable))
+                    (variable
+                      expression: (variable))))
+                right_operand: (variable
+                  expression: (variable)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (function_call_expression
+                receiver: (name)
+                argument_list: (list))
+              right_operand: (literal
+                expression: (decimal_literal)))))))))
+
+========================================================================
 async_lambda
 ========================================================================
 <?hh
@@ -126,6 +204,124 @@ case type CT = int | string;
           type: (simple_type_specifier))
         (case_type_variant
           type: (simple_type_specifier))))))
+
+========================================================================
+checker_rejected_forms
+========================================================================
+<?hh
+
+class C {
+  int $untyped_visibility;
+  const X;
+  abstract public int $p;
+}
+
+function f(int $x): void {
+  int $y = 1;
+  $e = empty($x);
+  $g = $_GET;
+  $m = Map {1, 2};
+  $s = shape(1 => 1);
+  case 1: ;
+  fallthrough;
+  switch ($x) { echo 1; }
+}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (property_declaration
+            type: (simple_type_specifier)
+            declarators: (list
+              (property_declarator
+                name: (variable))))
+          (const_declaration
+            declarators: (list
+              (constant_declarator
+                name: (name))))
+          (property_declaration
+            modifiers: (list)
+            type: (simple_type_specifier)
+            declarators: (list
+              (property_declarator
+                name: (variable)))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (name))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_call_expression
+                argument_list: (list
+                  (variable
+                    expression: (variable))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (variable
+                expression: (variable))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (collection_literal_expression
+                name: (simple_type_specifier
+                  specifier: (name))
+                initializers: (list
+                  (literal
+                    expression: (decimal_literal))
+                  (literal
+                    expression: (decimal_literal))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (shape_expression
+                fields: (list
+                  (field_initializer
+                    name: (literal
+                      expression: (decimal_literal))
+                    value: (literal
+                      expression: (decimal_literal)))))))
+          (case_label
+            expression: (literal
+              expression: (decimal_literal)))
+          (expression_statement)
+          (switch_fallthrough)
+          (switch_statement
+            expression: (variable
+              expression: (variable))
+            sections: (list
+              (switch_section
+                statements: (list
+                  (echo_statement
+                    expressions: (list
+                      (literal
+                        expression: (decimal_literal)))))))))))))
 
 ========================================================================
 class_constant_attribute
@@ -1232,6 +1428,62 @@ function f(): string { return nameof C; }
               target: (name))))))))
 
 ========================================================================
+nested_declarations
+========================================================================
+<?hh
+
+function f(bool $b): void {
+  class C {}
+  function g(): void {}
+  if ($b) {
+    abstract class D {}
+    interface I {}
+  }
+}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (classish_declaration
+            name: (name)
+            body: (classish_body
+              elements: (list)))
+          (function_declaration
+            declaration_header: (function_declaration_header
+              name: (name)
+              parameter_list: (list)
+              type: (simple_type_specifier))
+            body: (compound_statement
+              statements: (list)))
+          (if_statement
+            condition: (variable
+              expression: (variable))
+            statement: (compound_statement
+              statements: (list
+                (classish_declaration
+                  modifiers: (list)
+                  name: (name)
+                  body: (classish_body
+                    elements: (list)))
+                (classish_declaration
+                  name: (name)
+                  body: (classish_body
+                    elements: (list)))))))))))
+
+========================================================================
 new_self_type_arguments
 ========================================================================
 <?hh
@@ -1332,6 +1584,60 @@ class Sub<T> extends Base<T> {
                             (simple_type_specifier
                               specifier: (name)))))
                       argument_list: (list))))))))))))
+
+========================================================================
+new_without_arguments
+========================================================================
+<?hh
+
+function f(): void {
+  $c = new C;
+  $d = new D<int>;
+  $e = (new $c->name);
+}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (object_creation_expression
+                object: (constructor_call
+                  type: (name)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (object_creation_expression
+                object: (constructor_call
+                  type: (generic_type_specifier
+                    class_type: (name)
+                    argument_list: (type_arguments
+                      types: (list
+                        (simple_type_specifier))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (object_creation_expression
+                  object: (constructor_call
+                    type: (member_selection_expression
+                      object: (variable
+                        expression: (variable))
+                      name: (name))))))))))))
 
 ========================================================================
 newctx
@@ -1816,6 +2122,11 @@ trailing_type_operator
 
 type T = (I &);
 type U = (I |);
+type V = (I & J &);
+type W = (
+  I |
+  J |
+);
 ---
 
 (script
@@ -1842,6 +2153,26 @@ type U = (I |);
       name: (name)
       type: (union_type_specifier
         types: (list
+          (tuple_or_union_or_intersection_element_type_specifier
+            type: (simple_type_specifier
+              specifier: (name))))))
+    (alias_declaration
+      name: (name)
+      type: (intersection_type_specifier
+        types: (list
+          (tuple_or_union_or_intersection_element_type_specifier
+            type: (simple_type_specifier
+              specifier: (name)))
+          (tuple_or_union_or_intersection_element_type_specifier
+            type: (simple_type_specifier
+              specifier: (name))))))
+    (alias_declaration
+      name: (name)
+      type: (union_type_specifier
+        types: (list
+          (tuple_or_union_or_intersection_element_type_specifier
+            type: (simple_type_specifier
+              specifier: (name)))
           (tuple_or_union_or_intersection_element_type_specifier
             type: (simple_type_specifier
               specifier: (name))))))))
@@ -1923,6 +2254,106 @@ function f((A | B) $x, (C & D) $y): void {}
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list)))))
+
+========================================================================
+update_expressions
+========================================================================
+<?hh
+
+// hh's parser reads ++ and -- anywhere; its checks reject them outside a
+// statement.
+function f(int $v, vec<int> $a, int $i): void {
+  g($v++);
+  $x = $v--;
+  $x = $v++ + 1;
+  $y = 1 - --$v;
+  $z = $a[$i++];
+  $w = -$v++;
+  await $v++;
+}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (single_line_comment)
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable))
+          (parameter_declaration
+            type: (vector_type_specifier
+              type: (simple_type_specifier))
+            name: (variable))
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_call_expression
+              receiver: (name)
+              argument_list: (list
+                (postfix_unary_expression
+                  operand: (variable
+                    expression: (variable))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (postfix_unary_expression
+                operand: (variable
+                  expression: (variable)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (postfix_unary_expression
+                  operand: (variable
+                    expression: (variable)))
+                right_operand: (literal
+                  expression: (decimal_literal)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (literal
+                  expression: (decimal_literal))
+                right_operand: (prefix_unary_expression
+                  operand: (variable
+                    expression: (variable))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (postfix_unary_expression
+                  operand: (variable
+                    expression: (variable))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (prefix_unary_expression
+                operand: (postfix_unary_expression
+                  operand: (variable
+                    expression: (variable))))))
+          (expression_statement
+            expression: (prefix_unary_expression
+              operand: (postfix_unary_expression
+                operand: (variable
+                  expression: (variable))))))))))
 
 ========================================================================
 using_statement_body

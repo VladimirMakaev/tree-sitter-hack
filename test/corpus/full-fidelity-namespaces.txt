@@ -13,7 +13,6 @@ namespace namespace {}
 ========================================================================
 namespaces/namespace_as_namespace_name3.php
 :error
-:skip
 ========================================================================
 <?hh
 
@@ -27,7 +26,6 @@ namespace Namespace {}
 ========================================================================
 namespaces/namespace_as_namespace_name4.php
 :error
-:skip
 ========================================================================
 <?hh
 
@@ -40,8 +38,6 @@ namespace namespace\Foo {}
 
 ========================================================================
 namespaces/preceding_backslash_group_use_clause.php
-:error
-:skip
 ========================================================================
 <?hh
 
@@ -50,6 +46,27 @@ namespaces/preceding_backslash_group_use_clause.php
 use NS1\{\C, \D, E};
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (namespace_group_use_declaration
+      prefix: (qualified_name
+        parts: (list
+          (name)))
+      clauses: (list
+        (namespace_use_clause
+          name: (qualified_name
+            parts: (list
+              (name))))
+        (namespace_use_clause
+          name: (qualified_name
+            parts: (list
+              (name))))
+        (namespace_use_clause
+          name: (name))))))
 
 ========================================================================
 namespaces/preceding_backslash_name.php
@@ -83,25 +100,6 @@ function test(): void {
                     (name)
                     (name)))
                 argument_list: (list)))))))))
-
-========================================================================
-namespaces/reserved_namespace_token.php
-:error
-:skip
-========================================================================
-<?hh
-
-// Using `namespace` in any case as a name is not allowed
-
-class Namespace {}
-
-function test(): void {
-  $y = new Namespace();
-}
-
-function Namespace(): void {}
----
-
 
 ========================================================================
 namespaces/reserved_namespace_token2.php

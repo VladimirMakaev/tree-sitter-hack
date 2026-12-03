@@ -26,7 +26,7 @@
  {
   "pattern": "class $C extends $P implements $I { $$$BODY }",
   "matches": [
-   "class Base extends Parent implements I {"
+   "class Base extends ParentClass implements I {"
   ]
  },
  {

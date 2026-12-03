@@ -423,7 +423,6 @@ async function foo1(): Awaitable<void> {
 
 ========================================================================
 concurrent/error/concurrent_complex_lval.php
-:error
 ========================================================================
 <?hh
 
@@ -435,10 +434,41 @@ async function f() {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list
+                        (binary_expression
+                          left_operand: (member_selection_expression
+                            object: (variable
+                              expression: (variable))
+                            name: (name))
+                          right_operand: (literal
+                            expression: (decimal_literal)))))))
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))))))))))
 
 ========================================================================
 concurrent/error/concurrent_empty.php
-:error
 ========================================================================
 <?hh
 
@@ -447,10 +477,24 @@ async function f() {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list))))))))
 
 ========================================================================
 concurrent/error/concurrent_nested_concurrent.php
-:error
 ========================================================================
 <?hh
 
@@ -465,11 +509,50 @@ async function foo(): Awaitable<void> {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list)
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (concurrent_statement
+                  statement: (compound_statement
+                    statements: (list
+                      (expression_statement
+                        expression: (binary_expression
+                          left_operand: (variable
+                            expression: (variable))
+                          right_operand: (prefix_unary_expression
+                            operand: (function_call_expression
+                              receiver: (name)
+                              argument_list: (list)))))
+                      (expression_statement
+                        expression: (prefix_unary_expression
+                          operand: (function_call_expression
+                            receiver: (name)
+                            argument_list: (list)))))))
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))))))))))
 
 ========================================================================
 concurrent/error/concurrent_nested_with_async_closure_1.php
-:error
-:skip
 ========================================================================
 <?hh
 
@@ -486,11 +569,46 @@ async function f() {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (awaitable_creation_expression
+                    compound_statement: (compound_statement
+                      statements: (list
+                        (concurrent_statement
+                          statement: (compound_statement
+                            statements: (list
+                              (expression_statement
+                                expression: (prefix_unary_expression
+                                  operand: (function_call_expression
+                                    receiver: (name)
+                                    argument_list: (list))))
+                              (expression_statement
+                                expression: (prefix_unary_expression
+                                  operand: (function_call_expression
+                                    receiver: (name)
+                                    argument_list: (list)))))))))))
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))))))))))
 
 ========================================================================
 concurrent/error/concurrent_no_await.php
-:error
-:skip
 ========================================================================
 <?hh
 
@@ -502,10 +620,33 @@ async function f() {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                (expression_statement
+                  expression: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list)))))))))))
 
 ========================================================================
 concurrent/error/concurrent_no_compound.php
-:error
 ========================================================================
 <?hh
 
@@ -514,10 +655,30 @@ async function f() {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (expression_statement
+              expression: (binary_expression
+                left_operand: (variable
+                  expression: (variable))
+                right_operand: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list)))))))))))
 
 ========================================================================
 concurrent/error/concurrent_return.php
-:error
 ========================================================================
 <?hh
 
@@ -529,10 +690,36 @@ function f() {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (binary_expression
+                    left_operand: (variable
+                      expression: (variable))
+                    right_operand: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list)))))
+                (return_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))))))))))
 
 ========================================================================
 concurrent/error/concurrent_reuse_lval_1.php
-:error
 ========================================================================
 <?hh
 
@@ -544,11 +731,41 @@ async function f() {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list
+                        (binary_expression
+                          left_operand: (variable
+                            expression: (variable))
+                          right_operand: (literal
+                            expression: (decimal_literal)))))))
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list
+                        (variable
+                          expression: (variable))))))))))))))
 
 ========================================================================
 concurrent/error/concurrent_reuse_lval_2.php
-:error
-:skip
 ========================================================================
 <?hh
 
@@ -560,10 +777,42 @@ async function f() {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list
+                        (function_call_expression
+                          receiver: (name)
+                          argument_list: (list
+                            (decorated_expression
+                              expression: (variable
+                                expression: (variable)))))))))
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list
+                        (variable
+                          expression: (variable))))))))))))))
 
 ========================================================================
 concurrent/error/concurrent_reuse_lval_4.php
-:error
 ========================================================================
 <?hh
 
@@ -575,10 +824,41 @@ async function f() {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list
+                        (binary_expression
+                          left_operand: (variable
+                            expression: (variable))
+                          right_operand: (literal
+                            expression: (single_quoted_string_literal)))))))
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list
+                        (variable
+                          expression: (variable))))))))))))))
 
 ========================================================================
 concurrent/error/concurrent_reuse_lval_5.php
-:error
 ========================================================================
 <?hh
 
@@ -590,10 +870,39 @@ async function f() {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list
+                        (postfix_unary_expression
+                          operand: (variable
+                            expression: (variable)))))))
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list
+                        (variable
+                          expression: (variable))))))))))))))
 
 ========================================================================
 concurrent/error/concurrent_reuse_lval_6.php
-:error
 ========================================================================
 <?hh
 
@@ -605,3 +914,34 @@ async function f() {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list
+                        (postfix_unary_expression
+                          operand: (variable
+                            expression: (variable)))))))
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list
+                        (postfix_unary_expression
+                          operand: (variable
+                            expression: (variable)))))))))))))))

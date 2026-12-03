@@ -218,8 +218,6 @@ class ImpureIteratorImpl extends ImpureIterator {
 
 ========================================================================
 coeffects/ctx_const_redeclared.php
-:error
-:skip
 ========================================================================
 <?hh
 
@@ -234,6 +232,40 @@ class Concrete {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      modifiers: (list)
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (context_const_declaration
+            modifiers: (list)
+            name: (name))
+          (context_const_declaration
+            modifiers: (list)
+            name: (name)
+            ctx_list: (contexts
+              types: (list
+                (simple_type_specifier
+                  specifier: (name))))))))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (context_const_declaration
+            name: (name)
+            ctx_list: (contexts
+              types: (list)))
+          (context_const_declaration
+            name: (name)
+            ctx_list: (contexts
+              types: (list
+                (simple_type_specifier
+                  specifier: (name))))))))))
 
 ========================================================================
 coeffects/ctx_const_super_bounds.php

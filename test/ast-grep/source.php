@@ -3,7 +3,7 @@
 <<Attr(1), Other>>
 final class Tagged {}
 
-class Base extends Parent implements I {
+class Base extends ParentClass implements I {
   const int LIMIT = 10;
   private vec<int> $items = vec[];
 

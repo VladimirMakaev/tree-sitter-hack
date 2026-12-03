@@ -1,6 +1,5 @@
 ========================================================================
 await_as_an_expression/await_as_an_expression_assignment_inside_lambda.php
-:error
 ========================================================================
 <?hh
 
@@ -10,6 +9,53 @@ async function foo(): Awaitable<void> {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list)
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (prefix_unary_expression
+                operand: (awaitable_creation_expression
+                  compound_statement: (compound_statement
+                    statements: (list
+                      (expression_statement
+                        expression: (binary_expression
+                          left_operand: (variable
+                            expression: (variable))
+                          right_operand: (literal
+                            expression: (decimal_literal))))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (prefix_unary_expression
+                operand: (awaitable_creation_expression
+                  compound_statement: (compound_statement
+                    statements: (list
+                      (if_statement
+                        condition: (binary_expression
+                          left_operand: (variable
+                            expression: (variable))
+                          right_operand: (literal
+                            expression: (decimal_literal)))
+                        statement: (compound_statement
+                          statements: (list))))))))))))))
 
 ========================================================================
 await_as_an_expression/await_as_an_expression_lambda.php
@@ -160,7 +206,6 @@ async function foo(): Awaitable<void> {
 
 ========================================================================
 await_as_an_expression/await_as_an_expression_simple.php
-:error
 ========================================================================
 <?hh
 
@@ -260,10 +305,1103 @@ async function bar() {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list)
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (conditional_expression
+                test: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                consequence: (literal
+                  expression: (decimal_literal))
+                alternative: (literal
+                  expression: (decimal_literal)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_call_expression
+                receiver: (member_selection_expression
+                  object: (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))
+                  name: (name))
+                argument_list: (list
+                  (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_call_expression
+                receiver: (safe_member_selection_expression
+                  object: (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))
+                  name: (name))
+                argument_list: (list
+                  (literal
+                    expression: (decimal_literal))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (cast_expression
+                operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (member_selection_expression
+                object: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                name: (name))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (scope_resolution_expression
+                qualifier: (name)
+                name: (name))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_call_expression
+                receiver: (scope_resolution_expression
+                  qualifier: (name)
+                  name: (name))
+                argument_list: (list
+                  (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (is_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (simple_type_specifier))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (as_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (simple_type_specifier))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (nullable_as_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (simple_type_specifier))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (isset_expression
+                argument_list: (list
+                  (subscript_expression
+                    receiver: (vector_intrinsic_expression
+                      members: (list))
+                    index: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (collection_literal_expression
+                name: (simple_type_specifier
+                  specifier: (name))
+                initializers: (list
+                  (element_initializer
+                    key: (parenthesized_expression
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list))))
+                    value: (parenthesized_expression
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list)))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (collection_literal_expression
+                name: (simple_type_specifier
+                  specifier: (name))
+                initializers: (list
+                  (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (collection_literal_expression
+                name: (simple_type_specifier
+                  specifier: (name))
+                initializers: (list
+                  (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (object_creation_expression
+                object: (constructor_call
+                  type: (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))
+                  argument_list: (list
+                    (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (shape_expression
+                fields: (list
+                  (field_initializer
+                    name: (literal
+                      expression: (single_quoted_string_literal))
+                    value: (parenthesized_expression
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list)))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (tuple_expression
+                items: (list
+                  (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))
+                  (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (dictionary_intrinsic_expression
+                members: (list
+                  (element_initializer
+                    key: (literal
+                      expression: (decimal_literal))
+                    value: (parenthesized_expression
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list)))))
+                  (element_initializer
+                    key: (parenthesized_expression
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list))))
+                    value: (parenthesized_expression
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list)))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (dictionary_intrinsic_expression
+                members: (list
+                  (element_initializer
+                    key: (parenthesized_expression
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list))))
+                    value: (parenthesized_expression
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list)))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (vector_intrinsic_expression
+                members: (list
+                  (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))
+                  (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (dictionary_intrinsic_expression
+                members: (list
+                  (element_initializer
+                    key: (parenthesized_expression
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list))))
+                    value: (parenthesized_expression
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list)))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (vector_intrinsic_expression
+                members: (list
+                  (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))
+                  (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (keyset_intrinsic_expression
+                members: (list
+                  (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))
+                  (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (subscript_expression
+                receiver: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (literal
+                  expression: (boolean_literal)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (literal
+                  expression: (boolean_literal)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (literal
+                  expression: (decimal_literal)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (literal
+                  expression: (decimal_literal)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                right_operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (list
+                    (pipe_variable))))))
+          (expression_statement
+            expression: (xhp_expression
+              open: (xhp_open
+                name: (XHP_element_name)
+                attributes: (list
+                  (xhp_simple_attribute
+                    name: (XHP_element_name)
+                    expression: (braced_expression
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list)))))
+                  (xhp_spread_attribute
+                    expression: (parenthesized_expression
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list)))))))))
+          (expression_statement
+            expression: (xhp_expression
+              open: (xhp_open
+                name: (XHP_element_name)
+                attributes: (list
+                  (xhp_simple_attribute
+                    name: (XHP_element_name)
+                    expression: (braced_expression
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list)))))
+                  (xhp_spread_attribute
+                    expression: (parenthesized_expression
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list)))))))
+              body: (list
+                (braced_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              close: (xhp_close
+                name: (XHP_element_name))))
+          (expression_statement
+            expression: (prefix_unary_expression
+              operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (prefix_unary_expression
+              operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (prefix_unary_expression
+              operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (prefix_unary_expression
+              operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (prefix_unary_expression
+              operand: (function_call_expression
+                receiver: (name)
+                argument_list: (list
+                  (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (prefix_unary_expression
+              operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (prefix_unary_expression
+              operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (prefix_unary_expression
+              operand: (function_call_expression
+                receiver: (name)
+                argument_list: (list))))
+          (return_statement
+            expression: (prefix_unary_expression
+              operand: (function_call_expression
+                receiver: (name)
+                argument_list: (list))))
+          (unset_statement
+            variables: (list
+              (subscript_expression
+                receiver: (vector_intrinsic_expression
+                  members: (list))
+                index: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (if_statement
+            condition: (prefix_unary_expression
+              operand: (function_call_expression
+                receiver: (name)
+                argument_list: (list)))
+            statement: (compound_statement
+              statements: (list)))
+          (throw_statement
+            expression: (parenthesized_expression
+              expression: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (list)))))
+          (switch_statement
+            expression: (prefix_unary_expression
+              operand: (function_call_expression
+                receiver: (name)
+                argument_list: (list)))
+            sections: (list
+              (switch_section
+                labels: (list
+                  (default_label))
+                statements: (list
+                  (break_statement)))))
+          (foreach_statement
+            collection: (parenthesized_expression
+              expression: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (list))))
+            key: (variable
+              expression: (variable))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement
+              statements: (list)))
+          (foreach_statement
+            collection: (parenthesized_expression
+              expression: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (list))))
+            key: (variable
+              expression: (variable))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement
+              statements: (list)))
+          (for_statement
+            initializer: (list
+              (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list)))))
+            control: (literal
+              expression: (decimal_literal))
+            end_of_loop: (list
+              (literal
+                expression: (decimal_literal)))
+            body: (compound_statement
+              statements: (list)))
+          (try_statement
+            compound_statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))))
+            catch_clauses: (list
+              (catch_clause
+                type: (simple_type_specifier
+                  specifier: (name))
+                variable: (variable)
+                body: (compound_statement
+                  statements: (list))))
+            finally_clause: (finally_clause
+              body: (compound_statement
+                statements: (list))))
+          (try_statement
+            compound_statement: (compound_statement
+              statements: (list))
+            catch_clauses: (list
+              (catch_clause
+                type: (simple_type_specifier
+                  specifier: (name))
+                variable: (variable)
+                body: (compound_statement
+                  statements: (list
+                    (expression_statement
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)
+                          argument_list: (list))))))))
+            finally_clause: (finally_clause
+              body: (compound_statement
+                statements: (list))))
+          (try_statement
+            compound_statement: (compound_statement
+              statements: (list))
+            catch_clauses: (list
+              (catch_clause
+                type: (simple_type_specifier
+                  specifier: (name))
+                variable: (variable)
+                body: (compound_statement
+                  statements: (list))))
+            finally_clause: (finally_clause
+              body: (compound_statement
+                statements: (list
+                  (expression_statement
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))))))
+          (echo_statement
+            expressions: (list
+              (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (do_statement
+            body: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))))
+            condition: (literal
+              expression: (boolean_literal))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (yield_expression
+              operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list)))))))))))
 
 ========================================================================
 await_as_an_expression/error/await_as_an_expression_invalid_location.php
-:error
 ========================================================================
 <?hh
 <<file:__EnableUnstableFeatures('allow_extended_await_syntax', 'allow_conditional_await_syntax')>>
@@ -308,10 +1446,462 @@ async function foo(): Awaitable<void> {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list)
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (conditional_expression
+                test: (literal
+                  expression: (decimal_literal))
+                consequence: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list))))
+                alternative: (literal
+                  expression: (decimal_literal)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (conditional_expression
+                test: (literal
+                  expression: (decimal_literal))
+                consequence: (literal
+                  expression: (decimal_literal))
+                alternative: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_call_expression
+                receiver: (safe_member_selection_expression
+                  object: (variable
+                    expression: (variable))
+                  name: (name))
+                argument_list: (list
+                  (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (binary_expression
+                  left_operand: (literal
+                    expression: (boolean_literal))
+                  right_operand: (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (binary_expression
+                  left_operand: (literal
+                    expression: (boolean_literal))
+                  right_operand: (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (literal
+                  expression: (boolean_literal))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (variable
+                  expression: (variable))
+                right_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (literal
+                  expression: (boolean_literal))
+                right_operand: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list
+                      (pipe_variable)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (literal
+                  expression: (decimal_literal))
+                right_operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (list
+                    (prefix_unary_expression
+                      operand: (pipe_variable)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (literal
+                  expression: (boolean_literal))
+                right_operand: (binary_expression
+                  left_operand: (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list
+                          (literal
+                            expression: (decimal_literal))))))
+                  right_operand: (pipe_variable)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))))))
+          (for_statement
+            initializer: (list
+              (binary_expression
+                left_operand: (variable
+                  expression: (variable))
+                right_operand: (literal
+                  expression: (decimal_literal))))
+            control: (parenthesized_expression
+              expression: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (list))))
+            end_of_loop: (list
+              (literal
+                expression: (decimal_literal)))
+            body: (compound_statement
+              statements: (list)))
+          (for_statement
+            initializer: (list
+              (binary_expression
+                left_operand: (variable
+                  expression: (variable))
+                right_operand: (literal
+                  expression: (decimal_literal))))
+            control: (literal
+              expression: (decimal_literal))
+            end_of_loop: (list
+              (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list)))))
+            body: (compound_statement
+              statements: (list)))
+          (while_statement
+            condition: (prefix_unary_expression
+              operand: (function_call_expression
+                receiver: (name)
+                argument_list: (list)))
+            body: (compound_statement
+              statements: (list)))
+          (do_statement
+            body: (compound_statement
+              statements: (list))
+            condition: (prefix_unary_expression
+              operand: (function_call_expression
+                receiver: (name)
+                argument_list: (list))))
+          (expression_statement
+            expression: (inclusion_expression
+              filename: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (inclusion_expression
+              filename: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (inclusion_expression
+              filename: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (inclusion_expression
+              filename: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list))))))
+          (expression_statement
+            expression: (prefix_unary_expression
+              operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (prefix_unary_expression
+              operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable))
+                index: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list)))))))
+          (expression_statement
+            expression: (function_call_expression
+              receiver: (name)
+              argument_list: (list
+                (decorated_expression
+                  expression: (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list)))))))))))))
 
 ========================================================================
 await_as_an_expression/error/await_as_an_expression_reuse_lval_1.php
-:error
 ========================================================================
 <?hh
 
@@ -320,10 +1910,43 @@ async function foo(): Awaitable<void> {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list)
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (parenthesized_expression
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list
+                        (binary_expression
+                          left_operand: (variable
+                            expression: (variable))
+                          right_operand: (literal
+                            expression: (decimal_literal)))))))
+                right_operand: (variable
+                  expression: (variable))))))))))
 
 ========================================================================
 await_as_an_expression/error/await_as_an_expression_reuse_lval_2.php
-:error
 ========================================================================
 <?hh
 
@@ -332,10 +1955,45 @@ async function foo(): Awaitable<void> {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list)
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (binary_expression
+                  left_operand: (parenthesized_expression
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list))))
+                  right_operand: (parenthesized_expression
+                    expression: (binary_expression
+                      left_operand: (variable
+                        expression: (variable))
+                      right_operand: (literal
+                        expression: (decimal_literal)))))
+                right_operand: (variable
+                  expression: (variable))))))))))
 
 ========================================================================
 await_as_an_expression/error/await_as_an_expression_reuse_lval_3.php
-:error
 ========================================================================
 <?hh
 
@@ -344,10 +2002,42 @@ async function foo(): Awaitable<void> {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list)
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (parenthesized_expression
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name)
+                    argument_list: (list
+                      (binary_expression
+                        left_operand: (variable
+                          expression: (variable))
+                        right_operand: (literal
+                          expression: (decimal_literal)))
+                      (variable
+                        expression: (variable)))))))))))))
 
 ========================================================================
 await_as_an_expression/error/await_as_an_expression_reuse_lval_4.php
-:error
 ========================================================================
 <?hh
 
@@ -356,3 +2046,35 @@ async function foo(): Awaitable<void> {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        parameter_list: (list)
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (list
+                    (binary_expression
+                      left_operand: (variable
+                        expression: (variable))
+                      right_operand: (literal
+                        expression: (decimal_literal)))
+                    (variable
+                      expression: (variable))))))))))))

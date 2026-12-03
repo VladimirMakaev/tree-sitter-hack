@@ -140,7 +140,6 @@ type AWithEmptyRefinement = A with {};
 
 ========================================================================
 type-refinements/chained-with_bad.php
-:error
 ========================================================================
 <?hh
 
@@ -151,6 +150,41 @@ type TBadAmbiguous = I with { type T1 = int } with { type T1 = string };
 type TBadMinimal = I with {} with {};
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (type_const_declaration
+            name: (name))
+          (type_const_declaration
+            name: (name)))))
+    (alias_declaration
+      name: (name)
+      type: (type_refinement
+        type: (type_refinement
+          type: (simple_type_specifier
+            specifier: (name))
+          members: (list
+            (type_in_refinement
+              name: (name)
+              type: (simple_type_specifier))))
+        members: (list
+          (type_in_refinement
+            name: (name)
+            type: (simple_type_specifier)))))
+    (alias_declaration
+      name: (name)
+      type: (type_refinement
+        type: (type_refinement
+          type: (simple_type_specifier
+            specifier: (name))
+          members: (list))
+        members: (list)))))
 
 ========================================================================
 type-refinements/empty_class.php
@@ -425,18 +459,34 @@ interface Box {
 
 ========================================================================
 type-refinements/refinement-duplicate-member.php
-:error
-:skip
 ========================================================================
 <?hh
 
 type A = A with { type T as int; type T = int; };
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (alias_declaration
+      name: (name)
+      type: (type_refinement
+        type: (simple_type_specifier
+          specifier: (name))
+        members: (list
+          (type_in_refinement
+            name: (name)
+            constraints: (list
+              (type_constraint
+                type: (simple_type_specifier))))
+          (type_in_refinement
+            name: (name)
+            type: (simple_type_specifier)))))))
 
 ========================================================================
 type-refinements/refinement-member_bounds-missing_bad.php
-:error
 ========================================================================
 <?hh
 
@@ -451,10 +501,80 @@ function bad_no_bounds_first(): I with { type T; ctx C = []; } {}
 function bad_no_bounds_last(): I with { type T as int; ctx C; } {}
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (type_refinement
+              type: (simple_type_specifier
+                specifier: (name))
+              members: (list
+                (type_in_refinement
+                  name: (name))))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list)
+        type: (type_refinement
+          type: (simple_type_specifier
+            specifier: (name))
+          members: (list
+            (type_in_refinement
+              name: (name))
+            (ctx_in_refinement
+              name: (name)))))
+      body: (compound_statement
+        statements: (list)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list)
+        type: (type_refinement
+          type: (simple_type_specifier
+            specifier: (name))
+          members: (list
+            (type_in_refinement
+              name: (name))
+            (ctx_in_refinement
+              name: (name)
+              ctx_list: (contexts
+                types: (list))))))
+      body: (compound_statement
+        statements: (list)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list)
+        type: (type_refinement
+          type: (simple_type_specifier
+            specifier: (name))
+          members: (list
+            (type_in_refinement
+              name: (name)
+              constraints: (list
+                (type_constraint
+                  type: (simple_type_specifier))))
+            (ctx_in_refinement
+              name: (name)))))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 type-refinements/refinement-member_eq+non-eq-bounds_bad.php
-:error
 ========================================================================
 <?hh
 
@@ -469,6 +589,81 @@ function bad_eq_and_both_super_and_as(
 ): void {}
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list)
+        type: (type_refinement
+          type: (simple_type_specifier
+            specifier: (name))
+          members: (list
+            (type_in_refinement
+              name: (name)
+              constraints: (list
+                (type_constraint
+                  type: (simple_type_specifier)))
+              type: (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list)
+        type: (type_refinement
+          type: (simple_type_specifier
+            specifier: (name))
+          members: (list
+            (ctx_in_refinement
+              name: (name)
+              constraints: (list
+                (context_constraint
+                  ctx_list: (contexts
+                    types: (list
+                      (simple_type_specifier
+                        specifier: (name))))))
+              ctx_list: (contexts
+                types: (list))))))
+      body: (compound_statement
+        statements: (list)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (type_refinement
+              type: (simple_type_specifier
+                specifier: (name))
+              members: (list
+                (ctx_in_refinement
+                  name: (name)
+                  constraints: (list
+                    (context_constraint
+                      ctx_list: (contexts
+                        types: (list
+                          (simple_type_specifier
+                            specifier: (name)))))
+                    (context_constraint
+                      ctx_list: (contexts
+                        types: (list
+                          (simple_type_specifier
+                            specifier: (name))))))
+                  ctx_list: (contexts
+                    types: (list
+                      (simple_type_specifier
+                        specifier: (name)))))))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 type-refinements/refinement-member_extra-const_bad.php

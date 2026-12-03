@@ -3,3 +3,8 @@
 
 type T = (I &);
 type U = (I |);
+type V = (I & J &);
+type W = (
+  I |
+  J |
+);

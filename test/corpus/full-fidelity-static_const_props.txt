@@ -1,6 +1,5 @@
 ========================================================================
 static_const_props/static_const_prop_init.php
-:error
 ========================================================================
 <?hh
 // Copyright 2004-present Facebook. All Rights Reserved.
@@ -15,3 +14,74 @@ class A {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (property_declaration
+            attribute_spec: (old_attribute_specification
+              attributes: (list
+                (constructor_call
+                  type: (name))))
+            modifiers: (list)
+            type: (simple_type_specifier)
+            declarators: (list
+              (property_declarator
+                name: (variable))))
+          (property_declaration
+            attribute_spec: (old_attribute_specification
+              attributes: (list
+                (constructor_call
+                  type: (name))))
+            modifiers: (list)
+            type: (simple_type_specifier)
+            declarators: (list
+              (property_declarator
+                name: (variable)
+                initializer: (simple_initializer
+                  value: (literal
+                    expression: (decimal_literal))))))
+          (property_declaration
+            attribute_spec: (old_attribute_specification
+              attributes: (list
+                (constructor_call
+                  type: (name))))
+            modifiers: (list)
+            type: (simple_type_specifier)
+            declarators: (list
+              (property_declarator
+                name: (variable))
+              (property_declarator
+                name: (variable)
+                initializer: (simple_initializer
+                  value: (literal
+                    expression: (decimal_literal))))))
+          (const_declaration
+            type_specifier: (simple_type_specifier)
+            declarators: (list
+              (constant_declarator
+                name: (name))))
+          (const_declaration
+            type_specifier: (simple_type_specifier)
+            declarators: (list
+              (constant_declarator
+                name: (name)
+                initializer: (simple_initializer
+                  value: (literal
+                    expression: (decimal_literal))))))
+          (const_declaration
+            type_specifier: (simple_type_specifier)
+            declarators: (list
+              (constant_declarator
+                name: (name))
+              (constant_declarator
+                name: (name)
+                initializer: (simple_initializer
+                  value: (literal
+                    expression: (decimal_literal)))))))))))

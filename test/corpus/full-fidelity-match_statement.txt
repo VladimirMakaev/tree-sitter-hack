@@ -1,7 +1,5 @@
 ========================================================================
 match_statement/basic_match_statement.php
-:error
-:skip
 ========================================================================
 <?hh
 function f(int $x): void {
@@ -11,6 +9,35 @@ function f(int $x): void {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (match_statement
+            expression: (variable
+              expression: (variable))
+            arms: (list
+              (match_statement_arm
+                pattern: (constructor_pattern
+                  constructor: (name))
+                body: (compound_statement
+                  statements: (list
+                    (expression_statement
+                      expression: (prefix_unary_expression
+                        operand: (parenthesized_expression
+                          expression: (literal
+                            expression: (single_quoted_string_literal)))))))))))))))
 
 ========================================================================
 match_statement/case_keyword.php
@@ -27,7 +54,6 @@ function f(int $x): void {
 
 ========================================================================
 match_statement/empty_match_statement.php
-:error
 ========================================================================
 <?hh
 function f(int $x): void {
@@ -36,6 +62,25 @@ function f(int $x): void {
 }
 ---
 
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (match_statement
+            expression: (variable
+              expression: (variable))
+            arms: (list)))))))
 
 ========================================================================
 match_statement/thin_arrow.php
