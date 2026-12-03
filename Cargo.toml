@@ -1,0 +1,38 @@
+[package]
+authors = [ "Vladimir Makaev <vmakaev@gmail.com>" ]
+autoexamples = false
+categories = [ "parser-implementations", "parsing", "text-editors" ]
+description = "Hack grammar for tree-sitter, following Hack's full-fidelity parser"
+edition = "2024"
+keywords = [ "incremental", "parsing", "tree-sitter", "hack" ]
+license = "MIT"
+name = "tree-sitter-hack"
+readme = "README.md"
+repository = "https://github.com/VladimirMakaev/tree-sitter-hack"
+homepage = "https://github.com/VladimirMakaev/tree-sitter-hack#readme"
+version = "0.1.0"
+
+build = "bindings/rust/build.rs"
+include = [
+  "/bindings/rust/*",
+  "/src/parser.c",
+  "/src/scanner.c",
+  "/src/tree_sitter/*",
+  "/src/grammar.json",
+  "/src/node-types.json",
+  "/queries/*",
+  "/LICENSE",
+  "/README.md",
+]
+
+[lib]
+path = "bindings/rust/lib.rs"
+
+[dependencies]
+tree-sitter-language = "0.1"
+
+[build-dependencies]
+cc = "1.2"
+
+[dev-dependencies]
+tree-sitter = "0.27.2"
