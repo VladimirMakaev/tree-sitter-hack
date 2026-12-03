@@ -315,6 +315,11 @@ static bool scan_type_arguments(TSLexer *lexer) {
         if (stack[depth - 1] != '{') return false;
         advance(lexer);
         break;
+      case '-':
+        // Only inside an XHP class name: `:x:y-z`.
+        advance(lexer);
+        if (!is_name_start(lexer->lookahead)) return false;
+        break;
       case ',':
       case '?':
       case '~':

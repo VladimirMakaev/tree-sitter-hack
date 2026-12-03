@@ -4709,6 +4709,10 @@
         "required": false,
         "types": [
           {
+            "type": "XHP_class_name",
+            "named": true
+          },
+          {
             "type": "name",
             "named": true
           }
@@ -4732,6 +4736,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "XHP_class_name",
+            "named": true
+          },
           {
             "type": "name",
             "named": true
@@ -5914,6 +5922,10 @@
             "named": false
           },
           {
+            "type": "var",
+            "named": false
+          },
+          {
             "type": "varray",
             "named": false
           },
@@ -6057,6 +6069,10 @@
           {
             "type": ",",
             "named": false
+          },
+          {
+            "type": "XHP_class_name",
+            "named": true
           },
           {
             "type": "_type_specifier",
@@ -7588,6 +7604,62 @@
     "named": false
   },
   {
+    "type": "FALSe",
+    "named": false
+  },
+  {
+    "type": "FALsE",
+    "named": false
+  },
+  {
+    "type": "FALse",
+    "named": false
+  },
+  {
+    "type": "FAlSE",
+    "named": false
+  },
+  {
+    "type": "FAlSe",
+    "named": false
+  },
+  {
+    "type": "FAlsE",
+    "named": false
+  },
+  {
+    "type": "FAlse",
+    "named": false
+  },
+  {
+    "type": "FaLSE",
+    "named": false
+  },
+  {
+    "type": "FaLSe",
+    "named": false
+  },
+  {
+    "type": "FaLsE",
+    "named": false
+  },
+  {
+    "type": "FaLse",
+    "named": false
+  },
+  {
+    "type": "FalSE",
+    "named": false
+  },
+  {
+    "type": "FalSe",
+    "named": false
+  },
+  {
+    "type": "FalsE",
+    "named": false
+  },
+  {
     "type": "False",
     "named": false
   },
@@ -7596,11 +7668,59 @@
     "named": false
   },
   {
+    "type": "NULl",
+    "named": false
+  },
+  {
+    "type": "NUlL",
+    "named": false
+  },
+  {
+    "type": "NUll",
+    "named": false
+  },
+  {
+    "type": "NuLL",
+    "named": false
+  },
+  {
+    "type": "NuLl",
+    "named": false
+  },
+  {
+    "type": "NulL",
+    "named": false
+  },
+  {
     "type": "Null",
     "named": false
   },
   {
     "type": "TRUE",
+    "named": false
+  },
+  {
+    "type": "TRUe",
+    "named": false
+  },
+  {
+    "type": "TRuE",
+    "named": false
+  },
+  {
+    "type": "TRue",
+    "named": false
+  },
+  {
+    "type": "TrUE",
+    "named": false
+  },
+  {
+    "type": "TrUe",
+    "named": false
+  },
+  {
+    "type": "TruE",
     "named": false
   },
   {
@@ -7833,12 +7953,72 @@
     "named": false
   },
   {
+    "type": "fALSE",
+    "named": false
+  },
+  {
+    "type": "fALSe",
+    "named": false
+  },
+  {
+    "type": "fALsE",
+    "named": false
+  },
+  {
+    "type": "fALse",
+    "named": false
+  },
+  {
+    "type": "fAlSE",
+    "named": false
+  },
+  {
+    "type": "fAlSe",
+    "named": false
+  },
+  {
+    "type": "fAlsE",
+    "named": false
+  },
+  {
+    "type": "fAlse",
+    "named": false
+  },
+  {
+    "type": "faLSE",
+    "named": false
+  },
+  {
+    "type": "faLSe",
+    "named": false
+  },
+  {
+    "type": "faLsE",
+    "named": false
+  },
+  {
+    "type": "faLse",
+    "named": false
+  },
+  {
+    "type": "falSE",
+    "named": false
+  },
+  {
+    "type": "falSe",
+    "named": false
+  },
+  {
     "type": "fall_through",
     "named": true,
     "extra": true
   },
   {
     "type": "fallthrough",
+    "named": false
+  },
+  {
+    "type": "falsE",
     "named": false
   },
   {
@@ -7997,6 +8177,22 @@
     "named": false
   },
   {
+    "type": "nULL",
+    "named": false
+  },
+  {
+    "type": "nULl",
+    "named": false
+  },
+  {
+    "type": "nUlL",
+    "named": false
+  },
+  {
+    "type": "nUll",
+    "named": false
+  },
+  {
     "type": "named",
     "named": false
   },
@@ -8027,6 +8223,18 @@
   {
     "type": "nowdoc_string_literal",
     "named": true
+  },
+  {
+    "type": "nuLL",
+    "named": false
+  },
+  {
+    "type": "nuLl",
+    "named": false
+  },
+  {
+    "type": "nulL",
+    "named": false
   },
   {
     "type": "null",
@@ -8138,6 +8346,22 @@
     "named": false
   },
   {
+    "type": "tRUE",
+    "named": false
+  },
+  {
+    "type": "tRUe",
+    "named": false
+  },
+  {
+    "type": "tRuE",
+    "named": false
+  },
+  {
+    "type": "tRue",
+    "named": false
+  },
+  {
     "type": "this",
     "named": false
   },
@@ -8146,7 +8370,19 @@
     "named": false
   },
   {
+    "type": "trUE",
+    "named": false
+  },
+  {
+    "type": "trUe",
+    "named": false
+  },
+  {
     "type": "trait",
+    "named": false
+  },
+  {
+    "type": "truE",
     "named": false
   },
   {

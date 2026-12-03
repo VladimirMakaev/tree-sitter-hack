@@ -92,6 +92,13 @@ const KEYWORDS = [
   'xhp', 'yield',
 ];
 
+// Every spelling of a word in upper and lower case letters.
+function anyCase(word) {
+  let out = [''];
+  for (const c of word) out = out.flatMap(p => [p + c, p + c.toUpperCase()]);
+  return out;
+}
+
 function functionHeader($, named) {
   return seq(
     optional(field('modifiers', $._modifiers)),
@@ -252,6 +259,14 @@ export default grammar({
     [$.type_arguments, $.keyset_type_specifier],
     [$.type_arguments, $.varray_type_specifier],
     [$.type_arguments, $.vector_type_specifier],
+    [$.constructor_call, $._designator],
+    [$.constructor_call, $._designator_subscript],
+    [$.constructor_call, $._designator_member_selection],
+    [$.constructor_call, $._designator_safe_member_selection],
+    [$.qualified_name, $._qualified_name_from_root],
+    [$.qualified_name, $._qualified_name_from_namespace],
+    [$.trait_use, $.simple_type_specifier],
+    [$.qualified_name, $.constructor_call, $._qualified_name_from_root],
     // (end of conflicts)
   ],
 
@@ -294,12 +309,10 @@ export default grammar({
       /[0-9]+[eE][+-]?[0-9]+/,
     )),
     single_quoted_string_literal: _ => /'([^'\\]|\\[\s\S])*'/,
-    // Hack reads true, false and null in any case; this grammar reads the
-    // lower, capitalized and upper case forms (as keywords, so that they can
-    // still be names where only a name can appear).
-    _boolean_literal: $ => choice(...['true', 'True', 'TRUE', 'false', 'False', 'FALSE']
-      .map(b => alias(b, $.boolean_literal))),
-    _null: _ => choice(...['null', 'Null', 'NULL'].map(n => alias(n, 'null'))),
+    // Hack reads true, false and null in any case. Every spelling is a keyword,
+    // so that it can still be a name where only a name can appear.
+    _boolean_literal: $ => choice(...[...anyCase('true'), ...anyCase('false')].map(b => alias(b, $.boolean_literal))),
+    _null: _ => choice(...anyCase('null').map(n => alias(n, 'null'))),
 
     single_line_comment: _ => token(seq('//', /[^\r\n]*/)),
     fall_through: _ => token(prec(1, seq('//', /[ \t]*/, 'FALLTHROUGH', /[^\r\n]*/))),
@@ -533,8 +546,8 @@ export default grammar({
 
     namespace_use_clause: $ => seq(
       optional(field('clause_kind', choice('function', 'const'))),
-      field('name', $._class_name),
-      optional(seq('as', field('alias', $.name))),
+      field('name', choice($._class_name, $.XHP_class_name)),
+      optional(seq('as', field('alias', choice($.name, $.XHP_class_name)))),
     ),
 
     module_declaration: $ => seq(
@@ -769,7 +782,7 @@ export default grammar({
 
     trait_use: $ => seq(
       'use',
-      field('names', commaSep1Trailing($._type_specifier)),
+      field('names', commaSep1Trailing(choice($._type_specifier, prec(1, $.XHP_class_name)))),
       ';',
     ),
 
@@ -798,11 +811,13 @@ export default grammar({
     ),
 
     xhp_class_attribute: $ => seq(
-      field('type', choice($._type_specifier, $.xhp_enum_type)),
+      field('type', choice($._type_specifier, $.xhp_enum_type, alias($._var_type_specifier, $.simple_type_specifier))),
       field('name', $.XHP_element_name),
       optional(field('initializer', $.simple_initializer)),
       optional(field('required', choice($.xhp_required, $.xhp_lateinit))),
     ),
+
+    _var_type_specifier: _ => field('specifier', 'var'),
 
     xhp_simple_class_attribute: $ => field('type', $.simple_type_specifier),
 
@@ -1179,7 +1194,7 @@ export default grammar({
     _non_reserved_keyword: _ => choice(...NON_RESERVED.filter(k => !['self', 'parent'].includes(k))),
 
     // Any keyword, as a name.
-    _keyword_as_name: _ => choice(...KEYWORDS, 'null', 'Null', 'NULL', 'true', 'True', 'TRUE', 'false', 'False', 'FALSE'),
+    _keyword_as_name: _ => choice(...KEYWORDS, ...anyCase('null'), ...anyCase('true'), ...anyCase('false')),
 
     literal: $ => field('expression', choice(
       $.decimal_literal,
@@ -1238,9 +1253,9 @@ export default grammar({
       ']',
     ),
 
+    // In a string, Hack reads `[01]` as a decimal literal.
     _embedded_integer: $ => field('expression', choice(
-      $.decimal_literal,
-      $.octal_literal,
+      alias(/[0-9]+/, $.decimal_literal),
       $.hexadecimal_literal,
       $.binary_literal,
     )),
@@ -1468,7 +1483,15 @@ export default grammar({
         commaList('argument_list', $._argument),
         ')',
       ),
-      field('type', $._class_name),
+      // Without arguments (an attribute, or an error after `new`), Hack reads
+      // the expression after `new`, with names as bare names.
+      field('type', choice(
+        $._class_name,
+        $.XHP_class_name,
+        alias(choice('self', 'parent', 'static'), $.name),
+        alias($._non_reserved_keyword, $.name),
+        $._designator_expression,
+      )),
     ),
 
     // What `new` instantiates: a class name, or an expression without calls
@@ -1480,6 +1503,7 @@ export default grammar({
       'parent',
       'static',
       $.XHP_class_name,
+      alias($._qualified_name_from_namespace, $.qualified_name),
       // `new attribute()`: a non-reserved keyword is a name.
       alias($._non_reserved_keyword, $.name),
       $._designator_expression,
@@ -1818,7 +1842,22 @@ export default grammar({
 
     _prefix_type_specifier: $ => field('specifier', $._class_name),
 
-    _class_name_type_specifier: $ => field('specifier', $._class_name),
+    // `new namespace\\C()` keeps the bare qualified name.
+    _class_name_type_specifier: $ => field('specifier', choice($.name, alias($._qualified_name_from_root, $.qualified_name))),
+
+    _qualified_name_from_namespace: $ => seq(
+      field('parts', 'namespace'),
+      repeat1(seq(field('parts', '\\'), field('parts', $.name))),
+    ),
+
+    _qualified_name_from_root: $ => choice(
+      seq(
+        optional(field('parts', '\\')),
+        field('parts', $.name),
+        repeat1(seq(field('parts', '\\'), field('parts', $.name))),
+      ),
+      seq(field('parts', '\\'), field('parts', $.name)),
+    ),
 
     simple_type_specifier: $ => choice(
       field('specifier', choice(

@@ -286,7 +286,7 @@ run mapping-table`); CI checks that it is current.
 | Difference | |
 | --- | --- |
 | `script` | Starts at the first comment of the file, where tree-sitter's root node starts; hh starts it at the first token. |
-| `boolean_literal`, `null` | hh reads `true`, `false` and `null` in any case; tree-sitter-hack reads the lower case, capitalized and upper case spellings (`true`, `True`, `TRUE`). |
+| `context_const_declaration` | hh accepts an attribute before a context constant but drops it from its tree (as skipped tokens); tree-sitter-hack keeps it as an `old_attribute_specification` child without a field. |
 | comments | Comments are extras named after hh's trivia kinds (`single_line_comment`, `delimited_comment`, `fix_me`, `ignore_error`, `ignore`, `fall_through`); whitespace is not a node. |
 
 ## License
