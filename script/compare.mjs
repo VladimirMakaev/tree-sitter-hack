@@ -196,7 +196,7 @@ async function expectedTrees(suite, inputs, opts) {
     const snap = snapshots.get(input.name);
     if (!snap) return {valid: false, errors: ['no snapshot'], nodes: null};
     if (snap.sha1 !== snapshots.hash(input.file)) return {valid: false, errors: ['snapshot is stale'], nodes: null, stale: true};
-    return {valid: true, errors: [], nodes: snap.nodes};
+    return {valid: true, errors: snap.checked ? ['(checks)'] : [], nodes: snap.nodes};
   });
 }
 
@@ -204,6 +204,7 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const known = loadKnownDifferences();
   const stillKnown = new Set();
+  const compared = new Set();
   const parser = new Parser();
   parser.setLanguage(await loadLanguage());
   const summary = [];
@@ -216,7 +217,7 @@ async function main() {
     let inputs = suiteInputs(suite);
     if (opts.filter) inputs = inputs.filter(i => i.name.includes(opts.filter));
     const stats = {suite, inputs: inputs.length, compared: 0, matched: 0, mismatched: 0, withErrors: 0, known: 0,
-      rejected: 0, stale: 0, kinds: new Map()};
+      rejected: 0, stale: 0, checked: 0, kinds: new Map()};
     const expectedAll = await expectedTrees(suite, inputs, opts);
     for (let n = 0; n < inputs.length; n++) {
       const input = inputs[n];
@@ -227,6 +228,8 @@ async function main() {
         continue;
       }
       stats.compared++;
+      compared.add(input.name);
+      if (expected.errors?.length) stats.checked++;
       const source = readInput(input.file);
       const tree = parser.parse(source, undefined, {bufferSize: Math.max(32 * 1024, source.length * 2 + 16)});
       const mismatches = diff(expected.nodes, actualNodes(tree));
@@ -264,7 +267,10 @@ async function main() {
   }
 
   const ran = opts.suites.map(s => SUITE_DIRS[s] + '/');
-  const fixed = opts.filter ? [] : [...known.keys()].filter(k => !stillKnown.has(k) && ran.some(r => k.startsWith(r)));
+  // Known differences that were compared and match now (an input that hh's
+  // parser rejects is not compared: it is in the list for the corpus).
+  const fixed = opts.filter ? [] : [...known.keys()].filter(k => compared.has(k) && !stillKnown.has(k) &&
+    ran.some(r => k.startsWith(r)));
   if (opts.json) {
     console.log(JSON.stringify({
       summary: summary.map(s => ({...s, kinds: Object.fromEntries(s.kinds)})),
@@ -285,11 +291,12 @@ async function main() {
       for (const k of fixed) console.log(`  ${k}`);
       console.log();
     }
-    console.log('| Suite | Inputs | hh accepts | Matched | Mismatched | With ERROR/MISSING | Known differences | Top mismatch kinds |');
-    console.log('| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |');
+    console.log('| Suite | Inputs | hh\'s parser accepts | of which hh\'s checks reject | Matched | Mismatched | ' +
+      'With ERROR/MISSING | Known differences | Top mismatch kinds |');
+    console.log('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |');
     for (const s of summary) {
       const top = [...s.kinds].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => `${k} (${n})`).join(', ');
-      console.log(`| ${s.suite} | ${s.inputs} | ${s.compared} | ${s.matched} | ${s.mismatched} | ${s.withErrors} | ` +
+      console.log(`| ${s.suite} | ${s.inputs} | ${s.compared} | ${s.checked} | ${s.matched} | ${s.mismatched} | ${s.withErrors} | ` +
         `${s.known} | ${top || '-'} |`);
     }
   }

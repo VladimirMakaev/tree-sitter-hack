@@ -1,5 +1,10 @@
-// Runs hh_parse on public inputs and caches the result: whether hh accepts
-// the input (no full-fidelity errors) and its mapped tree (script/hh-tree.mjs).
+// Runs hh_parse on public inputs and caches the result: whether hh's parser
+// accepts the input, its errors and its mapped tree (script/hh-tree.mjs).
+//
+// tree-sitter-hack follows hh's parser, not hh's later syntax checks. An input
+// is valid when hh's tree has no `error` node and no skipped tokens and hh
+// reports no error that leaves its tree incomplete, such as a missing token
+// (script/hh-parser-errors.json); errors of hh's checks do not count.
 //
 // The cache lives in .cache/hh, keyed by the hash of the input's bytes and
 // its file extension (hh_parse reads .hack files without a `<?hh` header).
@@ -12,6 +17,28 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 
 import {ROOT, mapTree} from './hh-tree.mjs';
+import {LIST_SLOTS} from './list-slots.mjs';
+
+const INCOMPLETE = JSON.parse(fs.readFileSync(path.join(ROOT, 'script/hh-parser-errors.json'), 'utf8'))
+  .errors.map(e => new RegExp(e.pattern));
+
+// Whether hh's JSON tree has an `error` node or skipped tokens.
+export function damaged(node) {
+  if (node === null || typeof node !== 'object') return false;
+  if (Array.isArray(node)) return node.some(damaged);
+  if (node.kind === 'error') return true;
+  if (node.kind === 'token') {
+    return [...node.token.leading, ...node.token.trailing].some(t => t.kind === 'extra_token_error');
+  }
+  for (const [k, v] of Object.entries(node)) if (k !== 'kind' && damaged(v)) return true;
+  return false;
+}
+
+// Whether an hh error (`(l,c)-(l,c) message`) leaves the tree incomplete.
+export function incomplete(error) {
+  const message = error.replace(/^\(\d+,\d+\)-\(\d+,\d+\) /, '');
+  return INCOMPLETE.some(re => re.test(message));
+}
 
 export const HH_PARSE = process.env.HH_PARSE ?? 'hh_parse';
 export const HH_FLAGS = ['--full-fidelity-errors', '--allow-unstable-features', '--full-fidelity-json-parse-tree'];
@@ -35,10 +62,10 @@ function whichSync(cmd) {
 
 // The cache holds mapped trees, so the key covers the mapping code too.
 const MAPPING = crypto.createHash('sha1');
-for (const f of ['hh-tree.mjs', 'list-slots.mjs', 'hh-schema.json']) {
+for (const f of ['hh-tree.mjs', 'list-slots.mjs', 'hh-schema.json', 'hh-oracle.mjs', 'hh-parser-errors.json']) {
   MAPPING.update(fs.readFileSync(path.join(ROOT, 'script', f)));
 }
-MAPPING.update(fs.readFileSync(path.join(ROOT, 'src/node-types.json')));
+MAPPING.update(JSON.stringify(LIST_SLOTS));
 const MAPPING_HASH = MAPPING.digest('hex');
 
 function cacheKey(file, bytes) {
@@ -57,12 +84,16 @@ function runOne(file) {
       const lines = stdout.split('\n').filter(l => l.length);
       const json = lines.pop();
       let nodes = null;
+      let tree = null;
       try {
-        nodes = mapTree(JSON.parse(json));
+        tree = JSON.parse(json);
+        nodes = mapTree(tree);
       } catch (e) {
-        lines.push(`mapping failed: ${e.message}`);
+        resolve({valid: false, errors: [...lines, `mapping failed: ${e.message}`], nodes: null});
+        return;
       }
-      resolve({valid: lines.length === 0 && nodes !== null, errors: lines, nodes});
+      const valid = !damaged(tree) && !lines.some(incomplete);
+      resolve({valid, errors: lines, nodes});
     });
   });
 }

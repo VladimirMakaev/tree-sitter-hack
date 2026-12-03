@@ -1,0 +1,345 @@
+{
+ "source": "hphp/hack/src/parser (syntax_error.rs, core/*.rs)",
+ "errors": [
+  {
+   "id": "error0001",
+   "message": "A hexadecimal literal needs at least one digit.",
+   "pattern": "^A hexadecimal literal needs at least one digit\\.$"
+  },
+  {
+   "id": "error0002",
+   "message": "A binary literal needs at least one digit.",
+   "pattern": "^A binary literal needs at least one digit\\.$"
+  },
+  {
+   "id": "error0003",
+   "message": "A floating point literal with an exponent needs at least one digit in the exponent.",
+   "pattern": "^A floating point literal with an exponent needs at least one digit in the exponent\\.$"
+  },
+  {
+   "id": "error0006",
+   "message": "This character is invalid.",
+   "pattern": "^This character is invalid\\.$"
+  },
+  {
+   "id": "error0007",
+   "message": "This delimited comment is not terminated.",
+   "pattern": "^This delimited comment is not terminated\\.$"
+  },
+  {
+   "id": "error0008",
+   "message": "A name is expected here.",
+   "pattern": "^A name is expected here\\.$"
+  },
+  {
+   "id": "error0010",
+   "message": "A single quote is expected here.",
+   "pattern": "^A single quote is expected here\\.$"
+  },
+  {
+   "id": "error0011",
+   "message": "A newline is expected here.",
+   "pattern": "^A newline is expected here\\.$"
+  },
+  {
+   "id": "error0012",
+   "message": "This string literal is not terminated.",
+   "pattern": "^This string literal is not terminated\\.$"
+  },
+  {
+   "id": "error0013",
+   "message": "This XHP body is not terminated.",
+   "pattern": "^This XHP body is not terminated\\.$"
+  },
+  {
+   "id": "error0014",
+   "message": "This XHP comment is not terminated.",
+   "pattern": "^This XHP comment is not terminated\\.$"
+  },
+  {
+   "id": "error1001",
+   "message": "A .php file must begin with `<?hh`.",
+   "pattern": "^A \\.php file must begin with `<\\?hh`\\.$"
+  },
+  {
+   "id": "error1003",
+   "message": "The `function` keyword is expected here.",
+   "pattern": "^The `function` keyword is expected here\\.$"
+  },
+  {
+   "id": "error1004",
+   "message": "A name is expected here.",
+   "pattern": "^A name is expected here\\.$"
+  },
+  {
+   "id": "error1006",
+   "message": "A right brace `}` is expected here.",
+   "pattern": "^A right brace `\\}` is expected here\\.$"
+  },
+  {
+   "id": "error1007",
+   "message": "A type specifier is expected here.",
+   "pattern": "^A type specifier is expected here\\.$"
+  },
+  {
+   "id": "error1008",
+   "message": "A variable name is expected here.",
+   "pattern": "^A variable name is expected here\\.$"
+  },
+  {
+   "id": "error1010",
+   "message": "A semicolon `;` is expected here.",
+   "pattern": "^A semicolon `;` is expected here\\.$"
+  },
+  {
+   "id": "error1011",
+   "message": "A right parenthesis `)` is expected here.",
+   "pattern": "^A right parenthesis `\\)` is expected here\\.$"
+  },
+  {
+   "id": "error1013",
+   "message": "A closing angle bracket `>` is expected here.",
+   "pattern": "^A closing angle bracket `>` is expected here\\.$"
+  },
+  {
+   "id": "error1014",
+   "message": "A closing angle bracket `>` or comma is expected here.",
+   "pattern": "^A closing angle bracket `>` or comma is expected here\\.$"
+  },
+  {
+   "id": "error1015",
+   "message": "An expression is expected here.",
+   "pattern": "^An expression is expected here\\.$"
+  },
+  {
+   "id": "error1016",
+   "message": "An assignment is expected here.",
+   "pattern": "^An assignment is expected here\\.$"
+  },
+  {
+   "id": "error1017",
+   "message": "An XHP attribute value is expected here.",
+   "pattern": "^An XHP attribute value is expected here\\.$"
+  },
+  {
+   "id": "error1018",
+   "message": "The `while` keyword is expected here.",
+   "pattern": "^The `while` keyword is expected here\\.$"
+  },
+  {
+   "id": "error1019",
+   "message": "A left parenthesis `(` is expected here.",
+   "pattern": "^A left parenthesis `\\(` is expected here\\.$"
+  },
+  {
+   "id": "error1020",
+   "message": "A colon `:` is expected here.",
+   "pattern": "^A colon `:` is expected here\\.$"
+  },
+  {
+   "id": "error1021",
+   "message": "An opening angle bracket `<` is expected here.",
+   "pattern": "^An opening angle bracket `<` is expected here\\.$"
+  },
+  {
+   "id": "error1022",
+   "message": "A right parenthesis `)` or comma `,` is expected here.",
+   "pattern": "^A right parenthesis `\\)` or comma `,` is expected here\\.$"
+  },
+  {
+   "id": "error1023",
+   "message": "An `as` keyword is expected here.",
+   "pattern": "^An `as` keyword is expected here\\.$"
+  },
+  {
+   "id": "error1025",
+   "message": "A shape field name is expected here.",
+   "pattern": "^A shape field name is expected here\\.$"
+  },
+  {
+   "id": "error1026",
+   "message": "An opening square bracket `[` is expected here.",
+   "pattern": "^An opening square bracket `\\[` is expected here\\.$"
+  },
+  {
+   "id": "error1028",
+   "message": "An arrow `=>` is expected here.",
+   "pattern": "^An arrow `=>` is expected here\\.$"
+  },
+  {
+   "id": "error1029",
+   "message": "A closing double angle bracket `>>` is expected here.",
+   "pattern": "^A closing double angle bracket `>>` is expected here\\.$"
+  },
+  {
+   "id": "error1031",
+   "message": "A comma `,` or a closing square bracket `]` is expected here.",
+   "pattern": "^A comma `,` or a closing square bracket `\\]` is expected here\\.$"
+  },
+  {
+   "id": "error1032",
+   "message": "A closing square bracket `]` is expected here.",
+   "pattern": "^A closing square bracket `\\]` is expected here\\.$"
+  },
+  {
+   "id": "error1033",
+   "message": "A class member, method, type, trait usage, trait require, xhp attribute, xhp use, or xhp category is expected here.",
+   "pattern": "^A class member, method, type, trait usage, trait require, xhp attribute, xhp use, or xhp category is expected here\\.$"
+  },
+  {
+   "id": "error1034",
+   "message": "A left brace `{` is expected here.",
+   "pattern": "^A left brace `\\{` is expected here\\.$"
+  },
+  {
+   "id": "error1035",
+   "message": "The `class` keyword is expected here.",
+   "pattern": "^The `class` keyword is expected here\\.$"
+  },
+  {
+   "id": "error1036",
+   "message": "An equals sign `=` is expected here.",
+   "pattern": "^An equals sign `=` is expected here\\.$"
+  },
+  {
+   "id": "error1038",
+   "message": "A semicolon `;` or a namespace body is expected here.",
+   "pattern": "^A semicolon `;` or a namespace body is expected here\\.$"
+  },
+  {
+   "id": "error1039",
+   "message": "A closing XHP tag is expected here.",
+   "pattern": "^A closing XHP tag is expected here\\.$"
+  },
+  {
+   "id": "error1041",
+   "message": "A function body or a semicolon `;` is expected here.",
+   "pattern": "^A function body or a semicolon `;` is expected here\\.$"
+  },
+  {
+   "id": "error1044",
+   "message": "A name or `__construct` keyword is expected here.",
+   "pattern": "^A name or `__construct` keyword is expected here\\.$"
+  },
+  {
+   "id": "error1045",
+   "message": "An `extends` or `implements` keyword is expected here.",
+   "pattern": "^An `extends` or `implements` keyword is expected here\\.$"
+  },
+  {
+   "id": "error1046",
+   "message": "A lambda arrow `==>` is expected here.",
+   "pattern": "^A lambda arrow `==>` is expected here\\.$"
+  },
+  {
+   "id": "error1047",
+   "message": "A scope resolution operator `::` is expected here.",
+   "pattern": "^A scope resolution operator `::` is expected here\\.$"
+  },
+  {
+   "id": "error1048",
+   "message": "A name, variable name or `class` is expected here.",
+   "pattern": "^A name, variable name or `class` is expected here\\.$"
+  },
+  {
+   "id": "error1050",
+   "message": "A name or variable name is expected here.",
+   "pattern": "^A name or variable name is expected here\\.$"
+  },
+  {
+   "id": "error1051",
+   "message": "The `required` or `lateinit` keyword is expected here.",
+   "pattern": "^The `required` or `lateinit` keyword is expected here\\.$"
+  },
+  {
+   "id": "error1052",
+   "message": "An XHP category name beginning with a `%` is expected here.",
+   "pattern": "^An XHP category name beginning with a `%` is expected here\\.$"
+  },
+  {
+   "id": "error1053",
+   "message": "An XHP name or category name is expected here.",
+   "pattern": "^An XHP name or category name is expected here\\.$"
+  },
+  {
+   "id": "error1054",
+   "message": "A comma `,` is expected here.",
+   "pattern": "^A comma `,` is expected here\\.$"
+  },
+  {
+   "id": "error1056",
+   "message": "This token `{}` is not valid as part of a function declaration.",
+   "pattern": "^This token `.*` is not valid as part of a function declaration\\.$"
+  },
+  {
+   "id": "error1057",
+   "message": "Encountered unexpected token `{}`.",
+   "pattern": "^Encountered unexpected token `.*`\\.$"
+  },
+  {
+   "id": "error1058",
+   "message": "Encountered unexpected token `{}`. Did you mean `{}`?",
+   "pattern": "^Encountered unexpected token `.*`\\. Did you mean `.*`\\?$"
+  },
+  {
+   "id": "error1063",
+   "message": "Expected matching separator here.",
+   "pattern": "^Expected matching separator here\\.$"
+  },
+  {
+   "id": "error1065",
+   "message": "A backtick ``` is expected here.",
+   "pattern": "^A backtick ``` is expected here\\.$"
+  },
+  {
+   "id": "error2078",
+   "message": "An expression cannot start with `=`",
+   "pattern": "^An expression cannot start with `=`$"
+  },
+  {
+   "id": "expected_bar_or_semicolon",
+   "message": "Either the token `|` or `;` is expected here. Use `|` to specify additional variant types for this case type or use `;` to terminate the declaration.",
+   "pattern": "^Either the token `\\|` or `;` is expected here\\. Use `\\|` to specify additional variant types for this case type or use `;` to terminate the declaration\\.$"
+  },
+  {
+   "id": "expected_dotdotdot",
+   "message": "`...` is expected here.",
+   "pattern": "^`\\.\\.\\.` is expected here\\.$"
+  },
+  {
+   "id": "expected_pattern",
+   "message": "A pattern is expected here.",
+   "pattern": "^A pattern is expected here\\.$"
+  },
+  {
+   "id": "expected_refinement_member",
+   "message": "Expected `type` or `ctx` member(s) within the refinement that ends with `}`, e.g.: `type T as U`, `type T = X`, `ctx C super [defaults]`.",
+   "pattern": "^Expected `type` or `ctx` member\\(s\\) within the refinement that ends with `\\}`, e\\.g\\.: `type T as U`, `type T = X`, `ctx C super \\[defaults\\]`\\.$"
+  },
+  {
+   "id": "expected_simple_offset_expression",
+   "message": "A simple offset expression is expected here",
+   "pattern": "^A simple offset expression is expected here$"
+  },
+  {
+   "id": "expected_user_attribute",
+   "message": "A user attribute is expected here.",
+   "pattern": "^A user attribute is expected here\\.$"
+  },
+  {
+   "id": "invalid_foreach_element",
+   "message": "An arrow `=>` or right parenthesis `)` is expected here.",
+   "pattern": "^An arrow `=>` or right parenthesis `\\)` is expected here\\.$"
+  },
+  {
+   "id": "missing_double_quote",
+   "message": "A double quote is expected here.",
+   "pattern": "^A double quote is expected here\\.$"
+  },
+  {
+   "id": "type_keyword",
+   "message": "The `type` keyword is expected here.",
+   "pattern": "^The `type` keyword is expected here\\.$"
+  }
+ ]
+}

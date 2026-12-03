@@ -4,12 +4,13 @@
 //   npm run snapshots      # rewrite test/snapshots/hack-test.json.gz (needs hh_parse)
 //
 // The snapshot holds, for every input of the hack-test suite (hphp/hack/test,
-// MIT licensed) that hh_parse accepts, the SHA-1 of the input and its mapped
-// tree (script/hh-tree.mjs). Inputs of hphp/test are never snapshotted: their
+// MIT licensed) that hh's parser accepts (script/hh-oracle.mjs), the SHA-1 of
+// the input, its mapped tree (script/hh-tree.mjs) and whether hh's later
+// checks report errors. Inputs of hphp/test are never snapshotted: their
 // licenses do not allow it.
 //
 // Format (gzipped JSON): {hhvm, schema, kinds, fields, files: {name: [sha1,
-// nodes]}}, where nodes is a flat array of five numbers per node in preorder:
+// nodes, checked]}}, where checked is 1 if hh's checks report errors and nodes is a flat array of five numbers per node in preorder:
 // kind index, start, end, field index + 1 (0 for none), depth.
 
 import crypto from 'node:crypto';
@@ -31,7 +32,8 @@ export function loadSnapshots() {
   const data = JSON.parse(zlib.gunzipSync(fs.readFileSync(SNAPSHOT)));
   const map = new Map();
   for (const [name, [hash, flat]] of Object.entries(data.files)) {
-    map.set(name, {sha1: hash, get nodes() { return unflatten(flat, data.kinds, data.fields); }});
+    map.set(name, {sha1: hash, checked: !!data.files[name][2],
+      get nodes() { return unflatten(flat, data.kinds, data.fields); }});
   }
   map.hash = sha1;
   return map;
@@ -69,7 +71,7 @@ async function main() {
       depth[i] = node.parent < 0 ? 0 : depth[node.parent] + 1;
       flat.push(index(kinds, node.kind), node.start, node.end, node.field ? index(fields, node.field) + 1 : 0, depth[i]);
     });
-    files[input.name] = [sha1(input.file), flat];
+    files[input.name] = [sha1(input.file), flat, r.errors.length ? 1 : 0];
   });
   const data = {hhvm: HHVM_COMMIT, schema: SCHEMA.version, kinds: [...kinds.keys()], fields: [...fields.keys()], files};
   fs.mkdirSync(path.dirname(SNAPSHOT), {recursive: true});

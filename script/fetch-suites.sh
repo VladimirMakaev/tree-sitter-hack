@@ -10,7 +10,7 @@ set -euo pipefail
 DEST="${SUITES_DIR:-$(cd "$(dirname "$0")/.." && pwd)/.cache/suites}"
 # Keep this commit in sync with README.md and script/suites.mjs.
 COMMIT=507abc1229fcdbb5ff88936a1cee6d37e9ef4d93
-PATHS=('/hphp/hack/test/' '/hphp/hack/LICENSE')
+PATHS=('/hphp/hack/test/' '/hphp/hack/LICENSE' '/hphp/hack/src/parser/syntax_error.rs' '/hphp/hack/src/parser/core/')
 if [ "${1:-}" = "--hphp-test" ]; then
   PATHS+=('/hphp/test/' '/LICENSE.PHP' '/LICENSE.ZEND')
 fi

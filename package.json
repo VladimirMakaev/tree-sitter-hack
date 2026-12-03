@@ -61,6 +61,8 @@
     "snapshots": "node script/snapshots.mjs",
     "generated": "node script/generated.mjs",
     "mapping-table": "node script/mapping-table.mjs",
-    "check-versions": "node script/check-versions.mjs"
+    "check-versions": "node script/check-versions.mjs",
+    "parser-errors": "node script/parser-errors.mjs",
+    "perf": "node script/perf.mjs"
   }
 }
