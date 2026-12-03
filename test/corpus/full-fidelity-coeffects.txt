@@ -54,6 +54,7 @@ class ExactlyRxShallowIterator extends AtLeastRxShallowButImpureIterator {
             function_decl_header: (function_declaration_header
               modifiers: (list)
               name: (name)
+              parameter_list: (list)
               contexts: (contexts
                 types: (list
                   (type_constant
@@ -63,17 +64,20 @@ class ExactlyRxShallowIterator extends AtLeastRxShallowButImpureIterator {
               statements: (list
                 (expression_statement
                   expression: (function_call_expression
-                    receiver: (name))))
-              (single_line_comment))))))
+                    receiver: (name)
+                    argument_list: (list)))
+                (single_line_comment)))))))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         contexts: (contexts
           types: (list
             (simple_type_specifier
               specifier: (name))))
         type: (simple_type_specifier))
-      body: (compound_statement))
+      body: (compound_statement
+        statements: (list)))
     (classish_declaration
       name: (name)
       extends_list: (list
@@ -126,12 +130,14 @@ class ExactlyRxShallowIterator extends AtLeastRxShallowButImpureIterator {
             function_decl_header: (function_declaration_header
               modifiers: (list)
               name: (name)
+              parameter_list: (list)
               contexts: (contexts
                 types: (list
                   (type_constant
                     right_type: (name))))
               type: (simple_type_specifier))
-            function_body: (compound_statement)))))))
+            function_body: (compound_statement
+              statements: (list))))))))
 
 ========================================================================
 coeffects/ctx_const_no_bounds.php
@@ -260,7 +266,8 @@ class ImpureIterator extends Iterator {
             name: (name)
             constraint: (list
               (context_constraint
-                ctx_list: (contexts)))))))
+                ctx_list: (contexts
+                  types: (list))))))))
     (classish_declaration
       name: (name)
       body: (classish_body
@@ -320,6 +327,7 @@ function anons_with_ctx_list(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -328,12 +336,14 @@ function anons_with_ctx_list(): void {
               left_operand: (variable
                 expression: (variable))
               right_operand: (anonymous_function
+                parameters: (list)
                 ctx_list: (contexts
                   types: (list
                     (simple_type_specifier
                       specifier: (name))))
                 type: (simple_type_specifier)
-                use: (anonymous_function_use_clause)
+                use: (anonymous_function_use_clause
+                  variables: (list))
                 body: (compound_statement
                   statements: (list
                     (return_statement
@@ -350,6 +360,7 @@ function anons_with_ctx_list(): void {
               left_operand: (variable
                 expression: (variable))
               right_operand: (anonymous_function
+                parameters: (list)
                 ctx_list: (contexts
                   types: (list
                     (simple_type_specifier
@@ -367,6 +378,7 @@ function anons_with_ctx_list(): void {
               left_operand: (variable
                 expression: (variable))
               right_operand: (anonymous_function
+                parameters: (list)
                 ctx_list: (contexts
                   types: (list
                     (simple_type_specifier
@@ -455,7 +467,8 @@ newctx U as [a] = [];
       name: (name)
       as_constraint: (list
         (context_constraint
-          ctx_list: (contexts)))
+          ctx_list: (contexts
+            types: (list))))
       context: (contexts
         types: (list
           (simple_type_specifier
@@ -468,7 +481,8 @@ newctx U as [a] = [];
             types: (list
               (simple_type_specifier
                 specifier: (name))))))
-      context: (contexts))))
+      context: (contexts
+        types: (list)))))
 
 ========================================================================
 coeffects/effect_encapsulation_parse_error.php

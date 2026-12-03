@@ -70,6 +70,7 @@ function f(): void { $g = async function(int $x): Awaitable<int> ==> $x; $h = as
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -186,7 +187,8 @@ function f(
                 specifier: (name)))
             name: (variable)))
         type: (simple_type_specifier))
-      body: (compound_statement))))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 collection_literal_member_call
@@ -203,6 +205,7 @@ function f(): bool { return Set { 1 }->contains(1); }
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -235,12 +238,14 @@ function f()[defaults,]: void {}
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         contexts: (contexts
           types: (list
             (simple_type_specifier
               specifier: (name))))
         type: (simple_type_specifier))
-      body: (compound_statement))))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 context_type_constant
@@ -263,6 +268,7 @@ abstract class C { public function f()[this::T::C]: void {} }
             function_decl_header: (function_declaration_header
               modifiers: (list)
               name: (name)
+              parameter_list: (list)
               contexts: (contexts
                 types: (list
                   (type_constant
@@ -270,7 +276,8 @@ abstract class C { public function f()[this::T::C]: void {} }
                       right_type: (name))
                     right_type: (name))))
               type: (simple_type_specifier))
-            function_body: (compound_statement)))))))
+            function_body: (compound_statement
+              statements: (list))))))))
 
 ========================================================================
 empty_where
@@ -292,9 +299,11 @@ interface I {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier)
         where_clause: (where_clause))
-      body: (compound_statement))
+      body: (compound_statement
+        statements: (list)))
     (classish_declaration
       name: (name)
       body: (classish_body
@@ -303,6 +312,7 @@ interface I {
             function_decl_header: (function_declaration_header
               modifiers: (list)
               name: (name)
+              parameter_list: (list)
               type: (simple_type_specifier)
               where_clause: (where_clause))))))))
 
@@ -375,6 +385,7 @@ function f(): void { $x = 1; $e = Code`1 + ${$x}`; $g = Code`() ==> { return 1; 
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -405,7 +416,8 @@ function f(): void { $x = 1; $e = Code`1 + ${$x}`; $g = Code`() ==> { return 1; 
                 prefix: (simple_type_specifier
                   specifier: (name))
                 body: (lambda_expression
-                  signature: (lambda_signature)
+                  signature: (lambda_signature
+                    parameters: (list))
                   body: (compound_statement
                     statements: (list
                       (return_statement
@@ -473,7 +485,8 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
                 expression: (variable)))
             value: (variable
               expression: (variable))
-            body: (compound_statement)))))
+            body: (compound_statement
+              statements: (list))))))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
@@ -502,7 +515,8 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
                 expression: (variable)))
             value: (variable
               expression: (variable))
-            body: (compound_statement)))))
+            body: (compound_statement
+              statements: (list))))))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
@@ -524,7 +538,8 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
                   (pipe_variable))))
             value: (variable
               expression: (variable))
-            body: (compound_statement)))))
+            body: (compound_statement
+              statements: (list))))))
     (function_declaration
       declaration_header: (function_declaration_header
         modifiers: (list)
@@ -551,7 +566,8 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
                 expression: (variable)))
             value: (variable
               expression: (variable))
-            body: (compound_statement)))))
+            body: (compound_statement
+              statements: (list))))))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
@@ -571,17 +587,20 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
               expression: (variable))
             value: (variable
               expression: (variable))
-            body: (compound_statement))
+            body: (compound_statement
+              statements: (list)))
           (foreach_statement
             collection: (binary_expression
               left_operand: (variable
                 expression: (variable))
-              right_operand: (vector_intrinsic_expression))
+              right_operand: (vector_intrinsic_expression
+                members: (list)))
             key: (variable
               expression: (variable))
             value: (variable
               expression: (variable))
-            body: (compound_statement)))))
+            body: (compound_statement
+              statements: (list))))))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
@@ -601,7 +620,8 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
                   type: (simple_type_specifier))))
             value: (variable
               expression: (variable))
-            body: (compound_statement))
+            body: (compound_statement
+              statements: (list)))
           (foreach_statement
             collection: (function_call_expression
               receiver: (name)
@@ -613,7 +633,8 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
                     type: (simple_type_specifier)))))
             value: (variable
               expression: (variable))
-            body: (compound_statement))
+            body: (compound_statement
+              statements: (list)))
           (foreach_statement
             collection: (nullable_as_expression
               left_operand: (variable
@@ -622,7 +643,8 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
                 type: (simple_type_specifier)))
             value: (variable
               expression: (variable))
-            body: (compound_statement)))))
+            body: (compound_statement
+              statements: (list))))))
     (function_declaration
       declaration_header: (function_declaration_header
         modifiers: (list)
@@ -647,7 +669,8 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
               expression: (variable))
             value: (variable
               expression: (variable))
-            body: (compound_statement)))))
+            body: (compound_statement
+              statements: (list))))))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
@@ -674,7 +697,8 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
                 expression: (variable)))
             value: (variable
               expression: (variable))
-            body: (compound_statement)))))
+            body: (compound_statement
+              statements: (list))))))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
@@ -691,10 +715,12 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
             collection: (binary_expression
               left_operand: (variable
                 expression: (variable))
-              right_operand: (vector_intrinsic_expression))
+              right_operand: (vector_intrinsic_expression
+                members: (list)))
             value: (variable
               expression: (variable))
-            body: (compound_statement)))))
+            body: (compound_statement
+              statements: (list))))))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
@@ -715,10 +741,12 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
                     specifier: (name))))
               consequence: (variable
                 expression: (variable))
-              alternative: (vector_intrinsic_expression))
+              alternative: (vector_intrinsic_expression
+                members: (list)))
             value: (variable
               expression: (variable))
-            body: (compound_statement)))))
+            body: (compound_statement
+              statements: (list))))))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
@@ -742,7 +770,8 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
                 expression: (variable)))
             value: (variable
               expression: (variable))
-            body: (compound_statement)))))
+            body: (compound_statement
+              statements: (list))))))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
@@ -759,10 +788,12 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
             collection: (binary_expression
               left_operand: (variable
                 expression: (variable))
-              right_operand: (vector_intrinsic_expression))
+              right_operand: (vector_intrinsic_expression
+                members: (list)))
             value: (variable
               expression: (variable))
-            body: (compound_statement)))))
+            body: (compound_statement
+              statements: (list))))))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
@@ -784,14 +815,16 @@ function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) 
             collection: (binary_expression
               left_operand: (variable
                 expression: (variable))
-              right_operand: (vector_intrinsic_expression))
+              right_operand: (vector_intrinsic_expression
+                members: (list)))
             value: (list_expression
               members: (list
                 (variable
                   expression: (variable))
                 (variable
                   expression: (variable))))
-            body: (compound_statement)))))))
+            body: (compound_statement
+              statements: (list))))))))
 
 ========================================================================
 hashbang
@@ -810,8 +843,10 @@ function f(): void {}
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
-      body: (compound_statement))))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 heredoc
@@ -932,8 +967,10 @@ internal function f(): void {}
       declaration_header: (function_declaration_header
         modifiers: (list)
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
-      body: (compound_statement))))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 internal_method
@@ -960,8 +997,10 @@ class C { internal function f(): void {} }
             function_decl_header: (function_declaration_header
               modifiers: (list)
               name: (name)
+              parameter_list: (list)
               type: (simple_type_specifier))
-            function_body: (compound_statement)))))))
+            function_body: (compound_statement
+              statements: (list))))))))
 
 ========================================================================
 keyword_method_name
@@ -991,7 +1030,8 @@ function f(C $c): void { $c->async(); }
               receiver: (member_selection_expression
                 object: (variable
                   expression: (variable))
-                name: (name)))))))))
+                name: (name))
+              argument_list: (list))))))))
 
 ========================================================================
 match
@@ -1039,7 +1079,8 @@ function f(mixed $x): void { match ($x) { _: int => echo 1; $y => {} } }
               (match_statement_arm
                 pattern: (variable_pattern
                   variable: (variable))
-                body: (compound_statement)))))))))
+                body: (compound_statement
+                  statements: (list))))))))))
 
 ========================================================================
 member_call_type_arguments
@@ -1073,7 +1114,8 @@ function f(C $x): void { $x->g<self::T>(); }
               type_args: (type_arguments
                 types: (list
                   (type_constant
-                    right_type: (name)))))))))))
+                    right_type: (name))))
+              argument_list: (list))))))))
 
 ========================================================================
 module_declaration
@@ -1114,8 +1156,10 @@ function f(): void {}
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
-      body: (compound_statement))))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 module_newtype
@@ -1161,7 +1205,8 @@ function f(named bool $x = true): void {}
               value: (literal
                 expression: (boolean_literal)))))
         type: (simple_type_specifier))
-      body: (compound_statement))))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 nameof
@@ -1178,6 +1223,7 @@ function f(): string { return nameof C; }
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -1223,6 +1269,7 @@ class Sub<T> extends Base<T> {
             function_decl_header: (function_declaration_header
               modifiers: (list)
               name: (name)
+              parameter_list: (list)
               type: (generic_type_specifier
                 class_type: (name)
                 argument_list: (type_arguments
@@ -1238,14 +1285,16 @@ class Sub<T> extends Base<T> {
                         argument_list: (type_arguments
                           types: (list
                             (simple_type_specifier
-                              specifier: (name))))))))))))))
+                              specifier: (name)))))
+                      argument_list: (list))))))))))
     (classish_declaration
       name: (name)
       type_parameters: (type_parameters
         parameters: (list
           (type_parameter
             name: (name))))
-      body: (classish_body))
+      body: (classish_body
+        elements: (list)))
     (classish_declaration
       name: (name)
       type_parameters: (type_parameters
@@ -1265,6 +1314,7 @@ class Sub<T> extends Base<T> {
             function_decl_header: (function_declaration_header
               modifiers: (list)
               name: (name)
+              parameter_list: (list)
               type: (generic_type_specifier
                 class_type: (name)
                 argument_list: (type_arguments
@@ -1280,7 +1330,8 @@ class Sub<T> extends Base<T> {
                         argument_list: (type_arguments
                           types: (list
                             (simple_type_specifier
-                              specifier: (name))))))))))))))))
+                              specifier: (name)))))
+                      argument_list: (list))))))))))))
 
 ========================================================================
 newctx
@@ -1387,6 +1438,7 @@ function f(): void { invariant(package foo, 'x'); }
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -1414,6 +1466,7 @@ function f(): void { $g = function<T>(T $x): T { return $x; }; }
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -1459,7 +1512,8 @@ public class C {}
     (classish_declaration
       modifiers: (list)
       name: (name)
-      body: (classish_body))))
+      body: (classish_body
+        elements: (list)))))
 
 ========================================================================
 readonly
@@ -1496,7 +1550,8 @@ class C { public readonly function f(readonly D $d): readonly D { return readonl
                       receiver: (member_selection_expression
                         object: (variable
                           expression: (variable))
-                        name: (name)))))))))))))
+                        name: (name))
+                      argument_list: (list))))))))))))
 
 ========================================================================
 require_class
@@ -1721,6 +1776,7 @@ function f(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -1728,7 +1784,8 @@ function f(): void {
             expression: (binary_expression
               left_operand: (variable
                 expression: (variable))
-              right_operand: (vector_intrinsic_expression)))
+              right_operand: (vector_intrinsic_expression
+                members: (list))))
           (expression_statement
             expression: (binary_expression
               left_operand: (variable
@@ -1815,7 +1872,8 @@ function f(Box with { type T = int } $b): void {}
                   type: (simple_type_specifier))))
             name: (variable)))
         type: (simple_type_specifier))
-      body: (compound_statement))))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 union_intersection_types
@@ -1863,7 +1921,8 @@ function f((A | B) $x, (C & D) $y): void {}
                     specifier: (name)))))
             name: (variable)))
         type: (simple_type_specifier))
-      body: (compound_statement))))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 using_statement_body
@@ -1887,29 +1946,35 @@ function f(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
           (using_statement_block_scoped
             expressions: (list
               (function_call_expression
-                receiver: (name)))
+                receiver: (name)
+                argument_list: (list)))
             body: (expression_statement
               expression: (function_call_expression
-                receiver: (name))))
+                receiver: (name)
+                argument_list: (list))))
           (using_statement_block_scoped
             expressions: (list
               (function_call_expression
-                receiver: (name)))
+                receiver: (name)
+                argument_list: (list)))
             body: (using_statement_block_scoped
               expressions: (list
                 (function_call_expression
-                  receiver: (name)))
+                  receiver: (name)
+                  argument_list: (list)))
               body: (compound_statement
                 statements: (list
                   (expression_statement
                     expression: (function_call_expression
-                      receiver: (name))))))))))))
+                      receiver: (name)
+                      argument_list: (list))))))))))))
 
 ========================================================================
 variadic_generics
@@ -1946,7 +2011,8 @@ function f<T as (mixed...)>((function(T...): void) $g): void {}
               return_type: (simple_type_specifier))
             name: (variable)))
         type: (simple_type_specifier))
-      body: (compound_statement))))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 variadic_lambda_parameter
@@ -1963,6 +2029,7 @@ function f(): void { $g = ($a, ... (int) $b) ==> 1; }
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -2021,7 +2088,8 @@ function f(vec<int> $x): void { $g = Vec\map($x, vec<>); }
                     expression: (variable))
                   (function_pointer_expression
                     receiver: (name)
-                    type_args: (type_arguments)))))))))))
+                    type_args: (type_arguments
+                      types: (list))))))))))))
 
 ========================================================================
 where_without_commas
@@ -2048,6 +2116,7 @@ where
           parameters: (list
             (type_parameter
               name: (name))))
+        parameter_list: (list)
         type: (simple_type_specifier)
         where_clause: (where_clause
           constraints: (list
@@ -2061,7 +2130,8 @@ where
                 specifier: (name))
               right_type: (simple_type_specifier
                 specifier: (name))))))
-      body: (compound_statement))
+      body: (compound_statement
+        statements: (list)))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
@@ -2071,6 +2141,7 @@ where
               name: (name))
             (type_parameter
               name: (name))))
+        parameter_list: (list)
         type: (simple_type_specifier)
         where_clause: (where_clause
           constraints: (list
@@ -2084,7 +2155,8 @@ where
                 specifier: (name))
               right_type: (simple_type_specifier
                 specifier: (name))))))
-      body: (compound_statement))))
+      body: (compound_statement
+        statements: (list)))))
 
 ========================================================================
 xhp
@@ -2101,6 +2173,7 @@ function f(): void { $x = <x:y a="b" {...$attrs} c={1}>text {$y} <!-- c --><z />
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -2206,6 +2279,7 @@ function f(): :x:y::T { return :x:y::C; }
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (type_constant
           left_type: (XHP_class_name)
           right_type: (name)))
@@ -2235,6 +2309,7 @@ function f(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list

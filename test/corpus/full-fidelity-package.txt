@@ -108,8 +108,10 @@ function h(): void {}
                       expression: (double_quoted_string_literal))))))
             function_decl_header: (function_declaration_header
               name: (name)
+              parameter_list: (list)
               type: (simple_type_specifier))
-            function_body: (compound_statement)))))
+            function_body: (compound_statement
+              statements: (list))))))
     (function_declaration
       attribute_spec: (old_attribute_specification
         attributes: (list
@@ -121,5 +123,7 @@ function h(): void {}
                 expression: (double_quoted_string_literal))))))
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
-      body: (compound_statement))))
+      body: (compound_statement
+        statements: (list)))))

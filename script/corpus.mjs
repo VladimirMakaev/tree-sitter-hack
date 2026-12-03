@@ -27,6 +27,7 @@ import path from 'node:path';
 import {HH_FLAGS, hasHhParse, HH_PARSE} from './hh-oracle.mjs';
 
 import {loadKnownDifferences} from './compare.mjs';
+import {DELIMITED} from './list-slots.mjs';
 import {SCHEMA, ROOT} from './hh-tree.mjs';
 import {HHVM, walk} from './suites.mjs';
 
@@ -73,7 +74,24 @@ function buildTree(json) {
       default: {
         const spec = SCHEMA.kinds[node.kind];
         const entry = {kind: node.kind, field, children: [], named: true};
-        for (const f of spec.fields) {
+        const delimited = DELIMITED.get(node.kind);
+        for (let i = 0; i < spec.fields.length; i++) {
+          const f = spec.fields[i];
+          const slot = delimited?.get(f);
+          if (slot) {
+            // A delimited list takes the tokens around it (script/list-slots.mjs).
+            const list = {kind: 'list', field: slot.field, children: [], named: true};
+            for (const g of [slot.open, slot.field, ...slot.inside, slot.close]) {
+              const child = node[`${spec.prefix}_${g}`];
+              if (child === undefined) continue;
+              if (g !== slot.field) visit(child, g === 'ellipsis_type' ? g : null, list.children);
+              else if (child.kind === 'list') for (const el of child.elements) visit(el, null, list.children);
+              else visit(child, null, list.children);
+            }
+            if (list.children.length) entry.children.push(list);
+            i += 2 + slot.inside.length;
+            continue;
+          }
           const child = node[`${spec.prefix}_${f}`];
           if (child !== undefined) visit(child, f, entry.children);
         }

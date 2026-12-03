@@ -26,6 +26,7 @@ async function foo1(): Awaitable<void> {
       declaration_header: (function_declaration_header
         modifiers: (list)
         name: (name)
+        parameter_list: (list)
         type: (generic_type_specifier
           class_type: (name)
           argument_list: (type_arguments
@@ -40,7 +41,8 @@ async function foo1(): Awaitable<void> {
               right_operand: (object_creation_expression
                 object: (constructor_call
                   type: (simple_type_specifier
-                    specifier: (name))))))
+                    specifier: (name))
+                  argument_list: (list)))))
           (expression_statement
             expression: (binary_expression
               left_operand: (variable
@@ -51,7 +53,8 @@ async function foo1(): Awaitable<void> {
             expression: (binary_expression
               left_operand: (variable
                 expression: (variable))
-              right_operand: (vector_intrinsic_expression)))
+              right_operand: (vector_intrinsic_expression
+                members: (list))))
           (concurrent_statement
             statement: (compound_statement
               statements: (list
@@ -140,7 +143,8 @@ async function f() {
     (function_declaration
       declaration_header: (function_declaration_header
         modifiers: (list)
-        name: (name))
+        name: (name)
+        parameter_list: (list))
       body: (compound_statement
         statements: (list
           (concurrent_statement
@@ -157,15 +161,18 @@ async function f() {
                                 (expression_statement
                                   expression: (prefix_unary_expression
                                     operand: (function_call_expression
-                                      receiver: (name))))
+                                      receiver: (name)
+                                      argument_list: (list))))
                                 (expression_statement
                                   expression: (prefix_unary_expression
                                     operand: (function_call_expression
-                                      receiver: (name))))))))))))
+                                      receiver: (name)
+                                      argument_list: (list))))))))))))
                 (expression_statement
                   expression: (prefix_unary_expression
                     operand: (function_call_expression
-                      receiver: (name))))))))))))
+                      receiver: (name)
+                      argument_list: (list))))))))))))
 
 ========================================================================
 concurrent/concurrent_nested_with_async_closure_2.php
@@ -190,7 +197,8 @@ async function f() {
     (function_declaration
       declaration_header: (function_declaration_header
         modifiers: (list)
-        name: (name))
+        name: (name)
+        parameter_list: (list))
       body: (compound_statement
         statements: (list
           (concurrent_statement
@@ -204,11 +212,13 @@ async function f() {
                           (expression_statement
                             expression: (prefix_unary_expression
                               operand: (function_call_expression
-                                receiver: (name)))))))))
+                                receiver: (name)
+                                argument_list: (list)))))))))
                 (expression_statement
                   expression: (prefix_unary_expression
                     operand: (function_call_expression
-                      receiver: (name))))))))))))
+                      receiver: (name)
+                      argument_list: (list))))))))))))
 
 ========================================================================
 concurrent/concurrent_reuse_lval_1.php
@@ -231,7 +241,8 @@ async function f() {
     (function_declaration
       declaration_header: (function_declaration_header
         modifiers: (list)
-        name: (name))
+        name: (name)
+        parameter_list: (list))
       body: (compound_statement
         statements: (list
           (concurrent_statement
@@ -243,14 +254,16 @@ async function f() {
                       expression: (variable))
                     right_operand: (prefix_unary_expression
                       operand: (function_call_expression
-                        receiver: (name)))))
+                        receiver: (name)
+                        argument_list: (list)))))
                 (expression_statement
                   expression: (binary_expression
                     left_operand: (variable
                       expression: (variable))
                     right_operand: (prefix_unary_expression
                       operand: (function_call_expression
-                        receiver: (name)))))))))))))
+                        receiver: (name)
+                        argument_list: (list)))))))))))))
 
 ========================================================================
 concurrent/concurrent_reuse_lval_2.php
@@ -274,7 +287,8 @@ async function f() {
     (function_declaration
       declaration_header: (function_declaration_header
         modifiers: (list)
-        name: (name))
+        name: (name)
+        parameter_list: (list))
       body: (compound_statement
         statements: (list
           (expression_statement
@@ -292,7 +306,8 @@ async function f() {
                       expression: (variable))
                     right_operand: (prefix_unary_expression
                       operand: (function_call_expression
-                        receiver: (name)))))
+                        receiver: (name)
+                        argument_list: (list)))))
                 (expression_statement
                   expression: (prefix_unary_expression
                     operand: (function_call_expression
@@ -323,6 +338,7 @@ async function foo(): Awaitable<void> {
       declaration_header: (function_declaration_header
         modifiers: (list)
         name: (name)
+        parameter_list: (list)
         type: (generic_type_specifier
           class_type: (name)
           argument_list: (type_arguments
@@ -339,11 +355,13 @@ async function foo(): Awaitable<void> {
                       expression: (variable))
                     right_operand: (prefix_unary_expression
                       operand: (function_call_expression
-                        receiver: (name)))))
+                        receiver: (name)
+                        argument_list: (list)))))
                 (expression_statement
                   expression: (prefix_unary_expression
                     operand: (function_call_expression
-                      receiver: (name))))))))))))
+                      receiver: (name)
+                      argument_list: (list))))))))))))
 
 ========================================================================
 concurrent/concurrent_with_other_await.php
@@ -368,6 +386,7 @@ async function foo1(): Awaitable<void> {
       declaration_header: (function_declaration_header
         modifiers: (list)
         name: (name)
+        parameter_list: (list)
         type: (generic_type_specifier
           class_type: (name)
           argument_list: (type_arguments
@@ -378,7 +397,8 @@ async function foo1(): Awaitable<void> {
           (expression_statement
             expression: (prefix_unary_expression
               operand: (function_call_expression
-                receiver: (name))))
+                receiver: (name)
+                argument_list: (list))))
           (concurrent_statement
             statement: (compound_statement
               statements: (list
@@ -388,15 +408,18 @@ async function foo1(): Awaitable<void> {
                       expression: (variable))
                     right_operand: (prefix_unary_expression
                       operand: (function_call_expression
-                        receiver: (name)))))
+                        receiver: (name)
+                        argument_list: (list)))))
                 (expression_statement
                   expression: (prefix_unary_expression
                     operand: (function_call_expression
-                      receiver: (name)))))))
+                      receiver: (name)
+                      argument_list: (list)))))))
           (expression_statement
             expression: (prefix_unary_expression
               operand: (function_call_expression
-                receiver: (name)))))))))
+                receiver: (name)
+                argument_list: (list)))))))))
 
 ========================================================================
 concurrent/error/concurrent_complex_lval.php

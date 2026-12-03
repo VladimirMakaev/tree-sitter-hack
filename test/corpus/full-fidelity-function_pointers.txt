@@ -65,6 +65,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -75,9 +76,11 @@ function test(): void {
                   receiver: (member_selection_expression
                     object: (variable
                       expression: (variable))
-                    name: (name)))
+                    name: (name))
+                  argument_list: (list))
                 name: (name))
-              type_args: (type_arguments))))))))
+              type_args: (type_arguments
+                types: (list)))))))))
 
 ========================================================================
 function_pointers/chained_class_get_with_targ.php
@@ -97,6 +100,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -107,7 +111,8 @@ function test(): void {
                   receiver: (member_selection_expression
                     object: (variable
                       expression: (variable))
-                    name: (name)))
+                    name: (name))
+                  argument_list: (list))
                 name: (name))
               type_args: (type_arguments
                 types: (list
@@ -132,6 +137,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -145,8 +151,10 @@ function test(): void {
                     receiver: (member_selection_expression
                       object: (variable
                         expression: (variable))
-                      name: (name)))))
-              type_args: (type_arguments))))))))
+                      name: (name))
+                    argument_list: (list))))
+              type_args: (type_arguments
+                types: (list)))))))))
 
 ========================================================================
 function_pointers/class_get_expr_with_targ.php
@@ -166,6 +174,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -179,7 +188,8 @@ function test(): void {
                     receiver: (member_selection_expression
                       object: (variable
                         expression: (variable))
-                      name: (name)))))
+                      name: (name))
+                    argument_list: (list))))
               type_args: (type_arguments
                 types: (list
                   (simple_type_specifier
@@ -203,6 +213,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -212,7 +223,8 @@ function test(): void {
                 object: (variable
                   expression: (variable))
                 name: (variable))
-              type_args: (type_arguments))))))))
+              type_args: (type_arguments
+                types: (list)))))))))
 
 ========================================================================
 function_pointers/class_meth_pointer.php
@@ -232,6 +244,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -243,7 +256,8 @@ function test(): void {
                 receiver: (scope_resolution_expression
                   qualifier: (name)
                   name: (name))
-                type_args: (type_arguments)))))))))
+                type_args: (type_arguments
+                  types: (list))))))))))
 
 ========================================================================
 function_pointers/class_meth_pointer_with_targ.php
@@ -263,6 +277,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -297,6 +312,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -308,7 +324,8 @@ function test(): void {
                 receiver: (scope_resolution_expression
                   qualifier: (name)
                   name: (variable))
-                type_args: (type_arguments)))))))))
+                type_args: (type_arguments
+                  types: (list))))))))))
 
 ========================================================================
 function_pointers/class_static_variable_with_targ.php
@@ -328,6 +345,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -374,13 +392,16 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
           (expression_statement
             expression: (function_call_expression
               receiver: (name)
-              type_args: (type_arguments))))))))
+              type_args: (type_arguments
+                types: (list))
+              argument_list: (list))))))))
 
 ========================================================================
 function_pointers/function_call_with_targ.php
@@ -400,6 +421,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -409,7 +431,8 @@ function test(): void {
               type_args: (type_arguments
                 types: (list
                   (simple_type_specifier
-                    specifier: (name)))))))))))
+                    specifier: (name))))
+              argument_list: (list))))))))
 
 ========================================================================
 function_pointers/function_call_with_targs.php
@@ -429,6 +452,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -444,7 +468,8 @@ function test(): void {
                   (simple_type_specifier
                     specifier: (name))
                   (simple_type_specifier
-                    specifier: (name)))))))))))
+                    specifier: (name))))
+              argument_list: (list))))))))
 
 ========================================================================
 function_pointers/function_pointer_with_targ_with_attribute.php
@@ -464,6 +489,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -501,6 +527,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -510,7 +537,8 @@ function test(): void {
                 object: (variable
                   expression: (variable))
                 name: (name))
-              type_args: (type_arguments))))))))
+              type_args: (type_arguments
+                types: (list)))))))))
 
 ========================================================================
 function_pointers/inst_meth_with_targ.php
@@ -530,6 +558,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -562,6 +591,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -571,7 +601,8 @@ function test(): void {
                 expression: (variable))
               right_operand: (function_pointer_expression
                 receiver: (name)
-                type_args: (type_arguments)))))))))
+                type_args: (type_arguments
+                  types: (list))))))))))
 
 ========================================================================
 function_pointers/named_function_with_targ.php
@@ -591,6 +622,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -623,6 +655,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -636,8 +669,10 @@ function test(): void {
                     receiver: (member_selection_expression
                       object: (variable
                         expression: (variable))
-                      name: (name)))))
-              type_args: (type_arguments))))))))
+                      name: (name))
+                    argument_list: (list))))
+              type_args: (type_arguments
+                types: (list)))))))))
 
 ========================================================================
 function_pointers/obj_get_expr_with_targ.php
@@ -657,6 +692,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -670,7 +706,8 @@ function test(): void {
                     receiver: (member_selection_expression
                       object: (variable
                         expression: (variable))
-                      name: (name)))))
+                      name: (name))
+                    argument_list: (list))))
               type_args: (type_arguments
                 types: (list
                   (simple_type_specifier
@@ -750,7 +787,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
         left_operand: (name)
         right_operand: (function_call_expression
           receiver: (name)
-          type_args: (type_arguments)
+          type_args: (type_arguments
+            types: (list))
           argument_list: (list
             (binary_expression
               left_operand: (literal
@@ -759,13 +797,15 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
                 expression: (decimal_literal)))
             (function_pointer_expression
               receiver: (name)
-              type_args: (type_arguments))))))
+              type_args: (type_arguments
+                types: (list)))))))
     (expression_statement
       expression: (binary_expression
         left_operand: (name)
         right_operand: (function_call_expression
           receiver: (name)
-          type_args: (type_arguments)
+          type_args: (type_arguments
+            types: (list))
           argument_list: (list
             (binary_expression
               left_operand: (name)
@@ -813,7 +853,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
           expression: (variable))
         right_operand: (function_pointer_expression
           receiver: (name)
-          type_args: (type_arguments))))
+          type_args: (type_arguments
+            types: (list)))))
     (expression_statement
       expression: (binary_expression
         left_operand: (variable
@@ -831,7 +872,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
           receiver: (scope_resolution_expression
             qualifier: (name)
             name: (name))
-          type_args: (type_arguments))))
+          type_args: (type_arguments
+            types: (list)))))
     (expression_statement
       expression: (binary_expression
         left_operand: (variable
@@ -849,7 +891,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
           expression: (decimal_literal))
         right_operand: (function_pointer_expression
           receiver: (name)
-          type_args: (type_arguments))))
+          type_args: (type_arguments
+            types: (list)))))
     (expression_statement
       expression: (binary_expression
         left_operand: (literal
@@ -867,7 +910,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
           receiver: (scope_resolution_expression
             qualifier: (name)
             name: (name))
-          type_args: (type_arguments))))
+          type_args: (type_arguments
+            types: (list)))))
     (expression_statement
       expression: (binary_expression
         left_operand: (literal
@@ -886,7 +930,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
         argument_list: (list
           (function_pointer_expression
             receiver: (name)
-            type_args: (type_arguments)))))
+            type_args: (type_arguments
+              types: (list))))))
     (expression_statement
       expression: (function_call_expression
         receiver: (name)
@@ -905,7 +950,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
             receiver: (scope_resolution_expression
               qualifier: (name)
               name: (name))
-            type_args: (type_arguments)))))
+            type_args: (type_arguments
+              types: (list))))))
     (expression_statement
       expression: (function_call_expression
         receiver: (name)
@@ -925,7 +971,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
             expression: (decimal_literal))
           right_operand: (function_pointer_expression
             receiver: (name)
-            type_args: (type_arguments)))
+            type_args: (type_arguments
+              types: (list))))
         right_operand: (literal
           expression: (decimal_literal))))
     (expression_statement
@@ -953,7 +1000,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
               receiver: (scope_resolution_expression
                 qualifier: (name)
                 name: (name))
-              type_args: (type_arguments)))
+              type_args: (type_arguments
+                types: (list))))
           right_operand: (literal
             expression: (decimal_literal)))
         right_operand: (literal
@@ -982,7 +1030,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
             expression: (variable))
           right_operand: (function_pointer_expression
             receiver: (name)
-            type_args: (type_arguments)))
+            type_args: (type_arguments
+              types: (list))))
         consequence: (literal
           expression: (decimal_literal))
         alternative: (literal
@@ -1011,7 +1060,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
             receiver: (scope_resolution_expression
               qualifier: (name)
               name: (name))
-            type_args: (type_arguments)))
+            type_args: (type_arguments
+              types: (list))))
         consequence: (literal
           expression: (decimal_literal))
         alternative: (literal
@@ -1036,7 +1086,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
     (expression_statement
       expression: (function_call_expression
         receiver: (name)
-        type_args: (type_arguments)
+        type_args: (type_arguments
+          types: (list))
         argument_list: (list
           (conditional_expression
             test: (binary_expression
@@ -1044,7 +1095,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
                 expression: (variable))
               right_operand: (function_pointer_expression
                 receiver: (name)
-                type_args: (type_arguments)))
+                type_args: (type_arguments
+                  types: (list))))
             consequence: (literal
               expression: (decimal_literal))
             alternative: (literal
@@ -1052,7 +1104,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
     (expression_statement
       expression: (function_call_expression
         receiver: (name)
-        type_args: (type_arguments)
+        type_args: (type_arguments
+          types: (list))
         argument_list: (list
           (conditional_expression
             test: (binary_expression
@@ -1082,7 +1135,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
                 expression: (variable))
               right_operand: (function_pointer_expression
                 receiver: (name)
-                type_args: (type_arguments)))
+                type_args: (type_arguments
+                  types: (list))))
             consequence: (literal
               expression: (decimal_literal))
             alternative: (literal
@@ -1114,7 +1168,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
         receiver: (scope_resolution_expression
           qualifier: (name)
           name: (name))
-        type_args: (type_arguments)
+        type_args: (type_arguments
+          types: (list))
         argument_list: (list
           (conditional_expression
             test: (binary_expression
@@ -1124,7 +1179,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
                 receiver: (scope_resolution_expression
                   qualifier: (name)
                   name: (name))
-                type_args: (type_arguments)))
+                type_args: (type_arguments
+                  types: (list))))
             consequence: (literal
               expression: (decimal_literal))
             alternative: (literal
@@ -1134,7 +1190,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
         receiver: (scope_resolution_expression
           qualifier: (name)
           name: (name))
-        type_args: (type_arguments)
+        type_args: (type_arguments
+          types: (list))
         argument_list: (list
           (conditional_expression
             test: (binary_expression
@@ -1170,7 +1227,8 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
                 receiver: (scope_resolution_expression
                   qualifier: (name)
                   name: (name))
-                type_args: (type_arguments)))
+                type_args: (type_arguments
+                  types: (list))))
             consequence: (literal
               expression: (decimal_literal))
             alternative: (literal
@@ -1221,10 +1279,12 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
                 expression: (decimal_literal)))))
         consequence: (function_pointer_expression
           receiver: (name)
-          type_args: (type_arguments))
+          type_args: (type_arguments
+            types: (list)))
         alternative: (function_pointer_expression
           receiver: (name)
-          type_args: (type_arguments))))
+          type_args: (type_arguments
+            types: (list)))))
     (expression_statement
       expression: (conditional_expression
         test: (binary_expression
@@ -1275,12 +1335,14 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
           receiver: (scope_resolution_expression
             qualifier: (name)
             name: (name))
-          type_args: (type_arguments))
+          type_args: (type_arguments
+            types: (list)))
         alternative: (function_pointer_expression
           receiver: (scope_resolution_expression
             qualifier: (name)
             name: (name))
-          type_args: (type_arguments))))
+          type_args: (type_arguments
+            types: (list)))))
     (expression_statement
       expression: (conditional_expression
         test: (binary_expression
@@ -1332,6 +1394,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -1341,7 +1404,8 @@ function test(): void {
                 qualifier: (variable
                   expression: (variable))
                 name: (variable))
-              type_args: (type_arguments))))))))
+              type_args: (type_arguments
+                types: (list)))))))))
 
 ========================================================================
 function_pointers/static_class_static_variable_with_targ.php
@@ -1361,6 +1425,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list

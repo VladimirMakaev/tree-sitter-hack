@@ -37,6 +37,7 @@ async function foo(): Awaitable<void> {
       declaration_header: (function_declaration_header
         modifiers: (list)
         name: (name)
+        parameter_list: (list)
         type: (generic_type_specifier
           class_type: (name)
           argument_list: (type_arguments
@@ -54,7 +55,8 @@ async function foo(): Awaitable<void> {
                     (expression_statement
                       expression: (prefix_unary_expression
                         operand: (function_call_expression
-                          receiver: (name)))))))))
+                          receiver: (name)
+                          argument_list: (list)))))))))
           (expression_statement
             expression: (binary_expression
               left_operand: (variable
@@ -68,46 +70,54 @@ async function foo(): Awaitable<void> {
                         argument_list: (list
                           (prefix_unary_expression
                             operand: (function_call_expression
-                              receiver: (name)))))))))))
+                              receiver: (name)
+                              argument_list: (list)))))))))))
           (expression_statement
             expression: (binary_expression
               left_operand: (variable
                 expression: (variable))
               right_operand: (lambda_expression
-                signature: (lambda_signature)
+                signature: (lambda_signature
+                  parameters: (list))
                 body: (prefix_unary_expression
                   operand: (function_call_expression
-                    receiver: (name))))))
+                    receiver: (name)
+                    argument_list: (list))))))
           (expression_statement
             expression: (binary_expression
               left_operand: (variable
                 expression: (variable))
               right_operand: (lambda_expression
-                signature: (lambda_signature)
+                signature: (lambda_signature
+                  parameters: (list))
                 body: (function_call_expression
                   receiver: (name)
                   argument_list: (list
                     (prefix_unary_expression
                       operand: (function_call_expression
-                        receiver: (name))))))))
+                        receiver: (name)
+                        argument_list: (list))))))))
           (expression_statement
             expression: (binary_expression
               left_operand: (variable
                 expression: (variable))
               right_operand: (lambda_expression
-                signature: (lambda_signature)
+                signature: (lambda_signature
+                  parameters: (list))
                 body: (compound_statement
                   statements: (list
                     (expression_statement
                       expression: (prefix_unary_expression
                         operand: (function_call_expression
-                          receiver: (name)))))))))
+                          receiver: (name)
+                          argument_list: (list)))))))))
           (expression_statement
             expression: (binary_expression
               left_operand: (variable
                 expression: (variable))
               right_operand: (lambda_expression
-                signature: (lambda_signature)
+                signature: (lambda_signature
+                  parameters: (list))
                 body: (compound_statement
                   statements: (list
                     (expression_statement
@@ -116,23 +126,27 @@ async function foo(): Awaitable<void> {
                         argument_list: (list
                           (prefix_unary_expression
                             operand: (function_call_expression
-                              receiver: (name)))))))))))
+                              receiver: (name)
+                              argument_list: (list)))))))))))
           (expression_statement
             expression: (binary_expression
               left_operand: (variable
                 expression: (variable))
               right_operand: (anonymous_function
+                parameters: (list)
                 body: (compound_statement
                   statements: (list
                     (expression_statement
                       expression: (prefix_unary_expression
                         operand: (function_call_expression
-                          receiver: (name)))))))))
+                          receiver: (name)
+                          argument_list: (list)))))))))
           (expression_statement
             expression: (binary_expression
               left_operand: (variable
                 expression: (variable))
               right_operand: (anonymous_function
+                parameters: (list)
                 body: (compound_statement
                   statements: (list
                     (expression_statement
@@ -141,7 +155,8 @@ async function foo(): Awaitable<void> {
                         argument_list: (list
                           (prefix_unary_expression
                             operand: (function_call_expression
-                              receiver: (name))))))))))))))))
+                              receiver: (name)
+                              argument_list: (list))))))))))))))))
 
 ========================================================================
 await_as_an_expression/await_as_an_expression_simple.php

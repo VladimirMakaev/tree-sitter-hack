@@ -69,6 +69,7 @@ function test(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -80,7 +81,8 @@ function test(): void {
                 receiver: (qualified_name
                   parts: (list
                     (name)
-                    (name)))))))))))
+                    (name)))
+                argument_list: (list)))))))))
 
 ========================================================================
 namespaces/reserved_namespace_token.php

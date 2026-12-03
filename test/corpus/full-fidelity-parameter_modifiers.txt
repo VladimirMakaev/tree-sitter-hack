@@ -59,8 +59,8 @@ class C1 {
     (classish_declaration
       name: (name)
       body: (classish_body
-        (single_line_comment)
         elements: (list
+          (single_line_comment)
           (methodish_declaration
             function_decl_header: (function_declaration_header
               modifiers: (list)

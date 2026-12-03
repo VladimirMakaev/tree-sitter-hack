@@ -40,44 +40,56 @@ internal class ClassWithAttribute {
             function_decl_header: (function_declaration_header
               modifiers: (list)
               name: (name)
+              parameter_list: (list)
               type: (simple_type_specifier))
-            function_body: (compound_statement))
+            function_body: (compound_statement
+              statements: (list)))
           (methodish_declaration
             function_decl_header: (function_declaration_header
               modifiers: (list)
               name: (name)
+              parameter_list: (list)
               type: (simple_type_specifier))
-            function_body: (compound_statement))
+            function_body: (compound_statement
+              statements: (list)))
           (methodish_declaration
             function_decl_header: (function_declaration_header
               modifiers: (list)
               name: (name)
+              parameter_list: (list)
               type: (simple_type_specifier))
-            function_body: (compound_statement))
+            function_body: (compound_statement
+              statements: (list)))
           (methodish_declaration
             function_decl_header: (function_declaration_header
               modifiers: (list)
               name: (name)
+              parameter_list: (list)
               type: (generic_type_specifier
                 class_type: (name)
                 argument_list: (type_arguments
                   types: (list
                     (simple_type_specifier)))))
-            function_body: (compound_statement)))))
+            function_body: (compound_statement
+              statements: (list))))))
     (function_declaration
       declaration_header: (function_declaration_header
         modifiers: (list)
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
-      body: (compound_statement))
+      body: (compound_statement
+        statements: (list)))
     (classish_declaration
       modifiers: (list)
       name: (name)
-      body: (classish_body))
+      body: (classish_body
+        elements: (list)))
     (classish_declaration
       modifiers: (list)
       name: (name)
-      body: (classish_body))
+      body: (classish_body
+        elements: (list)))
     (classish_declaration
       attribute: (old_attribute_specification
         attributes: (list
@@ -85,7 +97,8 @@ internal class ClassWithAttribute {
             type: (name))))
       modifiers: (list)
       name: (name)
-      body: (classish_body))))
+      body: (classish_body
+        elements: (list)))))
 
 ========================================================================
 modules/module_decl_bad1.php

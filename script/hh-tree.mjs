@@ -6,7 +6,8 @@
 //   JSON key `function_call_receiver` becomes field `receiver`.
 // - A `list` stays a `list` node with the list's field; its `list_item`s are
 //   flattened into it: items and separators are children of the list, without
-//   a field.
+//   a field. A delimited list (script/list-slots.mjs) also takes the tokens
+//   around it, and is there whenever they are, even with no items.
 // - `missing` children are absent.
 // - Tokens with variable text (names, variables, literals, XHP pieces) become
 //   leaf nodes named after their token kind; fixed-text tokens (keywords,
@@ -21,6 +22,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+
+import {DELIMITED} from './list-slots.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SCHEMA = JSON.parse(fs.readFileSync(path.join(ROOT, 'script/hh-schema.json'), 'utf8'));
@@ -78,7 +81,28 @@ export function mapTree(root) {
         const entry = {kind: RENAMED[node.kind] ?? node.kind, start: 0, end: 0, field, parent};
         const index = out.push(entry) - 1;
         let range = null;
-        for (const f of spec.fields) {
+        const delimited = DELIMITED.get(node.kind);
+        for (let i = 0; i < spec.fields.length; i++) {
+          const f = spec.fields[i];
+          const slot = delimited?.get(f);
+          if (slot) {
+            // The opening token, the list, what is inside it and the closing token.
+            const list = {kind: 'list', start: 0, end: 0, field: slot.field, parent: index};
+            const at = out.push(list) - 1;
+            let r = null;
+            for (const g of [slot.open, slot.field, ...slot.inside, slot.close]) {
+              const child = node[`${spec.prefix}_${g}`];
+              if (child === undefined) continue;
+              if (g !== slot.field) r = join(r, visit(child, g === 'ellipsis_type' ? g : null, at));
+              else if (child.kind === 'list') for (const el of child.elements) r = join(r, visit(el, null, at));
+              else r = join(r, visit(child, null, at));
+            }
+            if (r === null) out.splice(at);
+            else [list.start, list.end] = r;
+            range = join(range, r);
+            i += 2 + slot.inside.length;
+            continue;
+          }
           const key = `${spec.prefix}_${f}`;
           const child = node[key];
           if (child === undefined) continue; // omitted missing child

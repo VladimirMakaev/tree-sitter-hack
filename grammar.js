@@ -105,9 +105,7 @@ function functionHeader($, named, modifiers) {
     'function',
     ...(named ? [field('name', choice($.name, '__construct'))] : []),
     optional(field('type_parameter_list', $.type_parameters)),
-    '(',
-    optional(field('parameter_list', list($, '_parameters'))),
-    ')',
+    field('parameter_list', list($, '_parameters_parens')),
     optional(field('contexts', $.contexts)),
     optional($._return_type),
     optional(field('where_clause', $.where_clause)),
@@ -123,9 +121,7 @@ function cxIntrinsic($, keyword, members) {
   return seq(
     keyword,
     optional(field('explicit_type', $.type_arguments)),
-    '[',
-    optional(field('members', list($, members))),
-    ']',
+    field('members', list($, members)),
   );
 }
 
@@ -164,7 +160,8 @@ function commaList(name, rule) {
 }
 
 // hh wraps every non-empty list in a `list` node (its `list_item`s are
-// flattened into it): `name` is the hidden rule of the items and separators.
+// flattened into it): `name` is the hidden rule of the items and separators,
+// and of the tokens around them for a delimited list.
 function list($, name) {
   return alias($[name], $.list);
 }
@@ -368,6 +365,9 @@ export default grammar({
     [$.parameter_declaration, $._non_reserved_keyword, $.tuple_or_union_or_intersection_element_type_specifier, $.closure_parameter_type_specifier],
     [$.parameter_declaration, $.tuple_or_union_or_intersection_element_type_specifier, $.closure_parameter_type_specifier],
     [$.tuple_or_union_or_intersection_element_type_specifier, $.closure_parameter_type_specifier],
+    [$._list_members_parens, $._lvalue_list_members_parens],
+    [$._shape_expression_fields_parens, $._shape_type_specifier_fields_parens],
+    [$._parameters_parens, $._closure_type_specifier_parameter_list_parens],
     // (end of conflicts)
   ],
 
@@ -501,9 +501,7 @@ export default grammar({
     ),
 
     old_attribute_specification: $ => seq(
-      '<<',
-      field('attributes', list($, '_file_attribute_specification_attributes')),
-      '>>',
+      field('attributes', list($, '_file_attribute_specification_attributes_double_angles1')),
     ),
 
     // Modifiers of declarations and class members. Hack's parser reads any of
@@ -619,9 +617,7 @@ export default grammar({
         'extends',
         field('extends_list', list($, '_type_specifier_list')),
       )),
-      '{',
-      optional(field('elements', list($, '_enum_class_declaration_elements'))),
-      '}',
+      field('elements', list($, '_enum_class_declaration_elements_braces')),
     ),
 
     enum_class_enumerator: $ => seq(
@@ -653,9 +649,7 @@ export default grammar({
     ),
 
     namespace_body: $ => seq(
-      '{',
-      optional(field('declarations', list($, '_namespace_body_declarations'))),
-      '}',
+      field('declarations', list($, '_namespace_body_declarations_braces')),
     ),
 
     namespace_empty_body: _ => ';',
@@ -674,9 +668,7 @@ export default grammar({
       'use',
       optional(field('kind', $._namespace_use_kind)),
       field('prefix', alias($._group_use_prefix, $.qualified_name)),
-      '{',
-      field('clauses', list($, '_namespace_use_declaration_clauses')),
-      '}',
+      field('clauses', list($, '_namespace_use_declaration_clauses_braces1')),
       ';',
     ),
 
@@ -789,9 +781,7 @@ export default grammar({
     _rejected_variable: $ => seq($._superglobal, $._never),
 
     contexts: $ => seq(
-      '[',
-      optional(field('types', list($, '_contexts_types'))),
-      ']',
+      field('types', list($, '_contexts_types_brackets')),
     ),
 
     _context: $ => choice(
@@ -870,9 +860,7 @@ export default grammar({
       ...anyCase('false')), $._never),
 
     classish_body: $ => seq(
-      '{',
-      optional(field('elements', list($, '_classish_body_elements'))),
-      '}',
+      field('elements', list($, '_classish_body_elements_braces')),
     ),
 
     _classish_element: $ => choice(
@@ -1010,9 +998,7 @@ export default grammar({
     xhp_enum_type: $ => seq(
       optional(field('like', '~')),
       'enum',
-      '{',
-      field('values', list($, '_xhp_enum_type_values')),
-      '}',
+      field('values', list($, '_xhp_enum_type_values_braces1')),
     ),
 
     xhp_required: _ => seq('@', 'required'),
@@ -1041,9 +1027,7 @@ export default grammar({
     _xhp_children_term: $ => choice($.name, $.XHP_class_name, $.XHP_category_name),
 
     xhp_children_parenthesized_list: $ => seq(
-      '(',
-      field('xhp_children', list($, '_xhp_children_parenthesized_list_xhp_children')),
-      ')',
+      field('xhp_children', list($, '_xhp_children_parenthesized_list_xhp_children_parens1')),
     ),
 
     _xhp_children_postfix: $ => alias($._xhp_children_postfix_expression, $.postfix_unary_expression),
@@ -1091,15 +1075,11 @@ export default grammar({
     _function_body: $ => alias($._function_block, $.compound_statement),
 
     _function_block: $ => seq(
-      '{',
-      optional(field('statements', list($, '_function_block_statements'))),
-      '}',
+      field('statements', list($, '_function_block_statements_braces')),
     ),
 
     compound_statement: $ => seq(
-      '{',
-      optional(field('statements', list($, '_compound_statement_statements'))),
-      '}',
+      field('statements', list($, '_compound_statement_statements_braces')),
     ),
 
     expression_statement: $ => seq(
@@ -1266,9 +1246,7 @@ export default grammar({
       '(',
       field('expression', $._expression),
       ')',
-      '{',
-      optional(field('sections', list($, '_switch_statement_sections'))),
-      '}',
+      field('sections', list($, '_switch_statement_sections_braces')),
     ),
 
     switch_section: $ => prec.right(seq(
@@ -1294,9 +1272,7 @@ export default grammar({
       '(',
       field('expression', $._expression),
       ')',
-      '{',
-      field('arms', list($, '_match_statement_arms')),
-      '}',
+      field('arms', list($, '_match_statement_arms_braces1')),
     )),
 
     match_statement_arm: $ => seq(
@@ -1315,7 +1291,7 @@ export default grammar({
 
     constructor_pattern: $ => seq(
       field('constructor', $._class_name),
-      optional(seq('(', optional(field('members', list($, '_constructor_pattern_members'))), ')')),
+      optional(seq(field('members', list($, '_constructor_pattern_members_parens')))),
     ),
 
     refinement_pattern: $ => seq(
@@ -1376,25 +1352,19 @@ export default grammar({
     ),
 
     _concurrent_block: $ => seq(
-      '{',
-      field('statements', list($, '_concurrent_block_statements')),
-      '}',
+      field('statements', list($, '_concurrent_block_statements_braces1')),
     ),
 
     unset_statement: $ => seq(
       'unset',
-      '(',
-      optional(field('variables', list($, '_unset_statement_variables'))),
-      ')',
+      field('variables', list($, '_unset_statement_variables_parens')),
       ';',
     ),
 
     using_statement_block_scoped: $ => seq(
       optional(field('await_keyword', 'await')),
       'using',
-      '(',
-      field('expressions', list($, '_for_statement_initializer')),
-      ')',
+      field('expressions', list($, '_for_statement_initializer_parens1')),
       field('body', $._statement),
     ),
 
@@ -1506,16 +1476,12 @@ export default grammar({
       seq(
         $._collection_values,
         field('name', $._collection_name),
-        '{',
-        optional(field('initializers', list($, '_cx_members'))),
-        '}',
+        field('initializers', list($, '_cx_members_braces')),
       ),
       seq(
         $._collection_keys_and_values,
         field('name', $._collection_name),
-        '{',
-        optional(field('initializers', list($, '_cx_elements'))),
-        '}',
+        field('initializers', list($, '_cx_elements_braces')),
       ),
     ),
 
@@ -1527,22 +1493,18 @@ export default grammar({
 
     _cx_tuple: $ => seq(
       'tuple',
-      '(',
-      optional(field('items', list($, '_cx_members'))),
-      ')',
+      field('items', list($, '_cx_members_parens')),
     ),
 
-    _cx_vec: $ => cxIntrinsic($, 'vec', '_cx_members'),
-    _cx_keyset: $ => cxIntrinsic($, 'keyset', '_cx_members'),
-    _cx_varray: $ => cxIntrinsic($, 'varray', '_cx_members'),
-    _cx_dict: $ => cxIntrinsic($, 'dict', '_cx_elements'),
-    _cx_darray: $ => cxIntrinsic($, 'darray', '_cx_elements'),
+    _cx_vec: $ => cxIntrinsic($, 'vec', '_cx_members_brackets'),
+    _cx_keyset: $ => cxIntrinsic($, 'keyset', '_cx_members_brackets'),
+    _cx_varray: $ => cxIntrinsic($, 'varray', '_cx_members_brackets'),
+    _cx_dict: $ => cxIntrinsic($, 'dict', '_cx_elements_brackets'),
+    _cx_darray: $ => cxIntrinsic($, 'darray', '_cx_elements_brackets'),
 
     _cx_shape: $ => seq(
       'shape',
-      '(',
-      optional(field('fields', list($, '_cx_shape_fields'))),
-      ')',
+      field('fields', list($, '_cx_shape_fields_parens')),
     ),
 
     _cx_field: $ => seq(
@@ -1574,9 +1536,7 @@ export default grammar({
         $.qualified_name,
       )),
       optional(field('type_args', $.type_arguments)),
-      '(',
-      optional(field('argument_list', list($, '_cx_members'))),
-      ')',
+      field('argument_list', list($, '_cx_members_parens')),
     )),
 
     // ------------------------------------------------------------------
@@ -1759,24 +1719,18 @@ export default grammar({
       seq(
         $._collection_values,
         field('name', $._collection_name),
-        '{',
-        optional(field('initializers', list($, '_echo_statement_expressions'))),
-        '}',
+        field('initializers', list($, '_echo_statement_expressions_braces')),
       ),
       seq(
         $._collection_keys_and_values,
         field('name', $._collection_name),
-        '{',
-        optional(field('initializers', list($, '_collection_literal_expression_initializers2'))),
-        '}',
+        field('initializers', list($, '_collection_literal_expression_initializers2_braces')),
       ),
       // In an expression tree, any class.
       seq(
         $._collection_any,
         field('name', $._collection_name),
-        '{',
-        optional(field('initializers', list($, '_collection_literal_expression_initializers3'))),
-        '}',
+        field('initializers', list($, '_collection_literal_expression_initializers3_braces')),
       ),
     ),
 
@@ -1833,9 +1787,7 @@ export default grammar({
         field('function_keyword', 'function'),
         optional(field('type_parameters', $.type_parameters)),
       )),
-      '(',
-      optional(field('parameters', list($, '_parameters'))),
-      ')',
+      field('parameters', list($, '_parameters_parens')),
       optional(field('contexts', $.contexts)),
       optional($._return_type),
     ),
@@ -1845,9 +1797,7 @@ export default grammar({
       optional(field('async_keyword', 'async')),
       'function',
       optional(field('type_parameters', $.type_parameters)),
-      '(',
-      optional(field('parameters', list($, '_parameters'))),
-      ')',
+      field('parameters', list($, '_parameters_parens')),
       optional(field('ctx_list', $.contexts)),
       optional($._return_type),
       optional(field('use', $.anonymous_function_use_clause)),
@@ -1856,9 +1806,7 @@ export default grammar({
 
     anonymous_function_use_clause: $ => seq(
       'use',
-      '(',
-      optional(field('variables', list($, '_anonymous_function_use_clause_variables'))),
-      ')',
+      field('variables', list($, '_anonymous_function_use_clause_variables_parens')),
     ),
 
     awaitable_creation_expression: $ => seq(
@@ -1870,17 +1818,13 @@ export default grammar({
     function_call_expression: $ => prec(PREC.call, choice(
       seq(
         field('receiver', $._expression),
-        '(',
-        optional(field('argument_list', list($, '_function_call_expression_argument_list'))),
-        ')',
+        field('argument_list', list($, '_function_call_expression_argument_list_parens')),
       ),
       // Over a call of a function pointer, as Hack reads `f<T>()`.
       prec.dynamic(1, seq(
         field('receiver', $._type_arguments_receiver),
         field('type_args', $.type_arguments),
-        '(',
-        optional(field('argument_list', list($, '_function_call_expression_argument_list'))),
-        ')',
+        field('argument_list', list($, '_function_call_expression_argument_list_parens')),
       )),
     )),
 
@@ -2000,18 +1944,14 @@ export default grammar({
 
     _constructor_call_with_arguments: $ => seq(
       field('type', $._designator),
-      '(',
-      optional(field('argument_list', list($, '_function_call_expression_argument_list'))),
-      ')',
+      field('argument_list', list($, '_function_call_expression_argument_list_parens')),
     ),
 
     // Also an attribute: `<<A>>` or `<<A(1)>>`.
     constructor_call: $ => choice(
       seq(
         field('type', $._designator),
-        '(',
-        optional(field('argument_list', list($, '_function_call_expression_argument_list'))),
-        ')',
+        field('argument_list', list($, '_function_call_expression_argument_list_parens')),
       ),
       // Without arguments (an attribute, or an error after `new`), Hack reads
       // the expression after `new`, with names as bare names.
@@ -2173,9 +2113,7 @@ export default grammar({
 
     isset_expression: $ => seq(
       'isset',
-      '(',
-      optional(field('argument_list', list($, '_function_call_expression_argument_list'))),
-      ')',
+      field('argument_list', list($, '_function_call_expression_argument_list_parens')),
     ),
 
     eval_expression: $ => seq(
@@ -2203,9 +2141,7 @@ export default grammar({
 
     list_expression: $ => seq(
       'list',
-      '(',
-      optional(field('members', list($, '_list_members'))),
-      ')',
+      field('members', list($, '_list_members_parens')),
     ),
 
     // list($a, , $b): members may be empty.
@@ -2216,57 +2152,42 @@ export default grammar({
     // A list that is written to holds what can be written to.
     _lvalue_list: $ => seq(
       'list',
-      '(',
-      optional(field('members', list($, '_lvalue_list_members'))),
-      ')',
+      field('members', list($, '_lvalue_list_members_parens')),
     ),
 
     vector_intrinsic_expression: $ => prec.dynamic(1, seq(
       'vec',
       optional(field('explicit_type', $.type_arguments)),
-      '[',
-      optional(field('members', list($, '_echo_statement_expressions'))),
-      ']',
+      field('members', list($, '_echo_statement_expressions_brackets')),
     )),
 
     keyset_intrinsic_expression: $ => prec.dynamic(1, seq(
       'keyset',
       optional(field('explicit_type', $.type_arguments)),
-      '[',
-      optional(field('members', list($, '_echo_statement_expressions'))),
-      ']',
+      field('members', list($, '_echo_statement_expressions_brackets')),
     )),
 
     varray_intrinsic_expression: $ => prec.dynamic(1, seq(
       'varray',
       optional(field('explicit_type', $.type_arguments)),
-      '[',
-      optional(field('members', list($, '_echo_statement_expressions'))),
-      ']',
+      field('members', list($, '_echo_statement_expressions_brackets')),
     )),
 
     dictionary_intrinsic_expression: $ => prec.dynamic(1, seq(
       'dict',
       optional(field('explicit_type', $.type_arguments)),
-      '[',
-      optional(field('members', list($, '_collection_literal_expression_initializers2'))),
-      ']',
+      field('members', list($, '_collection_literal_expression_initializers2_brackets')),
     )),
 
     darray_intrinsic_expression: $ => prec.dynamic(1, seq(
       'darray',
       optional(field('explicit_type', $.type_arguments)),
-      '[',
-      optional(field('members', list($, '_collection_literal_expression_initializers2'))),
-      ']',
+      field('members', list($, '_collection_literal_expression_initializers2_brackets')),
     )),
 
     tuple_expression: $ => seq(
       'tuple',
-      '(',
-      optional(field('items', list($, '_tuple_expression_items'))),
-      optional(field('ellipsis', '...')),
-      ')',
+      field('items', list($, '_tuple_expression_items_parens')),
     ),
 
     _optional_tuple_item: $ => alias($._optional_expression, $.prefix_unary_expression),
@@ -2278,10 +2199,7 @@ export default grammar({
 
     shape_expression: $ => seq(
       'shape',
-      '(',
-      optional(field('fields', list($, '_shape_expression_fields'))),
-      optional(field('ellipsis', '...')),
-      ')',
+      field('fields', list($, '_shape_expression_fields_parens')),
     ),
 
     _optional_shape_field: $ => seq(
@@ -2439,9 +2357,7 @@ export default grammar({
     // scanner reads `<` after a name as the start of type arguments when a
     // valid type argument list follows, and as an operator otherwise.
     type_arguments: $ => seq(
-      alias($._type_arguments_less_than, '<'),
-      optional(field('types', list($, '_type_arguments_types'))),
-      '>',
+      field('types', list($, '_type_arguments_types_angles')),
     ),
 
     reified_type_argument: $ => seq(
@@ -2450,9 +2366,7 @@ export default grammar({
     ),
 
     type_parameters: $ => seq(
-      '<',
-      field('parameters', list($, '_type_parameters_parameters')),
-      '>',
+      field('parameters', list($, '_type_parameters_parameters_angles1')),
     ),
 
     type_parameter: $ => seq(
@@ -2491,21 +2405,15 @@ export default grammar({
     )),
 
     tuple_type_specifier: $ => seq(
-      '(',
-      optional(field('types', list($, '_tuple_type_specifier_types'))),
-      ')',
+      field('types', list($, '_tuple_type_specifier_types_parens')),
     ),
 
     union_type_specifier: $ => seq(
-      '(',
-      field('types', list($, '_union_types')),
-      ')',
+      field('types', list($, '_union_types_parens1')),
     ),
 
     intersection_type_specifier: $ => seq(
-      '(',
-      field('types', list($, '_intersection_types')),
-      ')',
+      field('types', list($, '_intersection_types_parens1')),
     ),
 
     tuple_or_union_or_intersection_element_type_specifier: $ => seq(
@@ -2524,9 +2432,7 @@ export default grammar({
         seq(field('readonly_keyword', 'readonly'), '('),
       ),
       optional(field('type_parameters', $.type_parameters)),
-      '(',
-      optional(field('parameter_list', list($, '_closure_type_specifier_parameter_list'))),
-      ')',
+      field('parameter_list', list($, '_closure_type_specifier_parameter_list_parens')),
       optional(field('contexts', $.contexts)),
       ':',
       optional(field('readonly_return', 'readonly')),
@@ -2559,13 +2465,7 @@ export default grammar({
 
     shape_type_specifier: $ => seq(
       'shape',
-      '(',
-      optional(field('fields', list($, '_shape_type_specifier_fields'))),
-      optional(seq(
-        optional(field('ellipsis_type', $._type_specifier)),
-        field('ellipsis', '...'),
-      )),
-      ')',
+      field('fields', list($, '_shape_type_specifier_fields_parens')),
     ),
 
     field_specifier: $ => seq(
@@ -2629,16 +2529,12 @@ export default grammar({
 
     dictionary_type_specifier: $ => seq(
       'dict',
-      alias($._type_arguments_less_than, '<'),
-      field('members', list($, '_type_specifier_list')),
-      '>',
+      field('members', list($, '_type_specifier_list_angles1')),
     ),
 
     tuple_type_explicit_specifier: $ => seq(
       'tuple',
-      alias($._type_arguments_less_than, '<'),
-      field('types', list($, '_type_specifier_list')),
-      '>',
+      field('types', list($, '_type_specifier_list_angles1')),
     ),
 
     classname_type_specifier: $ => prec.right(seq(
@@ -2667,9 +2563,7 @@ export default grammar({
       field('type', choice(...TYPE_KINDS.filter(k => !['type_refinement', 'nullable_type_specifier',
         'like_type_specifier', 'attributized_specifier'].includes(k)).map(k => $[k]))),
       'with',
-      '{',
-      optional(field('members', list($, '_refinement_members'))),
-      '}',
+      field('members', list($, '_refinement_members_braces')),
     ),
 
     type_in_refinement: $ => seq(
@@ -2865,5 +2759,101 @@ export default grammar({
       )),
 
     _ctx_in_refinement_constraints: $ => repeat1($.context_constraint),
+
+    // Delimited lists: hh's list with the tokens around it, present even when
+    // empty (see README.md: Naming). The `...` that ends an open shape or a
+    // tuple is in the list, before `)`; a shape type's `ellipsis_type` keeps its
+    // field there.
+
+    _shape_expression_fields_parens: $ => seq('(', optional($._shape_expression_fields), optional('...'), ')'),
+
+    _shape_type_specifier_fields_parens: $ => seq(
+      '(',
+      optional($._shape_type_specifier_fields),
+      optional(seq(optional(field('ellipsis_type', $._type_specifier)), '...')),
+      ')',
+    ),
+
+    _tuple_expression_items_parens: $ => seq('(', optional($._tuple_expression_items), optional('...'), ')'),
+
+    _cx_shape_fields_parens: $ => seq('(', optional($._cx_shape_fields), ')'),
+
+    _parameters_parens: $ => seq('(', optional($._parameters), ')'),
+
+    _file_attribute_specification_attributes_double_angles1: $ => seq('<<', $._file_attribute_specification_attributes, '>>'),
+
+    _enum_class_declaration_elements_braces: $ => seq('{', optional($._enum_class_declaration_elements), '}'),
+
+    _namespace_body_declarations_braces: $ => seq('{', optional($._namespace_body_declarations), '}'),
+
+    _namespace_use_declaration_clauses_braces1: $ => seq('{', $._namespace_use_declaration_clauses, '}'),
+
+    _contexts_types_brackets: $ => seq('[', optional($._contexts_types), ']'),
+
+    _classish_body_elements_braces: $ => seq('{', optional($._classish_body_elements), '}'),
+
+    _xhp_enum_type_values_braces1: $ => seq('{', $._xhp_enum_type_values, '}'),
+
+    _xhp_children_parenthesized_list_xhp_children_parens1: $ => seq('(', $._xhp_children_parenthesized_list_xhp_children, ')'),
+
+    _function_block_statements_braces: $ => seq('{', optional($._function_block_statements), '}'),
+
+    _compound_statement_statements_braces: $ => seq('{', optional($._compound_statement_statements), '}'),
+
+    _switch_statement_sections_braces: $ => seq('{', optional($._switch_statement_sections), '}'),
+
+    _match_statement_arms_braces1: $ => seq('{', $._match_statement_arms, '}'),
+
+    _constructor_pattern_members_parens: $ => seq('(', optional($._constructor_pattern_members), ')'),
+
+    _concurrent_block_statements_braces1: $ => seq('{', $._concurrent_block_statements, '}'),
+
+    _unset_statement_variables_parens: $ => seq('(', optional($._unset_statement_variables), ')'),
+
+    _for_statement_initializer_parens1: $ => seq('(', $._for_statement_initializer, ')'),
+
+    _cx_members_braces: $ => seq('{', optional($._cx_members), '}'),
+
+    _cx_elements_braces: $ => seq('{', optional($._cx_elements), '}'),
+
+    _cx_members_parens: $ => seq('(', optional($._cx_members), ')'),
+
+    _echo_statement_expressions_braces: $ => seq('{', optional($._echo_statement_expressions), '}'),
+
+    _collection_literal_expression_initializers2_braces: $ => seq('{', optional($._collection_literal_expression_initializers2), '}'),
+
+    _collection_literal_expression_initializers3_braces: $ => seq('{', optional($._collection_literal_expression_initializers3), '}'),
+
+    _anonymous_function_use_clause_variables_parens: $ => seq('(', optional($._anonymous_function_use_clause_variables), ')'),
+
+    _function_call_expression_argument_list_parens: $ => seq('(', optional($._function_call_expression_argument_list), ')'),
+
+    _list_members_parens: $ => seq('(', optional($._list_members), ')'),
+
+    _lvalue_list_members_parens: $ => seq('(', optional($._lvalue_list_members), ')'),
+
+    _echo_statement_expressions_brackets: $ => seq('[', optional($._echo_statement_expressions), ']'),
+
+    _collection_literal_expression_initializers2_brackets: $ => seq('[', optional($._collection_literal_expression_initializers2), ']'),
+
+    _type_arguments_types_angles: $ => seq(alias($._type_arguments_less_than, '<'), optional($._type_arguments_types), '>'),
+
+    _type_parameters_parameters_angles1: $ => seq('<', $._type_parameters_parameters, '>'),
+
+    _tuple_type_specifier_types_parens: $ => seq('(', optional($._tuple_type_specifier_types), ')'),
+
+    _union_types_parens1: $ => seq('(', $._union_types, ')'),
+
+    _intersection_types_parens1: $ => seq('(', $._intersection_types, ')'),
+
+    _closure_type_specifier_parameter_list_parens: $ => seq('(', optional($._closure_type_specifier_parameter_list), ')'),
+
+    _type_specifier_list_angles1: $ => seq(alias($._type_arguments_less_than, '<'), $._type_specifier_list, '>'),
+
+    _refinement_members_braces: $ => seq('{', optional($._refinement_members), '}'),
+
+    _cx_members_brackets: $ => seq('[', optional($._cx_members), ']'),
+
+    _cx_elements_brackets: $ => seq('[', optional($._cx_elements), ']'),
   },
 });

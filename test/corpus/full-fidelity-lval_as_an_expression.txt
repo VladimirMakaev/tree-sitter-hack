@@ -107,8 +107,10 @@ function foo(): void {
             function_decl_header: (function_declaration_header
               modifiers: (list)
               name: (name)
+              parameter_list: (list)
               type: (simple_type_specifier))
-            function_body: (compound_statement)))))
+            function_body: (compound_statement
+              statements: (list))))))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
@@ -142,6 +144,7 @@ function foo(): void {
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (simple_type_specifier))
       body: (compound_statement
         statements: (list
@@ -249,7 +252,8 @@ function foo(): void {
             expression: (binary_expression
               left_operand: (variable
                 expression: (variable))
-              right_operand: (dictionary_intrinsic_expression)))
+              right_operand: (dictionary_intrinsic_expression
+                members: (list))))
           (for_statement
             initializer: (list
               (binary_expression
@@ -275,7 +279,8 @@ function foo(): void {
                   expression: (variable))
                 right_operand: (literal
                   expression: (decimal_literal))))
-            body: (compound_statement))
+            body: (compound_statement
+              statements: (list)))
           (using_statement_function_scoped
             expression: (binary_expression
               left_operand: (variable
@@ -283,7 +288,8 @@ function foo(): void {
               right_operand: (object_creation_expression
                 object: (constructor_call
                   type: (simple_type_specifier
-                    specifier: (name))))))
+                    specifier: (name))
+                  argument_list: (list)))))
           (using_statement_block_scoped
             expressions: (list
               (binary_expression
@@ -292,15 +298,18 @@ function foo(): void {
                 right_operand: (object_creation_expression
                   object: (constructor_call
                     type: (simple_type_specifier
-                      specifier: (name)))))
+                      specifier: (name))
+                    argument_list: (list))))
               (binary_expression
                 left_operand: (variable
                   expression: (variable))
                 right_operand: (object_creation_expression
                   object: (constructor_call
                     type: (simple_type_specifier
-                      specifier: (name))))))
-            body: (compound_statement))
+                      specifier: (name))
+                    argument_list: (list)))))
+            body: (compound_statement
+              statements: (list)))
           (expression_statement
             expression: (function_call_expression
               receiver: (name)

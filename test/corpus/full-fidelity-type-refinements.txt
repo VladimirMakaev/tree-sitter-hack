@@ -71,7 +71,8 @@ type AWithEmptyRefinement = A with {};
         parameters: (list
           (type_parameter
             name: (name))))
-      body: (classish_body))
+      body: (classish_body
+        elements: (list)))
     (alias_declaration
       name: (name)
       generic_parameter: (type_parameters
@@ -123,7 +124,8 @@ type AWithEmptyRefinement = A with {};
         members: (list
           (ctx_in_refinement
             name: (name)
-            ctx_list: (contexts))
+            ctx_list: (contexts
+              types: (list)))
           (type_in_refinement
             name: (name)
             constraints: (list
@@ -133,7 +135,8 @@ type AWithEmptyRefinement = A with {};
       name: (name)
       type: (type_refinement
         type: (simple_type_specifier
-          specifier: (name))))))
+          specifier: (name))
+        members: (list)))))
 
 ========================================================================
 type-refinements/chained-with_bad.php
@@ -186,8 +189,10 @@ class G2<T2 as G<A with {}>> {}
               (type_constraint
                 type: (type_refinement
                   type: (simple_type_specifier
-                    specifier: (name))))))))
-      body: (classish_body))
+                    specifier: (name))
+                  members: (list)))))))
+      body: (classish_body
+        elements: (list)))
     (classish_declaration
       name: (name)
       type_parameters: (type_parameters
@@ -202,8 +207,10 @@ class G2<T2 as G<A with {}>> {}
                     types: (list
                       (type_refinement
                         type: (simple_type_specifier
-                          specifier: (name)))))))))))
-      body: (classish_body))))
+                          specifier: (name))
+                        members: (list))))))))))
+      body: (classish_body
+        elements: (list)))))
 
 ========================================================================
 type-refinements/empty_fun.php
@@ -251,10 +258,12 @@ abstract class B extends A {
                 (tuple_or_union_or_intersection_element_type_specifier
                   type: (type_refinement
                     type: (simple_type_specifier
-                      specifier: (name))))))
+                      specifier: (name))
+                    members: (list)))))
             name: (variable)))
         type: (simple_type_specifier))
-      body: (compound_statement))
+      body: (compound_statement
+        statements: (list)))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
@@ -262,27 +271,35 @@ abstract class B extends A {
           (parameter_declaration
             type: (type_refinement
               type: (simple_type_specifier
-                specifier: (name)))
+                specifier: (name))
+              members: (list))
             name: (variable)))
         type: (simple_type_specifier))
-      body: (compound_statement))
+      body: (compound_statement
+        statements: (list)))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (type_refinement
           type: (simple_type_specifier
-            specifier: (name))))
-      body: (compound_statement))
+            specifier: (name))
+          members: (list)))
+      body: (compound_statement
+        statements: (list)))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
+        parameter_list: (list)
         type: (tuple_type_specifier
           types: (list
             (tuple_or_union_or_intersection_element_type_specifier
               type: (type_refinement
                 type: (simple_type_specifier
-                  specifier: (name)))))))
-      body: (compound_statement))
+                  specifier: (name))
+                members: (list))))))
+      body: (compound_statement
+        statements: (list)))
     (function_declaration
       declaration_header: (function_declaration_header
         name: (name)
@@ -293,13 +310,16 @@ abstract class B extends A {
                 (closure_parameter_type_specifier
                   type: (type_refinement
                     type: (simple_type_specifier
-                      specifier: (name)))))
+                      specifier: (name))
+                    members: (list))))
               return_type: (type_refinement
                 type: (simple_type_specifier
-                  specifier: (name))))
+                  specifier: (name))
+                members: (list)))
             name: (variable)))
         type: (simple_type_specifier))
-      body: (compound_statement))
+      body: (compound_statement
+        statements: (list)))
     (classish_declaration
       modifiers: (list)
       name: (name)
@@ -320,7 +340,8 @@ abstract class B extends A {
                       (type_constraint
                         type: (type_refinement
                           type: (simple_type_specifier
-                            specifier: (name))))))))
+                            specifier: (name))
+                          members: (list)))))))
               parameter_list: (list
                 (parameter_declaration
                   type: (simple_type_specifier
@@ -335,11 +356,13 @@ abstract class B extends A {
                 (parameter_declaration
                   type: (type_refinement
                     type: (simple_type_specifier
-                      specifier: (name)))
+                      specifier: (name))
+                    members: (list))
                   name: (variable)))
               type: (type_refinement
                 type: (simple_type_specifier
-                  specifier: (name))))))))))
+                  specifier: (name))
+                members: (list)))))))))
 
 ========================================================================
 type-refinements/keyword-missing_bad.php
@@ -383,6 +406,7 @@ interface Box {
           (methodish_declaration
             function_decl_header: (function_declaration_header
               name: (name)
+              parameter_list: (list)
               type: (type_refinement
                 type: (simple_type_specifier
                   specifier: (name))
