@@ -151,7 +151,7 @@ function corpusTest(name, input, tree, error, skip = false) {
 function repros() {
   const dir = path.join(ROOT, 'test/repros');
   const tests = [];
-  for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.php')).sort()) {
+  for (const file of fs.readdirSync(dir).filter(f => /\.(php|hack)$/.test(f)).sort()) {
     const out = execFileSync(HH_PARSE, [...HH_FLAGS, path.join(dir, file)], {encoding: 'latin1'});
     const lines = out.split('\n').filter(Boolean);
     const json = lines.pop();

@@ -156,6 +156,39 @@ class C { <<A>> const int X = 1; }
                     expression: (decimal_literal)))))))))))
 
 ========================================================================
+closure_readonly_quirk
+========================================================================
+<?hh
+
+// hh reads `(readonly (` as `(readonly function (`.
+function f(
+  (readonly ((I): R) $g,
+): void {}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (closure_type_specifier
+              parameter_list: (list
+                (closure_parameter_type_specifier
+                  type: (simple_type_specifier
+                    specifier: (name))))
+              return_type: (simple_type_specifier
+                specifier: (name)))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement))))
+
+========================================================================
 collection_literal_member_call
 ========================================================================
 <?hh
@@ -238,6 +271,40 @@ abstract class C { public function f()[this::T::C]: void {} }
                     right_type: (name))))
               type: (simple_type_specifier))
             function_body: (compound_statement)))))))
+
+========================================================================
+empty_where
+========================================================================
+<?hh
+
+function f(): void where {}
+
+interface I {
+  public function g(): void where;
+}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier)
+        where_clause: (where_clause))
+      body: (compound_statement))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              type: (simple_type_specifier)
+              where_clause: (where_clause))))))))
 
 ========================================================================
 enum_class_type_constant
@@ -366,6 +433,15 @@ function f6(mixed $a): void {
 }
 async function f7(AsyncIterator<int> $a): Awaitable<void> { foreach ($a await as $x) {} }
 function f8(vec<int> $a, vec<int> $b): void { foreach (!$a ? $a : $b as $x) {} }
+function f9(?vec<int> $a): void { foreach ($a ?: vec[] as $x) {} }
+function f10(mixed $a): void { foreach ($a is vec<_> ? $a : vec[] as $x) {} }
+function f11(vec<int> $a, vec<int> $b): void { foreach ($a + $b as $x) {} }
+function f12(?vec<int> $a): void {
+  foreach (
+    $a ?? vec[] as $x
+  ) {}
+}
+function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) {} }
 ---
 
 (script
@@ -598,6 +674,123 @@ function f8(vec<int> $a, vec<int> $b): void { foreach (!$a ? $a : $b as $x) {} }
                 expression: (variable)))
             value: (variable
               expression: (variable))
+            body: (compound_statement)))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (nullable_type_specifier
+              type: (vector_type_specifier
+                type: (simple_type_specifier)))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (foreach_statement
+            collection: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (vector_intrinsic_expression))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement)))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (foreach_statement
+            collection: (conditional_expression
+              test: (is_expression
+                left_operand: (variable
+                  expression: (variable))
+                right_operand: (vector_type_specifier
+                  type: (simple_type_specifier
+                    specifier: (name))))
+              consequence: (variable
+                expression: (variable))
+              alternative: (vector_intrinsic_expression))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement)))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (vector_type_specifier
+              type: (simple_type_specifier))
+            name: (variable))
+          (parameter_declaration
+            type: (vector_type_specifier
+              type: (simple_type_specifier))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (foreach_statement
+            collection: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (variable
+                expression: (variable)))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement)))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (nullable_type_specifier
+              type: (vector_type_specifier
+                type: (simple_type_specifier)))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (foreach_statement
+            collection: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (vector_intrinsic_expression))
+            value: (variable
+              expression: (variable))
+            body: (compound_statement)))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (nullable_type_specifier
+              type: (vector_type_specifier
+                type: (tuple_type_specifier
+                  types: (list
+                    (tuple_or_union_or_intersection_element_type_specifier
+                      type: (simple_type_specifier))
+                    (tuple_or_union_or_intersection_element_type_specifier
+                      type: (simple_type_specifier))))))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (foreach_statement
+            collection: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (vector_intrinsic_expression))
+            value: (list_expression
+              members: (list
+                (variable
+                  expression: (variable))
+                (variable
+                  expression: (variable))))
             body: (compound_statement)))))))
 
 ========================================================================
@@ -669,6 +862,54 @@ EOT;
                 expression: (variable))
               right_operand: (literal
                 expression: (nowdoc_string_literal)))))))))
+
+========================================================================
+heredoc_after_blank_line.hack
+========================================================================
+
+<<<EOT
+text
+EOT;
+$x = 1;
+---
+
+(script
+  declarations: (list
+    (expression_statement
+      expression: (literal
+        expression: (heredoc_string_literal)))
+    (expression_statement
+      expression: (binary_expression
+        left_operand: (variable
+          expression: (variable))
+        right_operand: (literal
+          expression: (decimal_literal))))))
+
+========================================================================
+interface_alias
+========================================================================
+<?hh
+<<file: __EnableUnstableFeatures('class_aliases_everywhere')>>
+
+interface J = I;
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (class_alias_declaration
+      name: (name)
+      original_name: (name))))
 
 ========================================================================
 internal_function
@@ -943,6 +1184,103 @@ function f(): string { return nameof C; }
           (return_statement
             expression: (nameof_expression
               target: (name))))))))
+
+========================================================================
+new_self_type_arguments
+========================================================================
+<?hh
+
+final class Box<T> {
+  public static function make(): Box<T> {
+    return new self<T>();
+  }
+}
+
+class Base<T> {}
+
+class Sub<T> extends Base<T> {
+  public function make(): Base<T> {
+    return new parent<T>();
+  }
+}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      modifiers: (list)
+      name: (name)
+      type_parameters: (type_parameters
+        parameters: (list
+          (type_parameter
+            name: (name))))
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              type: (generic_type_specifier
+                class_type: (name)
+                argument_list: (type_arguments
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))
+            function_body: (compound_statement
+              statements: (list
+                (return_statement
+                  expression: (object_creation_expression
+                    object: (constructor_call
+                      type: (generic_type_specifier
+                        argument_list: (type_arguments
+                          types: (list
+                            (simple_type_specifier
+                              specifier: (name))))))))))))))
+    (classish_declaration
+      name: (name)
+      type_parameters: (type_parameters
+        parameters: (list
+          (type_parameter
+            name: (name))))
+      body: (classish_body))
+    (classish_declaration
+      name: (name)
+      type_parameters: (type_parameters
+        parameters: (list
+          (type_parameter
+            name: (name))))
+      extends_list: (list
+        (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier
+                specifier: (name))))))
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              type: (generic_type_specifier
+                class_type: (name)
+                argument_list: (type_arguments
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))
+            function_body: (compound_statement
+              statements: (list
+                (return_statement
+                  expression: (object_creation_expression
+                    object: (constructor_call
+                      type: (generic_type_specifier
+                        argument_list: (type_arguments
+                          types: (list
+                            (simple_type_specifier
+                              specifier: (name))))))))))))))))
 
 ========================================================================
 newctx
@@ -1363,6 +1701,95 @@ function f(string $y, vec<int> $v, C $c): void { $x = "a $y b {$v[0]} c $v[1] d 
                   (double_quoted_string_literal_tail))))))))))
 
 ========================================================================
+superglobal_prefix_variables
+========================================================================
+<?hh
+
+function f(): void {
+  $_POST_KEYS = vec[];
+  $_GETTER = 1;
+  $_SERVERS = 2;
+  $_ENVIRONMENT = $_GETTER + $_SERVERS;
+}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (vector_intrinsic_expression)))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (binary_expression
+                left_operand: (variable
+                  expression: (variable))
+                right_operand: (variable
+                  expression: (variable))))))))))
+
+========================================================================
+trailing_type_operator
+========================================================================
+<?hh
+<<file: __EnableUnstableFeatures('union_intersection_type_hints')>>
+
+type T = (I &);
+type U = (I |);
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (alias_declaration
+      name: (name)
+      type: (intersection_type_specifier
+        types: (list
+          (tuple_or_union_or_intersection_element_type_specifier
+            type: (simple_type_specifier
+              specifier: (name))))))
+    (alias_declaration
+      name: (name)
+      type: (union_type_specifier
+        types: (list
+          (tuple_or_union_or_intersection_element_type_specifier
+            type: (simple_type_specifier
+              specifier: (name))))))))
+
+========================================================================
 type_refinement_parameter
 ========================================================================
 <?hh
@@ -1437,6 +1864,52 @@ function f((A | B) $x, (C & D) $y): void {}
             name: (variable)))
         type: (simple_type_specifier))
       body: (compound_statement))))
+
+========================================================================
+using_statement_body
+========================================================================
+<?hh
+
+function f(): void {
+  using (g()) h();
+  using (g())
+  using (h()) {
+    i();
+  }
+}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (using_statement_block_scoped
+            expressions: (list
+              (function_call_expression
+                receiver: (name)))
+            body: (expression_statement
+              expression: (function_call_expression
+                receiver: (name))))
+          (using_statement_block_scoped
+            expressions: (list
+              (function_call_expression
+                receiver: (name)))
+            body: (using_statement_block_scoped
+              expressions: (list
+                (function_call_expression
+                  receiver: (name)))
+              body: (compound_statement
+                statements: (list
+                  (expression_statement
+                    expression: (function_call_expression
+                      receiver: (name))))))))))))
 
 ========================================================================
 variadic_generics
@@ -1551,6 +2024,69 @@ function f(vec<int> $x): void { $g = Vec\map($x, vec<>); }
                     type_args: (type_arguments)))))))))))
 
 ========================================================================
+where_without_commas
+========================================================================
+<?hh
+
+function f<T>(): void where T super I T as J {}
+
+function g<T, U>(): void
+where
+  T as I
+  U = T {}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type_parameter_list: (type_parameters
+          parameters: (list
+            (type_parameter
+              name: (name))))
+        type: (simple_type_specifier)
+        where_clause: (where_clause
+          constraints: (list
+            (where_constraint
+              left_type: (simple_type_specifier
+                specifier: (name))
+              right_type: (simple_type_specifier
+                specifier: (name)))
+            (where_constraint
+              left_type: (simple_type_specifier
+                specifier: (name))
+              right_type: (simple_type_specifier
+                specifier: (name))))))
+      body: (compound_statement))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type_parameter_list: (type_parameters
+          parameters: (list
+            (type_parameter
+              name: (name))
+            (type_parameter
+              name: (name))))
+        type: (simple_type_specifier)
+        where_clause: (where_clause
+          constraints: (list
+            (where_constraint
+              left_type: (simple_type_specifier
+                specifier: (name))
+              right_type: (simple_type_specifier
+                specifier: (name)))
+            (where_constraint
+              left_type: (simple_type_specifier
+                specifier: (name))
+              right_type: (simple_type_specifier
+                specifier: (name))))))
+      body: (compound_statement))))
+
+========================================================================
 xhp
 ========================================================================
 <?hh
@@ -1600,6 +2136,62 @@ function f(): void { $x = <x:y a="b" {...$attrs} c={1}>text {$y} <!-- c --><z />
                   name: (XHP_element_name))))))))))
 
 ========================================================================
+xhp_body_right_brace
+========================================================================
+<?hh
+
+function f(string $y): void {
+  $x = <p>one } two</p>;
+  $z =
+    <p>
+      {$y}
+    }
+    </p>;
+}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (xhp_expression
+                open: (xhp_open
+                  name: (XHP_element_name))
+                body: (list
+                  (XHP_body)
+                  (XHP_body))
+                close: (xhp_close
+                  name: (XHP_element_name)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (xhp_expression
+                open: (xhp_open
+                  name: (XHP_element_name))
+                body: (list
+                  (braced_expression
+                    expression: (variable
+                      expression: (variable))))
+                close: (xhp_close
+                  name: (XHP_element_name))))))))))
+
+========================================================================
 xhp_class_type_constant
 ========================================================================
 <?hh
@@ -1623,3 +2215,44 @@ function f(): :x:y::T { return :x:y::C; }
             expression: (scope_resolution_expression
               qualifier: (XHP_class_name)
               name: (name))))))))
+
+========================================================================
+xhp_leading_colon_name
+========================================================================
+<?hh
+
+function f(): void {
+  g(<:ui:box:item />);
+  g(<:ui:box>text</:ui:box>);
+}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_call_expression
+              receiver: (name)
+              argument_list: (list
+                (xhp_expression
+                  open: (xhp_open
+                    name: (XHP_element_name))))))
+          (expression_statement
+            expression: (function_call_expression
+              receiver: (name)
+              argument_list: (list
+                (xhp_expression
+                  open: (xhp_open
+                    name: (XHP_element_name))
+                  body: (list
+                    (XHP_body))
+                  close: (xhp_close
+                    name: (XHP_element_name)))))))))))

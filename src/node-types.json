@@ -247,8 +247,36 @@
     "fields": {
       "name": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -725,8 +753,36 @@
     "fields": {
       "left_operand": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -997,8 +1053,36 @@
     "fields": {
       "left_operand": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_category_name",
             "named": true
@@ -1373,8 +1457,36 @@
       },
       "right_operand": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_category_name",
             "named": true
@@ -1585,8 +1697,36 @@
     "fields": {
       "expression": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -1790,8 +1930,36 @@
     "fields": {
       "expression": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -2082,8 +2250,36 @@
     "fields": {
       "operand": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -2358,6 +2554,20 @@
     "type": "class_alias_declaration",
     "named": true,
     "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "class",
+            "named": false
+          },
+          {
+            "type": "interface",
+            "named": false
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -3146,8 +3356,36 @@
     "fields": {
       "alternative": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -3343,6 +3581,34 @@
         "required": false,
         "types": [
           {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
+          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -3534,8 +3800,36 @@
       },
       "test": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -4217,8 +4511,36 @@
       },
       "expression": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -4474,8 +4796,36 @@
       },
       "condition": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -4690,8 +5040,36 @@
     "fields": {
       "key": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -4884,8 +5262,36 @@
       },
       "value": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -5100,8 +5506,36 @@
     "fields": {
       "expression": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -5494,6 +5928,34 @@
         "multiple": false,
         "required": false,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -5890,8 +6352,36 @@
     "fields": {
       "expression": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -6090,8 +6580,36 @@
     "fields": {
       "argument": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -6292,6 +6810,34 @@
         "multiple": false,
         "required": false,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -6512,8 +7058,36 @@
       },
       "value": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -6712,8 +7286,36 @@
     "fields": {
       "name": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -6977,6 +7579,34 @@
         "required": false,
         "types": [
           {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
+          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -7214,8 +7844,36 @@
       },
       "collection": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -7411,6 +8069,34 @@
         "required": false,
         "types": [
           {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
+          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -7602,8 +8288,36 @@
       },
       "value": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -7812,8 +8526,36 @@
       },
       "receiver": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -8287,6 +9029,10 @@
             "named": false
           },
           {
+            "type": "parent",
+            "named": false
+          },
+          {
             "type": "qualified_name",
             "named": true
           },
@@ -8305,6 +9051,10 @@
           {
             "type": "scope_resolution_expression",
             "named": true
+          },
+          {
+            "type": "self",
+            "named": false
           },
           {
             "type": "string",
@@ -8328,8 +9078,36 @@
     "fields": {
       "condition": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -8564,8 +9342,36 @@
     "fields": {
       "filename": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -8802,8 +9608,36 @@
     "fields": {
       "left_operand": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -9110,8 +9944,36 @@
       },
       "body": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -10001,8 +10863,36 @@
       },
       "expression": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -10261,8 +11151,36 @@
       },
       "object": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -10616,8 +11534,36 @@
     "fields": {
       "expression": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -10826,8 +11772,36 @@
     "fields": {
       "target": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -11235,8 +12209,36 @@
     "fields": {
       "left_operand": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -11566,6 +12568,34 @@
         "required": false,
         "types": [
           {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
+          {
             "type": "variable",
             "named": true
           }
@@ -11651,8 +12681,36 @@
     "fields": {
       "expression": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -11957,8 +13015,36 @@
     "fields": {
       "operand": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -12231,8 +13317,36 @@
     "fields": {
       "body": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -12758,6 +13872,34 @@
         "required": false,
         "types": [
           {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
+          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -12981,8 +14123,36 @@
       },
       "object": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -13227,8 +14397,36 @@
       },
       "qualifier": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -13490,8 +14688,36 @@
     "fields": {
       "expression": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -13742,8 +14968,36 @@
     "fields": {
       "value": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -14073,6 +15327,34 @@
         "required": false,
         "types": [
           {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
+          {
             "type": "XHP_class_name",
             "named": true
           },
@@ -14264,8 +15546,36 @@
       },
       "receiver": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -14505,8 +15815,36 @@
     "fields": {
       "expression": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -14715,8 +16053,36 @@
     "fields": {
       "expression": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -15500,7 +16866,7 @@
         "required": true,
         "types": [
           {
-            "type": "compound_statement",
+            "type": "_statement",
             "named": true
           }
         ]
@@ -15533,8 +16899,36 @@
       },
       "expression": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -15873,7 +17267,7 @@
     "fields": {
       "constraints": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "list",
@@ -15943,8 +17337,36 @@
       },
       "condition": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -16459,8 +17881,36 @@
     "fields": {
       "expression": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -16666,6 +18116,34 @@
         "multiple": false,
         "required": false,
         "types": [
+          {
+            "type": "$GLOBALS",
+            "named": false
+          },
+          {
+            "type": "$_ENV",
+            "named": false
+          },
+          {
+            "type": "$_FILES",
+            "named": false
+          },
+          {
+            "type": "$_GET",
+            "named": false
+          },
+          {
+            "type": "$_POST",
+            "named": false
+          },
+          {
+            "type": "$_SERVER",
+            "named": false
+          },
+          {
+            "type": "$prosecco_tap",
+            "named": false
+          },
           {
             "type": "XHP_class_name",
             "named": true
@@ -16884,6 +18362,34 @@
   },
   {
     "type": "$$",
+    "named": false
+  },
+  {
+    "type": "$GLOBALS",
+    "named": false
+  },
+  {
+    "type": "$_ENV",
+    "named": false
+  },
+  {
+    "type": "$_FILES",
+    "named": false
+  },
+  {
+    "type": "$_GET",
+    "named": false
+  },
+  {
+    "type": "$_POST",
+    "named": false
+  },
+  {
+    "type": "$_SERVER",
+    "named": false
+  },
+  {
+    "type": "$prosecco_tap",
     "named": false
   },
   {

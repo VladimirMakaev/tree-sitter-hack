@@ -365,6 +365,9 @@ export default grammar({
     [$._shape_type_specifier_fields],
     [$.simple_type_specifier, $._trait_use_names],
     [$.darray_type_specifier, $._type_arguments_types],
+    [$.parameter_declaration, $._non_reserved_keyword, $.tuple_or_union_or_intersection_element_type_specifier, $.closure_parameter_type_specifier],
+    [$.parameter_declaration, $.tuple_or_union_or_intersection_element_type_specifier, $.closure_parameter_type_specifier],
+    [$.tuple_or_union_or_intersection_element_type_specifier, $.closure_parameter_type_specifier],
     // (end of conflicts)
   ],
 
@@ -811,9 +814,10 @@ export default grammar({
       field('variable', alias($._variable_token, $.variable)),
     ),
 
+    // The constraints may be absent, and need no commas between them.
     where_clause: $ => seq(
       'where',
-      field('constraints', list($, '_where_clause_constraints')),
+      optional(field('constraints', list($, '_where_clause_constraints'))),
     ),
 
     where_constraint: $ => seq(
@@ -851,7 +855,7 @@ export default grammar({
 
     // Without attributes or modifiers, which Hack rejects.
     class_alias_declaration: $ => seq(
-      'class',
+      field('keyword', choice('class', 'interface')),
       field('name', $.name),
       optional(field('type_parameters', $.type_parameters)),
       '=',
@@ -1391,7 +1395,7 @@ export default grammar({
       '(',
       field('expressions', list($, '_for_statement_initializer')),
       ')',
-      field('body', $.compound_statement),
+      field('body', $._statement),
     ),
 
     using_statement_function_scoped: $ => seq(
@@ -1634,8 +1638,10 @@ export default grammar({
     // `unset(...)` and the superglobals.
     _rejected_expression: $ => seq(choice('empty', 'unset', $._superglobal), $._never),
 
-    _superglobal: _ => token(prec(2, choice('$GLOBALS', '$_SERVER', '$_GET', '$_POST', '$_FILES', '$_ENV',
-      '$prosecco_tap'))),
+    // Strings with the precedence of variables: they win over a variable of
+    // the same length, and a longer variable (`$_POST_KEYS`) wins over them.
+    _superglobal: _ => choice(...['$GLOBALS', '$_SERVER', '$_GET', '$_POST', '$_FILES', '$_ENV', '$prosecco_tap']
+      .map(name => token(prec(1, name)))),
 
     // Keywords that Hack reads as a name in an expression.
     _keyword_name: $ => choice('self', 'parent', 'static', $._non_reserved_keyword),
@@ -2022,6 +2028,8 @@ export default grammar({
     _designator: $ => choice(
       alias($._class_name_type_specifier, $.simple_type_specifier),
       $.generic_type_specifier,
+      // `new self<T>()`, `new parent<T>()`.
+      alias($._self_generic_type, $.generic_type_specifier),
       'self',
       'parent',
       'static',
@@ -2030,6 +2038,11 @@ export default grammar({
       // `new attribute()`: a non-reserved keyword is a name.
       alias($._non_reserved_keyword, $.name),
       $._designator_expression,
+    ),
+
+    _self_generic_type: $ => seq(
+      field('class_type', choice('self', 'parent')),
+      field('argument_list', $.type_arguments),
     ),
 
     _designator_expression: $ => choice(
@@ -2308,14 +2321,14 @@ export default grammar({
 
     xhp_open: $ => seq(
       '<',
-      field('name', $.XHP_element_name),
+      field('name', choice($.XHP_element_name, alias($.XHP_class_name, $.XHP_element_name))),
       optional(field('attributes', list($, '_xhp_open_attributes'))),
       field('right_angle', '>'),
     ),
 
     _xhp_open_self_closing: $ => seq(
       '<',
-      field('name', $.XHP_element_name),
+      field('name', choice($.XHP_element_name, alias($.XHP_class_name, $.XHP_element_name))),
       optional(field('attributes', list($, '_xhp_open_attributes'))),
       field('right_angle', '/>'),
     ),
@@ -2333,16 +2346,18 @@ export default grammar({
       '}',
     ),
 
+    // A `}` in the body is a token of its own, as in hh.
     _xhp_body_element: $ => choice(
       $.XHP_body,
       $.XHP_comment,
       $.braced_expression,
       $.xhp_expression,
+      '}',
     ),
 
     xhp_close: $ => seq(
       '</',
-      field('name', $.XHP_element_name),
+      field('name', choice($.XHP_element_name, alias($.XHP_class_name, $.XHP_element_name))),
       '>',
     ),
 
@@ -2499,10 +2514,14 @@ export default grammar({
       optional(field('ellipsis', '...')),
     ),
 
+    // As in hh, `(readonly (` reads as `(readonly function (`: hh takes the
+    // token after `readonly` as the `function` keyword.
     closure_type_specifier: $ => seq(
       '(',
-      optional(field('readonly_keyword', 'readonly')),
-      'function',
+      choice(
+        seq(optional(field('readonly_keyword', 'readonly')), 'function'),
+        seq(field('readonly_keyword', 'readonly'), '('),
+      ),
       optional(field('type_parameters', $.type_parameters)),
       '(',
       optional(field('parameter_list', list($, '_closure_type_specifier_parameter_list'))),
@@ -2727,9 +2746,15 @@ export default grammar({
       repeat(seq('.', $.name)),
     ),
 
-    _union_types: $ => seq($.tuple_or_union_or_intersection_element_type_specifier, repeat1(seq('|', $.tuple_or_union_or_intersection_element_type_specifier))),
+    _union_types: $ => choice(
+      seq($.tuple_or_union_or_intersection_element_type_specifier, repeat1(seq('|', $.tuple_or_union_or_intersection_element_type_specifier))),
+      seq($.tuple_or_union_or_intersection_element_type_specifier, '|'),
+    ),
 
-    _intersection_types: $ => seq($.tuple_or_union_or_intersection_element_type_specifier, repeat1(seq('&', $.tuple_or_union_or_intersection_element_type_specifier))),
+    _intersection_types: $ => choice(
+      seq($.tuple_or_union_or_intersection_element_type_specifier, repeat1(seq('&', $.tuple_or_union_or_intersection_element_type_specifier))),
+      seq($.tuple_or_union_or_intersection_element_type_specifier, '&'),
+    ),
 
     _refinement_members: $ => seq(sep1(';', choice($.type_in_refinement, $.ctx_in_refinement)), optional(';')),
 
@@ -2758,7 +2783,7 @@ export default grammar({
 
     _contexts_types: $ => commaSep1Trailing($._context),
 
-    _where_clause_constraints: $ => commaSep1Trailing($.where_constraint),
+    _where_clause_constraints: $ => seq($.where_constraint, repeat(seq(optional(','), $.where_constraint)), optional(',')),
 
     _classish_body_elements: $ => repeat1(choice($._classish_element, $._metavariable_name)),
 

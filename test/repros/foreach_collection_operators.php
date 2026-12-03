@@ -16,3 +16,12 @@ function f6(mixed $a): void {
 }
 async function f7(AsyncIterator<int> $a): Awaitable<void> { foreach ($a await as $x) {} }
 function f8(vec<int> $a, vec<int> $b): void { foreach (!$a ? $a : $b as $x) {} }
+function f9(?vec<int> $a): void { foreach ($a ?: vec[] as $x) {} }
+function f10(mixed $a): void { foreach ($a is vec<_> ? $a : vec[] as $x) {} }
+function f11(vec<int> $a, vec<int> $b): void { foreach ($a + $b as $x) {} }
+function f12(?vec<int> $a): void {
+  foreach (
+    $a ?? vec[] as $x
+  ) {}
+}
+function f13(?vec<(int, int)> $a): void { foreach ($a ?? vec[] as list($x, $y)) {} }
