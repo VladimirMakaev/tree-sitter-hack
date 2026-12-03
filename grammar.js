@@ -114,6 +114,11 @@ function functionHeader($, named) {
   );
 }
 
+// The kinds of types.
+const TYPE_KINDS = [
+  'simple_type_specifier', 'generic_type_specifier', 'type_constant', 'nullable_type_specifier', 'like_type_specifier', 'attributized_specifier', 'tuple_type_specifier', 'union_type_specifier', 'intersection_type_specifier', 'closure_type_specifier', 'shape_type_specifier', 'vector_type_specifier', 'keyset_type_specifier', 'varray_type_specifier', 'darray_type_specifier', 'dictionary_type_specifier', 'tuple_type_explicit_specifier', 'classname_type_specifier', 'class_ptr_type_specifier', 'type_refinement',
+];
+
 function sep1(separator, rule) {
   return seq(rule, repeat(seq(separator, rule)));
 }
@@ -151,6 +156,9 @@ export default grammar({
     $._question_as,
     $._type_arguments_less_than,
     $._metavariable,
+    // Never read: a rule that ends with it rejects what it starts with, like
+    // Hack's parser does (`empty(...)`, a superglobal).
+    $._never,
     $._error_sentinel,
   ],
 
@@ -164,10 +172,11 @@ export default grammar({
     $.ignore,
   ],
 
+  // `_expression` is not a supertype: it also holds the rules that reject
+  // what Hack's parser reads and rejects.
   supertypes: $ => [
     $._declaration,
     $._statement,
-    $._expression,
     $._type_specifier,
   ],
 
@@ -271,6 +280,10 @@ export default grammar({
     [$.function_pointer_expression, $._expression_generic_type_specifier],
     [$.namespace_declaration_header, $._expression],
     [$._expression, $.lambda_expression],
+    [$._modifier, $._visibility],
+    [$._modifier, $._property_modifiers],
+    [$._type_specifier, $.type_refinement],
+    [$._modifier, $.const_declaration, $.type_const_declaration],
     // (end of conflicts)
   ],
 
@@ -488,7 +501,9 @@ export default grammar({
     ),
 
     enumerator: $ => seq(
-      field('name', choice($.name, alias($._keyword_as_name, $.name))),
+      // Any keyword but `class`.
+      field('name', choice($.name, alias(choice(...KEYWORDS.filter(k => k !== 'class'), ...anyCase('null'),
+        ...anyCase('true'), ...anyCase('false')), $.name))),
       '=',
       field('value', $._expression),
       ';',
@@ -578,19 +593,37 @@ export default grammar({
       ';',
     ),
 
-    const_declaration: $ => seq(
-      optional(field('attribute_spec', $.old_attribute_specification)),
-      optional(field('modifiers', $._modifiers)),
-      'const',
-      optional(field('type_specifier', $._type_specifier)),
-      field('declarators', commaSep1Trailing($.constant_declarator)),
-      ';',
+    // A concrete constant has an initializer; an abstract one may have one
+    // (a default, with an unstable feature of Hack).
+    const_declaration: $ => choice(
+      seq(
+        optional(field('attribute_spec', $.old_attribute_specification)),
+        'const',
+        optional(field('type_specifier', $._type_specifier)),
+        field('declarators', commaSep1Trailing($.constant_declarator)),
+        ';',
+      ),
+      seq(
+        optional(field('attribute_spec', $.old_attribute_specification)),
+        field('modifiers', 'abstract'),
+        'const',
+        optional(field('type_specifier', $._type_specifier)),
+        field('declarators', commaSep1Trailing(alias($._abstract_constant_declarator, $.constant_declarator))),
+        ';',
+      ),
     ),
 
     constant_declarator: $ => seq(
-      field('name', choice($.name, alias($._keyword_as_name, $.name))),
+      field('name', $._constant_name),
+      field('initializer', $.simple_initializer),
+    ),
+
+    _abstract_constant_declarator: $ => seq(
+      field('name', $._constant_name),
       optional(field('initializer', $.simple_initializer)),
     ),
+
+    _constant_name: $ => choice($.name, alias($._keyword_as_name, $.name)),
 
     simple_initializer: $ => seq(
       '=',
@@ -690,7 +723,7 @@ export default grammar({
       optional(field('modifiers', $._modifiers)),
       optional(field('xhp', 'xhp')),
       field('keyword', choice('class', 'interface', 'trait')),
-      field('name', choice($.name, $.XHP_class_name)),
+      field('name', choice($.name, $.XHP_class_name, $._reserved_type_name)),
       optional(field('type_parameters', $.type_parameters)),
       optional(seq(
         field('extends_keyword', 'extends'),
@@ -703,10 +736,8 @@ export default grammar({
       field('body', $.classish_body),
     ),
 
+    // Without attributes or modifiers, which Hack rejects.
     class_alias_declaration: $ => seq(
-      optional(field('attribute', $.old_attribute_specification)),
-      optional(field('modifiers', $._modifiers)),
-      optional(field('xhp', 'xhp')),
       'class',
       field('name', $.name),
       optional(field('type_parameters', $.type_parameters)),
@@ -715,6 +746,11 @@ export default grammar({
       optional(field('original_type_parameters', $.type_parameters)),
       ';',
     ),
+
+    // Hack rejects these keywords as class names.
+    _reserved_type_name: $ => seq(choice('arraykey', 'bool', 'darray', 'float', 'int', 'mixed', 'noreturn', 'num',
+      'parent', 'resource', 'self', 'this', 'varray', 'void', ...anyCase('null'), ...anyCase('true'),
+      ...anyCase('false')), $._never),
 
     classish_body: $ => seq(
       '{',
@@ -765,11 +801,23 @@ export default grammar({
 
     property_declaration: $ => seq(
       optional(field('attribute_spec', $.old_attribute_specification)),
-      field('modifiers', choice($._modifiers, 'var')),
-      optional(field('type', $._type_specifier)),
+      field('modifiers', $._property_modifiers),
+      optional(field('type', $._property_type)),
       field('declarators', commaSep1Trailing($.property_declarator)),
       ';',
     ),
+
+    // At least one visibility, and no modifier that properties cannot have.
+    _property_modifiers: $ => seq(
+      repeat(choice('static', 'readonly')),
+      $._visibility,
+      repeat(choice('static', 'readonly', $._visibility)),
+    ),
+
+    _visibility: _ => choice('public', 'private', 'protected', 'internal'),
+
+    // A property type has no attribute.
+    _property_type: $ => choice(...TYPE_KINDS.filter(k => k !== 'attributized_specifier').map(k => $[k])),
 
     property_declarator: $ => seq(
       field('name', alias($._variable_token, $.variable)),
@@ -778,7 +826,7 @@ export default grammar({
 
     type_const_declaration: $ => seq(
       optional(field('attribute_spec', $.old_attribute_specification)),
-      optional(field('modifiers', $._modifiers)),
+      optional(field('modifiers', 'abstract')),
       'const',
       'type',
       field('name', $.name),
@@ -1055,7 +1103,7 @@ export default grammar({
       field('expression', $._expression),
       ')',
       '{',
-      repeat(field('arms', choice($.match_statement_arm, $._metavariable_name))),
+      repeat1(field('arms', choice($.match_statement_arm, $._metavariable_name))),
       '}',
     )),
 
@@ -1129,9 +1177,16 @@ export default grammar({
       ';',
     ),
 
+    // A block of one or more expression statements.
     concurrent_statement: $ => seq(
       'concurrent',
-      field('statement', $.compound_statement),
+      field('statement', alias($._concurrent_block, $.compound_statement)),
+    ),
+
+    _concurrent_block: $ => seq(
+      '{',
+      repeat1(field('statements', choice($.expression_statement, $._metavariable_name))),
+      '}',
     ),
 
     unset_statement: $ => seq(
@@ -1173,6 +1228,7 @@ export default grammar({
       // starts no lambda or async block as a name.
       'namespace',
       alias('async', $.name),
+      $._rejected_expression,
       $.prefixed_string,
       $.prefixed_code,
       $.collection_literal_expression,
@@ -1212,6 +1268,13 @@ export default grammar({
       $.xhp_expression,
       $.et_splice_expression,
     ),
+
+    // What Hack's parser reads and rejects in an expression: `empty(...)`,
+    // `unset(...)` and the superglobals.
+    _rejected_expression: $ => seq(choice('empty', 'unset', $._superglobal), $._never),
+
+    _superglobal: _ => token(prec(2, choice('$GLOBALS', '$_SERVER', '$_GET', '$_POST', '$_FILES', '$_ENV',
+      '$prosecco_tap'))),
 
     // Keywords that Hack reads as a name in an expression.
     _keyword_name: $ => choice('self', 'parent', 'static', $._non_reserved_keyword),
@@ -1405,13 +1468,14 @@ export default grammar({
         commaList('argument_list', $._argument),
         ')',
       ),
-      seq(
+      // Over a call of a function pointer, as Hack reads `f<T>()`.
+      prec.dynamic(1, seq(
         field('receiver', $._type_arguments_receiver),
         field('type_args', $.type_arguments),
         '(',
         commaList('argument_list', $._argument),
         ')',
-      ),
+      )),
     )),
 
     // What Hack's parser reads type arguments after in an expression.
@@ -1495,10 +1559,18 @@ export default grammar({
       ']',
     )),
 
+    // Hack requires arguments after `new C`.
     object_creation_expression: $ => prec.right(PREC.new, seq(
       'new',
-      field('object', $.constructor_call),
+      field('object', alias($._constructor_call_with_arguments, $.constructor_call)),
     )),
+
+    _constructor_call_with_arguments: $ => seq(
+      field('type', $._designator),
+      '(',
+      commaList('argument_list', $._argument),
+      ')',
+    ),
 
     // Also an attribute: `<<A>>` or `<<A(1)>>`.
     constructor_call: $ => choice(
@@ -1903,12 +1975,13 @@ export default grammar({
       field('argument_list', $.type_arguments),
     ),
 
-    type_constant: $ => seq(
+    // Hack's type parser reads every `::` that follows a type name.
+    type_constant: $ => prec.dynamic(1, seq(
       field('left_type', choice($.name, $.qualified_name, $.XHP_class_name, 'this', 'self', 'parent',
         $.type_constant)),
       field('separator', '::'),
       field('right_type', $.name),
-    ),
+    )),
 
     _expression_generic_type: $ => alias($._expression_generic_type_specifier, $.generic_type_specifier),
 
@@ -1957,15 +2030,16 @@ export default grammar({
       field('ctx_list', $.contexts),
     ),
 
-    nullable_type_specifier: $ => seq(
+    // Below a refinement: `?T with {...}` is `?(T with {...})`.
+    nullable_type_specifier: $ => prec(-1, seq(
       '?',
       field('type', $._type_specifier),
-    ),
+    )),
 
-    like_type_specifier: $ => seq(
+    like_type_specifier: $ => prec(-1, seq(
       '~',
       field('type', $._type_specifier),
-    ),
+    )),
 
     // An attribute before a parameter belongs to the parameter.
     attributized_specifier: $ => prec(-1, seq(
@@ -2141,8 +2215,12 @@ export default grammar({
     ),
 
     // Hack refines the innermost type: `?T with {...}` is `?(T with {...})`.
-    type_refinement: $ => prec(1, seq(
-      field('type', $._type_specifier),
+    type_refinement: $ => seq(
+      // Not a refinement: Hack rejects chained refinements.
+      // Not a refinement (Hack rejects chained ones), and not `?T`, `~T` or
+      // `<<A>> T`, which refine their inner type.
+      field('type', choice(...TYPE_KINDS.filter(k => !['type_refinement', 'nullable_type_specifier',
+        'like_type_specifier', 'attributized_specifier'].includes(k)).map(k => $[k]))),
       'with',
       '{',
       optional(field('members', seq(
@@ -2150,7 +2228,7 @@ export default grammar({
         optional(';'),
       ))),
       '}',
-    )),
+    ),
 
     type_in_refinement: $ => seq(
       'type',
