@@ -218,5 +218,134 @@
    "abstract final class C {}",
    "final class D {}"
   ]
+ },
+ {
+  "rule": {
+   "pattern": "g($A)"
+  },
+  "source": "<?hh\nfunction f(): void { g(1, 2); g(1); g(); h(3, 1); }\n",
+  "matches": [
+   "g(1)"
+  ]
+ },
+ {
+  "rule": {
+   "pattern": "g()"
+  },
+  "source": "<?hh\nfunction f(): void { g(1, 2); g(1); g(); h(3, 1); }\n",
+  "matches": [
+   "g()"
+  ]
+ },
+ {
+  "rule": {
+   "pattern": "g($$$A)"
+  },
+  "source": "<?hh\nfunction f(): void { g(1, 2); g(1); g(); h(3, 1); }\n",
+  "matches": [
+   "g(1, 2)",
+   "g(1)",
+   "g()"
+  ]
+ },
+ {
+  "rule": {
+   "pattern": "g(1)"
+  },
+  "source": "<?hh\nfunction f(): void { g(1, 2); g(1); g(); h(3, 1); }\n",
+  "matches": [
+   "g(1)"
+  ]
+ },
+ {
+  "rule": {
+   "pattern": "foreach ($I as $X) { $O[] = $E; }"
+  },
+  "source": "<?hh\nfunction f(vec<int> $a): void {\n  $o = vec[];\n  foreach ($a as $x) { $o[] = $x; }\n  foreach ($a as $x) { $o[] = $x; g($x); }\n}\n",
+  "matches": [
+   "foreach ($a as $x) { $o[] = $x; }"
+  ]
+ },
+ {
+  "rule": {
+   "pattern": "shape('a' => $V)"
+  },
+  "source": "<?hh\nfunction f(): void {\n  $s = shape('a' => 1, 'b' => 2);\n  $t = shape('a' => 1);\n  $u = tuple(1, 2);\n  $v = tuple(3);\n}\nfunction g(shape('a' => int, ...) $p): void {}\n",
+  "matches": [
+   "shape('a' => 1)"
+  ]
+ },
+ {
+  "rule": {
+   "pattern": "shape('a' => $V, $$$REST)"
+  },
+  "source": "<?hh\nfunction f(): void {\n  $s = shape('a' => 1, 'b' => 2);\n  $t = shape('a' => 1);\n  $u = tuple(1, 2);\n  $v = tuple(3);\n}\nfunction g(shape('a' => int, ...) $p): void {}\n",
+  "matches": [
+   "shape('a' => 1, 'b' => 2)"
+  ]
+ },
+ {
+  "rule": {
+   "pattern": {
+    "context": "function f(shape('a' => $T, ...) $p): void {}",
+    "selector": "shape_type_specifier"
+   }
+  },
+  "source": "<?hh\nfunction f(): void {\n  $s = shape('a' => 1, 'b' => 2);\n  $t = shape('a' => 1);\n  $u = tuple(1, 2);\n  $v = tuple(3);\n}\nfunction g(shape('a' => int, ...) $p): void {}\n",
+  "matches": [
+   "shape('a' => int, ...)"
+  ]
+ },
+ {
+  "rule": {
+   "pattern": "tuple($A)"
+  },
+  "source": "<?hh\nfunction f(): void {\n  $s = shape('a' => 1, 'b' => 2);\n  $t = shape('a' => 1);\n  $u = tuple(1, 2);\n  $v = tuple(3);\n}\nfunction g(shape('a' => int, ...) $p): void {}\n",
+  "matches": [
+   "tuple(3)"
+  ]
+ },
+ {
+  "rule": {
+   "pattern": "tuple($$$A)"
+  },
+  "source": "<?hh\nfunction f(): void {\n  $s = shape('a' => 1, 'b' => 2);\n  $t = shape('a' => 1);\n  $u = tuple(1, 2);\n  $v = tuple(3);\n}\nfunction g(shape('a' => int, ...) $p): void {}\n",
+  "matches": [
+   "tuple(1, 2)",
+   "tuple(3)"
+  ]
+ },
+ {
+  "rule": {
+   "pattern": "shape($$$F)"
+  },
+  "source": "<?hh\nfunction f(): void {\n  $s = shape('a' => 1, 'b' => 2);\n  $t = shape('a' => 1);\n  $u = tuple(1, 2);\n  $v = tuple(3);\n}\nfunction g(shape('a' => int, ...) $p): void {}\n",
+  "matches": [
+   "shape('a' => 1, 'b' => 2)",
+   "shape('a' => 1)"
+  ]
+ },
+ {
+  "rule": {
+   "pattern": {
+    "context": "function f(shape('a' => $T) $p): void {}",
+    "selector": "shape_type_specifier"
+   }
+  },
+  "source": "<?hh\nfunction f(): void {\n  $s = shape('a' => 1, 'b' => 2);\n  $t = shape('a' => 1);\n  $u = tuple(1, 2);\n  $v = tuple(3);\n}\nfunction g(shape('a' => int, ...) $p): void {}\n",
+  "matches": [
+   "shape('a' => int, ...)"
+  ]
+ },
+ {
+  "rule": {
+   "pattern": {
+    "context": "function f(shape('a' => $T) $p): void {}",
+    "selector": "shape_type_specifier",
+    "strictness": "cst"
+   }
+  },
+  "source": "<?hh\nfunction f(): void {\n  $s = shape('a' => 1, 'b' => 2);\n  $t = shape('a' => 1);\n  $u = tuple(1, 2);\n  $v = tuple(3);\n}\nfunction g(shape('a' => int, ...) $p): void {}\n",
+  "matches": []
  }
 ]
