@@ -39,22 +39,52 @@ function greet(string $name): string {
 
 ## Status
 
-Every file of Hack's public tests that `hh_parse` accepts parses without an
-`ERROR` or `MISSING` node, and its tree matches hh's: kinds, byte ranges and
-fields, node for node (hhvm
+tree-sitter-hack follows hh's parser: every file of Hack's public tests that
+hh's parser accepts parses without an `ERROR` or `MISSING` node, and its tree
+matches hh's: kinds, byte ranges and fields, node for node (hhvm
 [`507abc1`](https://github.com/facebook/hhvm/tree/507abc1229fcdbb5ff88936a1cee6d37e9ef4d93), full-fidelity schema
-`2026-11-27-0001`).
+`2026-11-27-0001`). That includes the files that only hh's later checks
+reject (see [What tree-sitter-hack accepts](#what-tree-sitter-hack-accepts)).
 
-| Suite | Inputs | hh accepts | Same tree | Known differences |
-| --- | ---: | ---: | ---: | ---: |
-| `hphp/hack/test` | 11,083 | 9,114 | 9,113 | 1 |
-| `hphp/test` | 14,886 | 13,102 | 13,101 | 1 |
-| `test/repros` | 54 | 54 | 54 | 0 |
+| Suite | Inputs | hh's parser accepts | of which hh's checks reject | Same tree | Known differences |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `hphp/hack/test` | 11,083 | 10,030 | 916 | 10,028 | 2 |
+| `hphp/test` | 14,886 | 14,794 | 1,692 | 14,793 | 1 |
+| `test/repros` | 59 | 59 | 5 | 59 | 0 |
 
-The two known differences are the same construct (see
-[Differences](#differences)). 215 of the 264 full-fidelity error cases parse
-with an error; the 49 others have errors that hh finds with checks beyond its
-grammar (see [Errors](#errors)).
+The known differences are attributes that hh drops from its tree (see
+[Differences](#differences)). Every full-fidelity case that hh's parser
+rejects parses with an error, but two (listed in
+`script/known-differences.txt`).
+
+## What tree-sitter-hack accepts
+
+The grammar follows hh's parser, the tree that `hh_parse` builds, and not
+hh's later syntax checks. Like hh's parser, a tree-sitter parser builds a tree
+for what it can read, and tools need that tree even for code that hh's checks
+reject: `new C;`, a class declared inside a function, `$a = $b = 1`, `$x++` in
+an expression, `empty($x)`, `$_GET`, a constant without a value, modifiers that
+a declaration cannot have, and so on. tree-sitter-hack reads them as hh's
+parser does, with hh's tree, and without an error.
+
+An input is valid for hh's parser when hh's tree has no `error` node and no
+skipped tokens, and hh reports none of the parser's errors that leave the tree
+incomplete: a missing token, expression or name, an unexpected token, an
+unterminated literal. hh recovers from a missing token by putting an empty
+node in its tree, so the tree alone does not tell. `hh_parse` does not mark
+which errors come from its parser, so
+[`script/hh-parser-errors.json`](script/hh-parser-errors.json) lists them by
+message: the errors that hh's parser reports (`hphp/hack/src/parser/core`)
+with a message about something expected, unexpected or unterminated
+(`npm run parser-errors` regenerates it). Every other error is one of hh's
+checks, which keep the tree as it is, and does not count.
+
+What hh's parser rejects, tree-sitter-hack parses with an `ERROR` or
+`MISSING` node. Two full-fidelity error cases parse without one: `class
+Namespace {}` (hh reads uppercase spellings of its reserved keywords as the
+keywords everywhere; tree-sitter-hack where a keyword can appear) and
+`enum();` at the start of a statement (hh reads `enum` there as the start of
+an enum declaration).
 
 ## Usage
 
@@ -73,7 +103,8 @@ tree-sitter parse file.hack
 
 - `test/corpus/full-fidelity-*.txt`: every input of
   [`hphp/hack/test/full_fidelity/cases`](https://github.com/facebook/hhvm/tree/507abc1229fcdbb5ff88936a1cee6d37e9ef4d93/hphp/hack/test/full_fidelity/cases),
-  with hh's expected tree, or `:error` where hh expects errors (`npm run
+  with hh's expected tree where hh's parser accepts it (319, of which 163
+  have errors of hh's checks), or `:error` where it does not (99) (`npm run
   corpus` regenerates them from a checkout of the cases).
 - `test/corpus/repros.txt`: synthetic inputs (`test/repros`) for constructs
   the cases miss, with `hh_parse`'s trees.
@@ -85,41 +116,14 @@ tree-sitter parse file.hack
   `hphp/test`). Without `hh_parse`, `--snapshots` compares with the trees
   stored in `test/snapshots/hack-test.json.gz` (`hphp/hack/test` only, which is
   MIT licensed); CI runs this.
-- `npm run generated`: 6,400 generated snippets for the two hard decisions of
-  the grammar: whether `<` after a name starts type arguments, and where a
-  keyword can be a name. `test/generated.json.gz` holds hh's verdict and
-  tree for each; every snippet that hh accepts must give the same tree (all
-  4,364 do), and of the 2,036 that hh rejects, 1,050 parse with an error
-  here.
+- `npm run generated`: 8,865 generated snippets for the hard decisions of
+  the grammar: whether `<` after a name starts type arguments, where a
+  keyword can be a name, and `++`, `--` and assignments in every expression
+  position. `test/generated.json.gz` holds hh's verdict and tree for each;
+  every snippet that hh's parser accepts must give the same tree (all 7,022
+  do), and of the 1,843 that it rejects, 1,467 parse with an error here.
 - `test/ast-grep`: ast-grep patterns with the matches they must find (see
   [ast-grep](#ast-grep)).
-
-## Errors
-
-tree-sitter-hack rejects what hh's parser rejects where the grammar can say
-it: a call in a constant initializer, an assignment in an expression, a
-write to `$this` or a call, a variadic parameter with a default value,
-`empty(...)`, a property without a visibility, a modifier that a declaration
-cannot have, a collection initializer for a class that is not a collection,
-and so on. Such input parses with an `ERROR` or `MISSING` node.
-
-hh also reports errors that depend on more than the grammar.
-[`script/hh-only-errors.txt`](script/hh-only-errors.txt) lists the 49
-full-fidelity error cases that parse without an error here, with the reason;
-the corpus keeps them marked `:skip`.
-
-| Reason | Cases |
-| --- | ---: |
-| Needs the names declared so far (redeclarations, duplicate names) | 9 |
-| Depends on the kind or modifiers of the enclosing class (interface methods, abstract methods) | 8 |
-| Needs the enclosing function or method (`$this` in a static method) | 5 |
-| Position of a variadic parameter or a `fallthrough` in its list | 4 |
-| Modifiers in any order without repeats (duplicate modifiers, two visibilities, abstract and private) | 4 |
-| Needs the statements of a `concurrent` block | 3 |
-| Depends on the current namespace, a method name or an attribute name | 5 |
-| Needs the file's enabled unstable features | 2 |
-| Case-insensitive keywords (`Namespace`), `namespace namespace\Foo` | 3 |
-| Other: class constant and shape splat targets of assignments, `static::` in a default value, a dynamic method call with type arguments, compound module names, group use clauses | 6 |
 
 ## ast-grep
 
@@ -166,15 +170,15 @@ ast-grep 0.51.
 
 ## Performance
 
-All 9,114 files of `hphp/hack/test` that hh accepts (9.3 MB), parsed with the
-tree-sitter 0.27.2 CLI, best of three runs (`node script/perf.mjs`):
+All 10,030 files of `hphp/hack/test` that hh's parser accepts (9.6 MB), parsed
+with the tree-sitter 0.27.2 CLI, best of three runs (`npm run perf`):
 
 | Parser | Time | Speed | Files with an error |
 | --- | ---: | ---: | ---: |
-| tree-sitter-hack | 0.96 s | 9.7 MB/s | 0 |
-| [slackhq/tree-sitter-hack](https://github.com/slackhq/tree-sitter-hack) `bc5b3a1` | 0.87 s | 10.7 MB/s | 1,642 |
+| tree-sitter-hack | 1.01 s | 9.6 MB/s | 0 |
+| [slackhq/tree-sitter-hack](https://github.com/slackhq/tree-sitter-hack) `bc5b3a1` | 0.94 s | 10.3 MB/s | 1,939 |
 
-`src/parser.c` has 8,300 states (slackhq's has 6,500).
+`src/parser.c` has 9,000 states (slackhq's has 6,500).
 
 ## Naming
 
@@ -198,6 +202,8 @@ The tree is hh's full-fidelity parse tree (`hh_parse
   (`name`, `variable`, `decimal_literal`, `XHP_element_name`, ...); keywords
   and punctuation are anonymous; a child that is one of several keywords or
   operators (`operator`, `modifiers`, `keyword`) keeps its field;
+- a keyword that hh's lexer reads in any case (`Class`, `INT`, `$a::CLASS`) is
+  the same anonymous keyword in every spelling, as in hh;
 - comments are extras named after hh's trivia kinds.
 
 The table below is generated from hh's schema and `src/node-types.json` (`npm
@@ -243,7 +249,7 @@ run mapping-table`); CI checks that it is current.
 | `methodish_declaration` | `methodish_declaration` | `attribute`, `function_body`, `function_decl_header`, `semicolon` |  |
 | `methodish_trait_resolution` | `methodish_trait_resolution` | `attribute`, `function_decl_header`, `name` | `equal`, `semicolon` |
 | `classish_declaration` | `classish_declaration` | `attribute`, `body`, `extends_keyword`, `extends_list`, `implements_keyword`, `implements_list`, `keyword`, `modifiers`, `name`, `type_parameters`, `xhp` |  |
-| `class_alias_declaration` | `class_alias_declaration` | `keyword`, `name`, `original_name`, `original_type_parameters`, `type_parameters` | `attribute`, `modifiers`, `xhp`, `equal`, `semicolon` |
+| `class_alias_declaration` | `class_alias_declaration` | `attribute`, `keyword`, `modifiers`, `name`, `original_name`, `original_type_parameters`, `type_parameters` | `xhp`, `equal`, `semicolon` |
 | `classish_body` | `classish_body` | `elements` | `left_brace`, `right_brace` |
 | `trait_use` | `trait_use` | `names` | `keyword`, `semicolon` |
 | `require_clause` | `require_clause` | `kind`, `name` | `keyword`, `semicolon` |
@@ -406,6 +412,7 @@ list).
 | `case_type_declaration` | `bounds` | no | `as`, `equal` |
 | `case_type_declaration` | `modifiers` | no | `attribute_spec`, `case_keyword` |
 | `case_type_declaration` | `variants` | no | `equal`, `semicolon` |
+| `class_alias_declaration` | `modifiers` | no | `attribute`, `xhp` |
 | `classish_body` | `elements` | yes | `left_brace`, `right_brace` |
 | `classish_declaration` | `extends_list` | no | `extends_keyword`, `implements_keyword` |
 | `classish_declaration` | `implements_list` | no | `implements_keyword`, `body` |
@@ -536,7 +543,9 @@ list).
 | delimited lists | hh puts the tokens around a list (`(` `)`, `{` `}`, `[` `]`, `<` `>`, `<<` `>>`) in the parent, and has no list when it is empty. tree-sitter-hack puts them in the `list` node, which is there even when empty: `f()` is `argument_list: (list)` with `(` and `)` in it. The `...` of an open shape or a tuple is an anonymous token in the list, before `)`, and a shape type's `ellipsis_type` keeps its field there. With the tokens in the list, ast-grep matches the arity of a list: `g($A)` does not match `g(1, 2)`. See List slots. |
 | `hashbang` | hh's `#!` token also spans the blank lines before it; tree-sitter-hack's starts at `#!`, the blank lines being whitespace (so that a file can start with a blank line and a heredoc). The script then starts at `#!` too. |
 | `script` | Starts at the first comment of the file, where tree-sitter's root node starts; hh starts it at the first token. |
-| `context_const_declaration` | hh accepts an attribute before a context constant but drops it from its tree (as skipped tokens); tree-sitter-hack keeps it as an `old_attribute_specification` child without a field. |
+| `context_const_declaration`, `enum_class_enumerator` | hh accepts an attribute before a context constant or an enum class enumerator but drops it from its tree (as skipped tokens); tree-sitter-hack keeps it as an `old_attribute_specification` child without a field. |
+| uppercase keywords | hh reads an uppercase spelling of a reserved keyword as the keyword everywhere, so `class Namespace {}` is an error; tree-sitter-hack reads it as the keyword where a keyword can appear, and as a name elsewhere. |
+| `enum` | hh reads `enum` at the start of a statement as the start of an enum declaration, so `enum();` is an error; tree-sitter-hack reads it as a call. |
 | comments | Comments are extras named after hh's trivia kinds (`single_line_comment`, `delimited_comment`, `fix_me`, `ignore_error`, `ignore`, `fall_through`); whitespace is not a node. |
 
 ## License
