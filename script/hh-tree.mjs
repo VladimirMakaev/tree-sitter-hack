@@ -1,0 +1,110 @@
+// Maps Hack's full-fidelity JSON parse tree (hh_parse
+// --full-fidelity-json-parse-tree) to the tree that tree-sitter-hack produces:
+//
+// - A node keeps the `kind` that hh_parse prints.
+// - A child gets the field named by the schema, without the kind's prefix:
+//   JSON key `function_call_receiver` becomes field `receiver`.
+// - `list` and `list_item` wrappers are flattened into their parent; their
+//   elements and separators take the list's field.
+// - `missing` children are absent.
+// - Tokens with variable text (names, variables, literals, XHP pieces) become
+//   leaf nodes named after their token kind; fixed-text tokens (keywords,
+//   punctuation) are anonymous and are not part of the mapped tree.
+// - Trivia is not part of the mapped tree; comments are tree-sitter extras.
+//
+// Every node gets the byte range of its tokens, without leading and trailing
+// trivia, except that the script starts at the first comment, where
+// tree-sitter's root node starts.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const SCHEMA = JSON.parse(fs.readFileSync(path.join(ROOT, 'script/hh-schema.json'), 'utf8'));
+
+const VARIABLE_TOKENS = new Set(SCHEMA.variableTokens.filter(t => t !== 'end_of_file'));
+
+// Node kinds of the mapped tree that are renamed or removed (none yet).
+export const RENAMED = {};
+
+// Returns the mapped tree as a flat preorder list of
+// {kind, start, end, field, parent}; parent is an index into the list or -1.
+export function mapTree(root) {
+  const out = [];
+  let firstToken = null;
+  // Returns [start, end] of the tokens below `node`, or null if it has none.
+  const visit = (node, field, parent) => {
+    switch (node.kind) {
+      case 'missing':
+        return null;
+      case 'list': {
+        let range = null;
+        for (const el of node.elements) range = join(range, visit(el, field, parent));
+        return range;
+      }
+      case 'list_item':
+        return join(visit(node.list_item, field, parent), visit(node.list_separator, field, parent));
+      case 'token': {
+        const t = node.token;
+        if (firstToken === null) firstToken = t;
+        const start = t.offset + t.leading_width;
+        const end = start + t.width;
+        if (VARIABLE_TOKENS.has(t.kind)) out.push({kind: RENAMED[t.kind] ?? t.kind, start, end, field, parent});
+        return [start, end];
+      }
+      default: {
+        const spec = SCHEMA.kinds[node.kind];
+        if (!spec) throw new Error(`unknown kind ${node.kind}`);
+        const entry = {kind: RENAMED[node.kind] ?? node.kind, start: 0, end: 0, field, parent};
+        const index = out.push(entry) - 1;
+        let range = null;
+        for (const f of spec.fields) {
+          const key = `${spec.prefix}_${f}`;
+          const child = node[key];
+          if (child === undefined) continue; // omitted missing child
+          range = join(range, visit(child, f, index));
+        }
+        if (range === null) {
+          out.splice(index);
+          return null;
+        }
+        [entry.start, entry.end] = range;
+        return range;
+      }
+    }
+  };
+  visit(root, null, -1);
+  // A tree-sitter tree starts with the comments before the first token.
+  const comment = firstToken?.leading.find(t => COMMENTS.has(t.kind));
+  if (out.length && out[0].kind === 'script' && comment) out[0].start = comment.offset;
+  return out;
+}
+
+const COMMENTS = new Set(SCHEMA.trivia.filter(t => !['whitespace', 'end_of_line'].includes(t)));
+
+function join(a, b) {
+  if (a === null) return b;
+  if (b === null) return a;
+  return [Math.min(a[0], b[0]), Math.max(a[1], b[1])];
+}
+
+// The trivia (comments and whitespace) of the tree, in source order:
+// [{kind, start, end}].
+export function triviaOf(root) {
+  const out = [];
+  const visit = node => {
+    if (node === null || typeof node !== 'object') return;
+    if (node.kind === 'token') {
+      for (const t of [...node.token.leading, ...node.token.trailing]) out.push({kind: t.kind, start: t.offset, end: t.offset + t.width});
+      return;
+    }
+    for (const [k, v] of Object.entries(node)) {
+      if (k === 'kind') continue;
+      if (Array.isArray(v)) v.forEach(visit);
+      else visit(v);
+    }
+  };
+  visit(root);
+  return out.sort((a, b) => a.start - b.start);
+}

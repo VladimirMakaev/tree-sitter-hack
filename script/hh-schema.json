@@ -1,0 +1,2064 @@
+{
+ "version": "2026-11-27-0001",
+ "trivia": [
+  "whitespace",
+  "end_of_line",
+  "delimited_comment",
+  "single_line_comment",
+  "fix_me",
+  "ignore",
+  "ignore_error",
+  "fall_through",
+  "extra_token_error"
+ ],
+ "variableTokens": [
+  "error_token",
+  "name",
+  "variable",
+  "decimal_literal",
+  "octal_literal",
+  "hexadecimal_literal",
+  "binary_literal",
+  "floating_literal",
+  "single_quoted_string_literal",
+  "double_quoted_string_literal",
+  "double_quoted_string_literal_head",
+  "string_literal_body",
+  "double_quoted_string_literal_tail",
+  "heredoc_string_literal",
+  "heredoc_string_literal_head",
+  "heredoc_string_literal_tail",
+  "nowdoc_string_literal",
+  "boolean_literal",
+  "XHP_category_name",
+  "XHP_element_name",
+  "XHP_class_name",
+  "XHP_string_literal",
+  "XHP_body",
+  "XHP_comment",
+  "hashbang",
+  "end_of_file"
+ ],
+ "fixedTokens": {
+  "Abstract": "abstract",
+  "Arraykey": "arraykey",
+  "As": "as",
+  "Async": "async",
+  "Attribute": "attribute",
+  "Await": "await",
+  "Backslash": "\\",
+  "Binary": "binary",
+  "Bool": "bool",
+  "Boolean": "boolean",
+  "Break": "break",
+  "Case": "case",
+  "Catch": "catch",
+  "Category": "category",
+  "Children": "children",
+  "Class": "class",
+  "Classname": "classname",
+  "Clone": "clone",
+  "Concurrent": "concurrent",
+  "Const": "const",
+  "Construct": "__construct",
+  "Continue": "continue",
+  "Ctx": "ctx",
+  "Darray": "darray",
+  "Default": "default",
+  "Delay": "delay",
+  "Dict": "dict",
+  "Do": "do",
+  "Double": "double",
+  "Echo": "echo",
+  "Else": "else",
+  "Empty": "empty",
+  "Endif": "endif",
+  "Enum": "enum",
+  "Eval": "eval",
+  "Extends": "extends",
+  "Fallthrough": "fallthrough",
+  "Float": "float",
+  "File": "file",
+  "Final": "final",
+  "Finally": "finally",
+  "For": "for",
+  "Foreach": "foreach",
+  "Function": "function",
+  "Global": "global",
+  "If": "if",
+  "Implements": "implements",
+  "Include": "include",
+  "Include_once": "include_once",
+  "Inout": "inout",
+  "Instanceof": "instanceof",
+  "Insteadof": "insteadof",
+  "Int": "int",
+  "Integer": "integer",
+  "Interface": "interface",
+  "Is": "is",
+  "Isset": "isset",
+  "Keyset": "keyset",
+  "Lateinit": "lateinit",
+  "List": "list",
+  "Match": "match",
+  "Mixed": "mixed",
+  "Module": "module",
+  "Named": "named",
+  "Nameof": "nameof",
+  "Namespace": "namespace",
+  "New": "new",
+  "Newctx": "newctx",
+  "Newtype": "newtype",
+  "Noreturn": "noreturn",
+  "Num": "num",
+  "Parent": "parent",
+  "Print": "print",
+  "Private": "private",
+  "Protected": "protected",
+  "Public": "public",
+  "Real": "real",
+  "Reify": "reify",
+  "Require": "require",
+  "Require_once": "require_once",
+  "Required": "required",
+  "Resource": "resource",
+  "Return": "return",
+  "Self": "self",
+  "Shape": "shape",
+  "Static": "static",
+  "String": "string",
+  "Super": "super",
+  "Switch": "switch",
+  "This": "this",
+  "Throw": "throw",
+  "Trait": "trait",
+  "Try": "try",
+  "Tuple": "tuple",
+  "Type": "type",
+  "Unset": "unset",
+  "Use": "use",
+  "Using": "using",
+  "Var": "var",
+  "Varray": "varray",
+  "Vec": "vec",
+  "Void": "void",
+  "With": "with",
+  "Where": "where",
+  "While": "while",
+  "Yield": "yield",
+  "NullLiteral": "null",
+  "LeftBracket": "[",
+  "RightBracket": "]",
+  "LeftParen": "(",
+  "RightParen": ")",
+  "LeftBrace": "{",
+  "RightBrace": "}",
+  "Dot": ".",
+  "MinusGreaterThan": "->",
+  "PlusPlus": "++",
+  "MinusMinus": "--",
+  "StarStar": "**",
+  "Star": "*",
+  "Plus": "+",
+  "Minus": "-",
+  "Tilde": "~",
+  "Exclamation": "!",
+  "Dollar": "$",
+  "Slash": "/",
+  "Percent": "%",
+  "LessThanEqualGreaterThan": "<=>",
+  "LessThanLessThan": "<<",
+  "GreaterThanGreaterThan": ">>",
+  "LessThan": "<",
+  "GreaterThan": ">",
+  "LessThanEqual": "<=",
+  "GreaterThanEqual": ">=",
+  "EqualEqual": "==",
+  "EqualEqualEqual": "===",
+  "ExclamationEqual": "!=",
+  "ExclamationEqualEqual": "!==",
+  "Carat": "^",
+  "Bar": "|",
+  "Ampersand": "&",
+  "AmpersandAmpersand": "&&",
+  "BarBar": "||",
+  "Question": "?",
+  "QuestionAs": "?as",
+  "QuestionColon": "?:",
+  "QuestionQuestion": "??",
+  "QuestionQuestionEqual": "??=",
+  "Colon": ":",
+  "Semicolon": ";",
+  "Equal": "=",
+  "StarStarEqual": "**=",
+  "StarEqual": "*=",
+  "SlashEqual": "/=",
+  "PercentEqual": "%=",
+  "PlusEqual": "+=",
+  "MinusEqual": "-=",
+  "DotEqual": ".=",
+  "LessThanLessThanEqual": "<<=",
+  "GreaterThanGreaterThanEqual": ">>=",
+  "AmpersandEqual": "&=",
+  "CaratEqual": "^=",
+  "BarEqual": "|=",
+  "Comma": ",",
+  "At": "@",
+  "ColonColon": "::",
+  "EqualGreaterThan": "=>",
+  "EqualEqualGreaterThan": "==>",
+  "QuestionMinusGreaterThan": "?->",
+  "DotDotDot": "...",
+  "DollarDollar": "$$",
+  "BarGreaterThan": "|>",
+  "BarQuestionGreaterThan": "|?>",
+  "SlashGreaterThan": "/>",
+  "LessThanSlash": "</",
+  "LessThanQuestion": "<?",
+  "Backtick": "`",
+  "XHP": "xhp",
+  "Hash": "#",
+  "Readonly": "readonly",
+  "Internal": "internal",
+  "Package": "package",
+  "Let": "let",
+  "Optional": "optional",
+  "Absent": "absent"
+ },
+ "kinds": {
+  "end_of_file": {
+   "typeName": "end_of_file",
+   "prefix": "end_of_file",
+   "fields": [
+    "token"
+   ]
+  },
+  "script": {
+   "typeName": "script",
+   "prefix": "script",
+   "fields": [
+    "declarations"
+   ]
+  },
+  "qualified_name": {
+   "typeName": "qualified_name",
+   "prefix": "qualified_name",
+   "fields": [
+    "parts"
+   ]
+  },
+  "module_name": {
+   "typeName": "module_name",
+   "prefix": "module_name",
+   "fields": [
+    "parts"
+   ]
+  },
+  "simple_type_specifier": {
+   "typeName": "simple_type_specifier",
+   "prefix": "simple_type",
+   "fields": [
+    "specifier"
+   ]
+  },
+  "literal": {
+   "typeName": "literal_expression",
+   "prefix": "literal",
+   "fields": [
+    "expression"
+   ]
+  },
+  "prefixed_string": {
+   "typeName": "prefixed_string_expression",
+   "prefix": "prefixed_string",
+   "fields": [
+    "name",
+    "str"
+   ]
+  },
+  "prefixed_code": {
+   "typeName": "prefixed_code_expression",
+   "prefix": "prefixed_code",
+   "fields": [
+    "prefix",
+    "left_backtick",
+    "body",
+    "right_backtick"
+   ]
+  },
+  "variable": {
+   "typeName": "variable_expression",
+   "prefix": "variable",
+   "fields": [
+    "expression"
+   ]
+  },
+  "pipe_variable": {
+   "typeName": "pipe_variable_expression",
+   "prefix": "pipe_variable",
+   "fields": [
+    "expression"
+   ]
+  },
+  "file_attribute_specification": {
+   "typeName": "file_attribute_specification",
+   "prefix": "file_attribute_specification",
+   "fields": [
+    "left_double_angle",
+    "keyword",
+    "colon",
+    "attributes",
+    "right_double_angle"
+   ]
+  },
+  "enum_declaration": {
+   "typeName": "enum_declaration",
+   "prefix": "enum",
+   "fields": [
+    "attribute_spec",
+    "modifiers",
+    "keyword",
+    "name",
+    "colon",
+    "base",
+    "type",
+    "left_brace",
+    "use_clauses",
+    "enumerators",
+    "right_brace"
+   ]
+  },
+  "enum_use": {
+   "typeName": "enum_use",
+   "prefix": "enum_use",
+   "fields": [
+    "keyword",
+    "names",
+    "semicolon"
+   ]
+  },
+  "enumerator": {
+   "typeName": "enumerator",
+   "prefix": "enumerator",
+   "fields": [
+    "name",
+    "equal",
+    "value",
+    "semicolon"
+   ]
+  },
+  "enum_class_declaration": {
+   "typeName": "enum_class_declaration",
+   "prefix": "enum_class",
+   "fields": [
+    "attribute_spec",
+    "modifiers",
+    "enum_keyword",
+    "class_keyword",
+    "name",
+    "colon",
+    "base",
+    "extends",
+    "extends_list",
+    "left_brace",
+    "elements",
+    "right_brace"
+   ]
+  },
+  "enum_class_enumerator": {
+   "typeName": "enum_class_enumerator",
+   "prefix": "enum_class_enumerator",
+   "fields": [
+    "modifiers",
+    "type",
+    "name",
+    "initializer",
+    "semicolon"
+   ]
+  },
+  "alias_declaration": {
+   "typeName": "alias_declaration",
+   "prefix": "alias",
+   "fields": [
+    "attribute_spec",
+    "modifiers",
+    "module_kw_opt",
+    "keyword",
+    "name",
+    "generic_parameter",
+    "constraint",
+    "equal",
+    "type",
+    "semicolon"
+   ]
+  },
+  "context_alias_declaration": {
+   "typeName": "context_alias_declaration",
+   "prefix": "ctx_alias",
+   "fields": [
+    "attribute_spec",
+    "keyword",
+    "name",
+    "generic_parameter",
+    "as_constraint",
+    "equal",
+    "context",
+    "semicolon"
+   ]
+  },
+  "case_type_declaration": {
+   "typeName": "case_type_declaration",
+   "prefix": "case_type",
+   "fields": [
+    "attribute_spec",
+    "modifiers",
+    "case_keyword",
+    "type_keyword",
+    "name",
+    "generic_parameter",
+    "as",
+    "bounds",
+    "equal",
+    "variants",
+    "semicolon"
+   ]
+  },
+  "case_type_variant": {
+   "typeName": "case_type_variant",
+   "prefix": "case_type_variant",
+   "fields": [
+    "bar",
+    "type",
+    "where_clause"
+   ]
+  },
+  "property_declaration": {
+   "typeName": "property_declaration",
+   "prefix": "property",
+   "fields": [
+    "attribute_spec",
+    "modifiers",
+    "type",
+    "declarators",
+    "semicolon"
+   ]
+  },
+  "property_declarator": {
+   "typeName": "property_declarator",
+   "prefix": "property",
+   "fields": [
+    "name",
+    "initializer"
+   ]
+  },
+  "namespace_declaration": {
+   "typeName": "namespace_declaration",
+   "prefix": "namespace",
+   "fields": [
+    "header",
+    "body"
+   ]
+  },
+  "namespace_declaration_header": {
+   "typeName": "namespace_declaration_header",
+   "prefix": "namespace",
+   "fields": [
+    "keyword",
+    "name"
+   ]
+  },
+  "namespace_body": {
+   "typeName": "namespace_body",
+   "prefix": "namespace",
+   "fields": [
+    "left_brace",
+    "declarations",
+    "right_brace"
+   ]
+  },
+  "namespace_empty_body": {
+   "typeName": "namespace_empty_body",
+   "prefix": "namespace",
+   "fields": [
+    "semicolon"
+   ]
+  },
+  "namespace_use_declaration": {
+   "typeName": "namespace_use_declaration",
+   "prefix": "namespace_use",
+   "fields": [
+    "keyword",
+    "kind",
+    "clauses",
+    "semicolon"
+   ]
+  },
+  "namespace_group_use_declaration": {
+   "typeName": "namespace_group_use_declaration",
+   "prefix": "namespace_group_use",
+   "fields": [
+    "keyword",
+    "kind",
+    "prefix",
+    "left_brace",
+    "clauses",
+    "right_brace",
+    "semicolon"
+   ]
+  },
+  "namespace_use_clause": {
+   "typeName": "namespace_use_clause",
+   "prefix": "namespace_use",
+   "fields": [
+    "clause_kind",
+    "name",
+    "as",
+    "alias"
+   ]
+  },
+  "function_declaration": {
+   "typeName": "function_declaration",
+   "prefix": "function",
+   "fields": [
+    "attribute_spec",
+    "declaration_header",
+    "body"
+   ]
+  },
+  "function_declaration_header": {
+   "typeName": "function_declaration_header",
+   "prefix": "function",
+   "fields": [
+    "modifiers",
+    "keyword",
+    "name",
+    "type_parameter_list",
+    "left_paren",
+    "parameter_list",
+    "right_paren",
+    "contexts",
+    "colon",
+    "readonly_return",
+    "type",
+    "where_clause"
+   ]
+  },
+  "contexts": {
+   "typeName": "contexts",
+   "prefix": "contexts",
+   "fields": [
+    "left_bracket",
+    "types",
+    "right_bracket"
+   ]
+  },
+  "where_clause": {
+   "typeName": "where_clause",
+   "prefix": "where_clause",
+   "fields": [
+    "keyword",
+    "constraints"
+   ]
+  },
+  "where_constraint": {
+   "typeName": "where_constraint",
+   "prefix": "where_constraint",
+   "fields": [
+    "left_type",
+    "operator",
+    "right_type"
+   ]
+  },
+  "methodish_declaration": {
+   "typeName": "methodish_declaration",
+   "prefix": "methodish",
+   "fields": [
+    "attribute",
+    "function_decl_header",
+    "function_body",
+    "semicolon"
+   ]
+  },
+  "methodish_trait_resolution": {
+   "typeName": "methodish_trait_resolution",
+   "prefix": "methodish_trait",
+   "fields": [
+    "attribute",
+    "function_decl_header",
+    "equal",
+    "name",
+    "semicolon"
+   ]
+  },
+  "classish_declaration": {
+   "typeName": "classish_declaration",
+   "prefix": "classish",
+   "fields": [
+    "attribute",
+    "modifiers",
+    "xhp",
+    "keyword",
+    "name",
+    "type_parameters",
+    "extends_keyword",
+    "extends_list",
+    "implements_keyword",
+    "implements_list",
+    "body"
+   ]
+  },
+  "class_alias_declaration": {
+   "typeName": "class_alias_declaration",
+   "prefix": "class_alias",
+   "fields": [
+    "attribute",
+    "modifiers",
+    "xhp",
+    "keyword",
+    "name",
+    "type_parameters",
+    "equal",
+    "original_name",
+    "original_type_parameters",
+    "semicolon"
+   ]
+  },
+  "classish_body": {
+   "typeName": "classish_body",
+   "prefix": "classish_body",
+   "fields": [
+    "left_brace",
+    "elements",
+    "right_brace"
+   ]
+  },
+  "trait_use": {
+   "typeName": "trait_use",
+   "prefix": "trait_use",
+   "fields": [
+    "keyword",
+    "names",
+    "semicolon"
+   ]
+  },
+  "require_clause": {
+   "typeName": "require_clause",
+   "prefix": "require",
+   "fields": [
+    "keyword",
+    "kind",
+    "name",
+    "semicolon"
+   ]
+  },
+  "require_clause_constraint": {
+   "typeName": "require_clause_constraint",
+   "prefix": "require_constraint",
+   "fields": [
+    "keyword",
+    "this",
+    "operator",
+    "name",
+    "semicolon"
+   ]
+  },
+  "const_declaration": {
+   "typeName": "const_declaration",
+   "prefix": "const",
+   "fields": [
+    "attribute_spec",
+    "modifiers",
+    "keyword",
+    "type_specifier",
+    "declarators",
+    "semicolon"
+   ]
+  },
+  "constant_declarator": {
+   "typeName": "constant_declarator",
+   "prefix": "constant_declarator",
+   "fields": [
+    "name",
+    "initializer"
+   ]
+  },
+  "type_const_declaration": {
+   "typeName": "type_const_declaration",
+   "prefix": "type_const",
+   "fields": [
+    "attribute_spec",
+    "modifiers",
+    "keyword",
+    "type_keyword",
+    "name",
+    "type_parameters",
+    "type_constraints",
+    "equal",
+    "type_specifier",
+    "semicolon"
+   ]
+  },
+  "context_const_declaration": {
+   "typeName": "context_const_declaration",
+   "prefix": "context_const",
+   "fields": [
+    "modifiers",
+    "const_keyword",
+    "ctx_keyword",
+    "name",
+    "type_parameters",
+    "constraint",
+    "equal",
+    "ctx_list",
+    "semicolon"
+   ]
+  },
+  "decorated_expression": {
+   "typeName": "decorated_expression",
+   "prefix": "decorated_expression",
+   "fields": [
+    "decorator",
+    "expression"
+   ]
+  },
+  "named_argument": {
+   "typeName": "named_argument",
+   "prefix": "named_argument",
+   "fields": [
+    "name",
+    "equal",
+    "expression"
+   ]
+  },
+  "parameter_declaration": {
+   "typeName": "parameter_declaration",
+   "prefix": "parameter",
+   "fields": [
+    "attribute",
+    "visibility",
+    "optional",
+    "call_convention",
+    "named",
+    "readonly",
+    "pre_ellipsis",
+    "type",
+    "ellipsis",
+    "name",
+    "default_value",
+    "parameter_end"
+   ]
+  },
+  "old_attribute_specification": {
+   "typeName": "old_attribute_specification",
+   "prefix": "old_attribute_specification",
+   "fields": [
+    "left_double_angle",
+    "attributes",
+    "right_double_angle"
+   ]
+  },
+  "inclusion_expression": {
+   "typeName": "inclusion_expression",
+   "prefix": "inclusion",
+   "fields": [
+    "require",
+    "filename"
+   ]
+  },
+  "inclusion_directive": {
+   "typeName": "inclusion_directive",
+   "prefix": "inclusion",
+   "fields": [
+    "expression",
+    "semicolon"
+   ]
+  },
+  "compound_statement": {
+   "typeName": "compound_statement",
+   "prefix": "compound",
+   "fields": [
+    "left_brace",
+    "statements",
+    "right_brace"
+   ]
+  },
+  "expression_statement": {
+   "typeName": "expression_statement",
+   "prefix": "expression_statement",
+   "fields": [
+    "expression",
+    "semicolon"
+   ]
+  },
+  "markup_section": {
+   "typeName": "markup_section",
+   "prefix": "markup",
+   "fields": [
+    "hashbang",
+    "suffix"
+   ]
+  },
+  "markup_suffix": {
+   "typeName": "markup_suffix",
+   "prefix": "markup_suffix",
+   "fields": [
+    "less_than_question",
+    "name"
+   ]
+  },
+  "unset_statement": {
+   "typeName": "unset_statement",
+   "prefix": "unset",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "variables",
+    "right_paren",
+    "semicolon"
+   ]
+  },
+  "using_statement_block_scoped": {
+   "typeName": "using_statement_block_scoped",
+   "prefix": "using_block",
+   "fields": [
+    "await_keyword",
+    "using_keyword",
+    "left_paren",
+    "expressions",
+    "right_paren",
+    "body"
+   ]
+  },
+  "using_statement_function_scoped": {
+   "typeName": "using_statement_function_scoped",
+   "prefix": "using_function",
+   "fields": [
+    "await_keyword",
+    "using_keyword",
+    "expression",
+    "semicolon"
+   ]
+  },
+  "while_statement": {
+   "typeName": "while_statement",
+   "prefix": "while",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "condition",
+    "right_paren",
+    "body"
+   ]
+  },
+  "if_statement": {
+   "typeName": "if_statement",
+   "prefix": "if",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "condition",
+    "right_paren",
+    "statement",
+    "else_clause"
+   ]
+  },
+  "else_clause": {
+   "typeName": "else_clause",
+   "prefix": "else",
+   "fields": [
+    "keyword",
+    "statement"
+   ]
+  },
+  "try_statement": {
+   "typeName": "try_statement",
+   "prefix": "try",
+   "fields": [
+    "keyword",
+    "compound_statement",
+    "catch_clauses",
+    "finally_clause"
+   ]
+  },
+  "catch_clause": {
+   "typeName": "catch_clause",
+   "prefix": "catch",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "type",
+    "variable",
+    "right_paren",
+    "body"
+   ]
+  },
+  "finally_clause": {
+   "typeName": "finally_clause",
+   "prefix": "finally",
+   "fields": [
+    "keyword",
+    "body"
+   ]
+  },
+  "do_statement": {
+   "typeName": "do_statement",
+   "prefix": "do",
+   "fields": [
+    "keyword",
+    "body",
+    "while_keyword",
+    "left_paren",
+    "condition",
+    "right_paren",
+    "semicolon"
+   ]
+  },
+  "for_statement": {
+   "typeName": "for_statement",
+   "prefix": "for",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "initializer",
+    "first_semicolon",
+    "control",
+    "second_semicolon",
+    "end_of_loop",
+    "right_paren",
+    "body"
+   ]
+  },
+  "foreach_statement": {
+   "typeName": "foreach_statement",
+   "prefix": "foreach",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "collection",
+    "await_keyword",
+    "as",
+    "key",
+    "arrow",
+    "value",
+    "right_paren",
+    "body"
+   ]
+  },
+  "switch_statement": {
+   "typeName": "switch_statement",
+   "prefix": "switch",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "expression",
+    "right_paren",
+    "left_brace",
+    "sections",
+    "right_brace"
+   ]
+  },
+  "switch_section": {
+   "typeName": "switch_section",
+   "prefix": "switch_section",
+   "fields": [
+    "labels",
+    "statements",
+    "fallthrough"
+   ]
+  },
+  "switch_fallthrough": {
+   "typeName": "switch_fallthrough",
+   "prefix": "fallthrough",
+   "fields": [
+    "keyword",
+    "semicolon"
+   ]
+  },
+  "case_label": {
+   "typeName": "case_label",
+   "prefix": "case",
+   "fields": [
+    "keyword",
+    "expression",
+    "colon"
+   ]
+  },
+  "default_label": {
+   "typeName": "default_label",
+   "prefix": "default",
+   "fields": [
+    "keyword",
+    "colon"
+   ]
+  },
+  "match_statement": {
+   "typeName": "match_statement",
+   "prefix": "match_statement",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "expression",
+    "right_paren",
+    "left_brace",
+    "arms",
+    "right_brace"
+   ]
+  },
+  "match_statement_arm": {
+   "typeName": "match_statement_arm",
+   "prefix": "match_statement_arm",
+   "fields": [
+    "pattern",
+    "arrow",
+    "body"
+   ]
+  },
+  "return_statement": {
+   "typeName": "return_statement",
+   "prefix": "return",
+   "fields": [
+    "keyword",
+    "expression",
+    "semicolon"
+   ]
+  },
+  "yield_break_statement": {
+   "typeName": "yield_break_statement",
+   "prefix": "yield_break",
+   "fields": [
+    "keyword",
+    "break",
+    "semicolon"
+   ]
+  },
+  "throw_statement": {
+   "typeName": "throw_statement",
+   "prefix": "throw",
+   "fields": [
+    "keyword",
+    "expression",
+    "semicolon"
+   ]
+  },
+  "break_statement": {
+   "typeName": "break_statement",
+   "prefix": "break",
+   "fields": [
+    "keyword",
+    "semicolon"
+   ]
+  },
+  "continue_statement": {
+   "typeName": "continue_statement",
+   "prefix": "continue",
+   "fields": [
+    "keyword",
+    "semicolon"
+   ]
+  },
+  "echo_statement": {
+   "typeName": "echo_statement",
+   "prefix": "echo",
+   "fields": [
+    "keyword",
+    "expressions",
+    "semicolon"
+   ]
+  },
+  "concurrent_statement": {
+   "typeName": "concurrent_statement",
+   "prefix": "concurrent",
+   "fields": [
+    "keyword",
+    "statement"
+   ]
+  },
+  "simple_initializer": {
+   "typeName": "simple_initializer",
+   "prefix": "simple_initializer",
+   "fields": [
+    "equal",
+    "value"
+   ]
+  },
+  "anonymous_class": {
+   "typeName": "anonymous_class",
+   "prefix": "anonymous_class",
+   "fields": [
+    "class_keyword",
+    "left_paren",
+    "argument_list",
+    "right_paren",
+    "extends_keyword",
+    "extends_list",
+    "implements_keyword",
+    "implements_list",
+    "body"
+   ]
+  },
+  "anonymous_function": {
+   "typeName": "anonymous_function",
+   "prefix": "anonymous",
+   "fields": [
+    "attribute_spec",
+    "async_keyword",
+    "function_keyword",
+    "type_parameters",
+    "left_paren",
+    "parameters",
+    "right_paren",
+    "ctx_list",
+    "colon",
+    "readonly_return",
+    "type",
+    "use",
+    "body"
+   ]
+  },
+  "anonymous_function_use_clause": {
+   "typeName": "anonymous_function_use_clause",
+   "prefix": "anonymous_use",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "variables",
+    "right_paren"
+   ]
+  },
+  "variable_pattern": {
+   "typeName": "variable_pattern",
+   "prefix": "variable_pattern",
+   "fields": [
+    "variable"
+   ]
+  },
+  "constructor_pattern": {
+   "typeName": "constructor_pattern",
+   "prefix": "constructor_pattern",
+   "fields": [
+    "constructor",
+    "left_paren",
+    "members",
+    "right_paren"
+   ]
+  },
+  "refinement_pattern": {
+   "typeName": "refinement_pattern",
+   "prefix": "refinement_pattern",
+   "fields": [
+    "variable",
+    "colon",
+    "specifier"
+   ]
+  },
+  "lambda_expression": {
+   "typeName": "lambda_expression",
+   "prefix": "lambda",
+   "fields": [
+    "attribute_spec",
+    "async",
+    "signature",
+    "arrow",
+    "body"
+   ]
+  },
+  "lambda_signature": {
+   "typeName": "lambda_signature",
+   "prefix": "lambda",
+   "fields": [
+    "function_keyword",
+    "type_parameters",
+    "left_paren",
+    "parameters",
+    "right_paren",
+    "contexts",
+    "colon",
+    "readonly_return",
+    "type"
+   ]
+  },
+  "cast_expression": {
+   "typeName": "cast_expression",
+   "prefix": "cast",
+   "fields": [
+    "left_paren",
+    "type",
+    "right_paren",
+    "operand"
+   ]
+  },
+  "scope_resolution_expression": {
+   "typeName": "scope_resolution_expression",
+   "prefix": "scope_resolution",
+   "fields": [
+    "qualifier",
+    "operator",
+    "name"
+   ]
+  },
+  "member_selection_expression": {
+   "typeName": "member_selection_expression",
+   "prefix": "member",
+   "fields": [
+    "object",
+    "operator",
+    "name"
+   ]
+  },
+  "safe_member_selection_expression": {
+   "typeName": "safe_member_selection_expression",
+   "prefix": "safe_member",
+   "fields": [
+    "object",
+    "operator",
+    "name"
+   ]
+  },
+  "embedded_member_selection_expression": {
+   "typeName": "embedded_member_selection_expression",
+   "prefix": "embedded_member",
+   "fields": [
+    "object",
+    "operator",
+    "name"
+   ]
+  },
+  "yield_expression": {
+   "typeName": "yield_expression",
+   "prefix": "yield",
+   "fields": [
+    "keyword",
+    "operand"
+   ]
+  },
+  "prefix_unary_expression": {
+   "typeName": "prefix_unary_expression",
+   "prefix": "prefix_unary",
+   "fields": [
+    "operator",
+    "operand"
+   ]
+  },
+  "postfix_unary_expression": {
+   "typeName": "postfix_unary_expression",
+   "prefix": "postfix_unary",
+   "fields": [
+    "operand",
+    "operator"
+   ]
+  },
+  "binary_expression": {
+   "typeName": "binary_expression",
+   "prefix": "binary",
+   "fields": [
+    "left_operand",
+    "operator",
+    "right_operand"
+   ]
+  },
+  "is_expression": {
+   "typeName": "is_expression",
+   "prefix": "is",
+   "fields": [
+    "left_operand",
+    "operator",
+    "right_operand"
+   ]
+  },
+  "as_expression": {
+   "typeName": "as_expression",
+   "prefix": "as",
+   "fields": [
+    "left_operand",
+    "operator",
+    "right_operand"
+   ]
+  },
+  "nullable_as_expression": {
+   "typeName": "nullable_as_expression",
+   "prefix": "nullable_as",
+   "fields": [
+    "left_operand",
+    "operator",
+    "right_operand"
+   ]
+  },
+  "conditional_expression": {
+   "typeName": "conditional_expression",
+   "prefix": "conditional",
+   "fields": [
+    "test",
+    "question",
+    "consequence",
+    "colon",
+    "alternative"
+   ]
+  },
+  "eval_expression": {
+   "typeName": "eval_expression",
+   "prefix": "eval",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "argument",
+    "right_paren"
+   ]
+  },
+  "isset_expression": {
+   "typeName": "isset_expression",
+   "prefix": "isset",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "argument_list",
+    "right_paren"
+   ]
+  },
+  "nameof_expression": {
+   "typeName": "nameof_expression",
+   "prefix": "nameof",
+   "fields": [
+    "keyword",
+    "target"
+   ]
+  },
+  "function_call_expression": {
+   "typeName": "function_call_expression",
+   "prefix": "function_call",
+   "fields": [
+    "receiver",
+    "type_args",
+    "left_paren",
+    "argument_list",
+    "right_paren"
+   ]
+  },
+  "function_pointer_expression": {
+   "typeName": "function_pointer_expression",
+   "prefix": "function_pointer",
+   "fields": [
+    "receiver",
+    "type_args"
+   ]
+  },
+  "parenthesized_expression": {
+   "typeName": "parenthesized_expression",
+   "prefix": "parenthesized_expression",
+   "fields": [
+    "left_paren",
+    "expression",
+    "right_paren"
+   ]
+  },
+  "braced_expression": {
+   "typeName": "braced_expression",
+   "prefix": "braced_expression",
+   "fields": [
+    "left_brace",
+    "expression",
+    "right_brace"
+   ]
+  },
+  "et_splice_expression": {
+   "typeName": "et_splice_expression",
+   "prefix": "et_splice_expression",
+   "fields": [
+    "dollar",
+    "left_brace",
+    "expression",
+    "right_brace"
+   ]
+  },
+  "embedded_braced_expression": {
+   "typeName": "embedded_braced_expression",
+   "prefix": "embedded_braced_expression",
+   "fields": [
+    "left_brace",
+    "expression",
+    "right_brace"
+   ]
+  },
+  "list_expression": {
+   "typeName": "list_expression",
+   "prefix": "list",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "members",
+    "right_paren"
+   ]
+  },
+  "collection_literal_expression": {
+   "typeName": "collection_literal_expression",
+   "prefix": "collection_literal",
+   "fields": [
+    "name",
+    "left_brace",
+    "initializers",
+    "right_brace"
+   ]
+  },
+  "object_creation_expression": {
+   "typeName": "object_creation_expression",
+   "prefix": "object_creation",
+   "fields": [
+    "new_keyword",
+    "object"
+   ]
+  },
+  "constructor_call": {
+   "typeName": "constructor_call",
+   "prefix": "constructor_call",
+   "fields": [
+    "type",
+    "left_paren",
+    "argument_list",
+    "right_paren"
+   ]
+  },
+  "darray_intrinsic_expression": {
+   "typeName": "darray_intrinsic_expression",
+   "prefix": "darray_intrinsic",
+   "fields": [
+    "keyword",
+    "explicit_type",
+    "left_bracket",
+    "members",
+    "right_bracket"
+   ]
+  },
+  "dictionary_intrinsic_expression": {
+   "typeName": "dictionary_intrinsic_expression",
+   "prefix": "dictionary_intrinsic",
+   "fields": [
+    "keyword",
+    "explicit_type",
+    "left_bracket",
+    "members",
+    "right_bracket"
+   ]
+  },
+  "keyset_intrinsic_expression": {
+   "typeName": "keyset_intrinsic_expression",
+   "prefix": "keyset_intrinsic",
+   "fields": [
+    "keyword",
+    "explicit_type",
+    "left_bracket",
+    "members",
+    "right_bracket"
+   ]
+  },
+  "varray_intrinsic_expression": {
+   "typeName": "varray_intrinsic_expression",
+   "prefix": "varray_intrinsic",
+   "fields": [
+    "keyword",
+    "explicit_type",
+    "left_bracket",
+    "members",
+    "right_bracket"
+   ]
+  },
+  "vector_intrinsic_expression": {
+   "typeName": "vector_intrinsic_expression",
+   "prefix": "vector_intrinsic",
+   "fields": [
+    "keyword",
+    "explicit_type",
+    "left_bracket",
+    "members",
+    "right_bracket"
+   ]
+  },
+  "element_initializer": {
+   "typeName": "element_initializer",
+   "prefix": "element",
+   "fields": [
+    "key",
+    "arrow",
+    "value"
+   ]
+  },
+  "subscript_expression": {
+   "typeName": "subscript_expression",
+   "prefix": "subscript",
+   "fields": [
+    "receiver",
+    "left_bracket",
+    "index",
+    "right_bracket"
+   ]
+  },
+  "embedded_subscript_expression": {
+   "typeName": "embedded_subscript_expression",
+   "prefix": "embedded_subscript",
+   "fields": [
+    "receiver",
+    "left_bracket",
+    "index",
+    "right_bracket"
+   ]
+  },
+  "awaitable_creation_expression": {
+   "typeName": "awaitable_creation_expression",
+   "prefix": "awaitable",
+   "fields": [
+    "attribute_spec",
+    "async",
+    "compound_statement"
+   ]
+  },
+  "xhp_children_declaration": {
+   "typeName": "xhp_children_declaration",
+   "prefix": "xhp_children",
+   "fields": [
+    "keyword",
+    "expression",
+    "semicolon"
+   ]
+  },
+  "xhp_children_parenthesized_list": {
+   "typeName": "xhp_children_parenthesized_list",
+   "prefix": "xhp_children_list",
+   "fields": [
+    "left_paren",
+    "xhp_children",
+    "right_paren"
+   ]
+  },
+  "xhp_category_declaration": {
+   "typeName": "xhp_category_declaration",
+   "prefix": "xhp_category",
+   "fields": [
+    "keyword",
+    "categories",
+    "semicolon"
+   ]
+  },
+  "xhp_enum_type": {
+   "typeName": "xhp_enum_type",
+   "prefix": "xhp_enum",
+   "fields": [
+    "like",
+    "keyword",
+    "left_brace",
+    "values",
+    "right_brace"
+   ]
+  },
+  "xhp_lateinit": {
+   "typeName": "xhp_lateinit",
+   "prefix": "xhp_lateinit",
+   "fields": [
+    "at",
+    "keyword"
+   ]
+  },
+  "xhp_required": {
+   "typeName": "xhp_required",
+   "prefix": "xhp_required",
+   "fields": [
+    "at",
+    "keyword"
+   ]
+  },
+  "xhp_class_attribute_declaration": {
+   "typeName": "xhp_class_attribute_declaration",
+   "prefix": "xhp_attribute",
+   "fields": [
+    "keyword",
+    "attributes",
+    "semicolon"
+   ]
+  },
+  "xhp_class_attribute": {
+   "typeName": "xhp_class_attribute",
+   "prefix": "xhp_attribute_decl",
+   "fields": [
+    "type",
+    "name",
+    "initializer",
+    "required"
+   ]
+  },
+  "xhp_simple_class_attribute": {
+   "typeName": "xhp_simple_class_attribute",
+   "prefix": "xhp_simple_class_attribute",
+   "fields": [
+    "type"
+   ]
+  },
+  "xhp_simple_attribute": {
+   "typeName": "xhp_simple_attribute",
+   "prefix": "xhp_simple_attribute",
+   "fields": [
+    "name",
+    "equal",
+    "expression"
+   ]
+  },
+  "xhp_spread_attribute": {
+   "typeName": "xhp_spread_attribute",
+   "prefix": "xhp_spread_attribute",
+   "fields": [
+    "left_brace",
+    "spread_operator",
+    "expression",
+    "right_brace"
+   ]
+  },
+  "xhp_open": {
+   "typeName": "xhp_open",
+   "prefix": "xhp_open",
+   "fields": [
+    "left_angle",
+    "name",
+    "attributes",
+    "right_angle"
+   ]
+  },
+  "xhp_expression": {
+   "typeName": "xhp_expression",
+   "prefix": "xhp",
+   "fields": [
+    "open",
+    "body",
+    "close"
+   ]
+  },
+  "xhp_close": {
+   "typeName": "xhp_close",
+   "prefix": "xhp_close",
+   "fields": [
+    "left_angle",
+    "name",
+    "right_angle"
+   ]
+  },
+  "type_constant": {
+   "typeName": "type_constant",
+   "prefix": "type_constant",
+   "fields": [
+    "left_type",
+    "separator",
+    "right_type"
+   ]
+  },
+  "vector_type_specifier": {
+   "typeName": "vector_type_specifier",
+   "prefix": "vector_type",
+   "fields": [
+    "keyword",
+    "left_angle",
+    "type",
+    "trailing_comma",
+    "right_angle"
+   ]
+  },
+  "keyset_type_specifier": {
+   "typeName": "keyset_type_specifier",
+   "prefix": "keyset_type",
+   "fields": [
+    "keyword",
+    "left_angle",
+    "type",
+    "trailing_comma",
+    "right_angle"
+   ]
+  },
+  "tuple_type_explicit_specifier": {
+   "typeName": "tuple_type_explicit_specifier",
+   "prefix": "tuple_type",
+   "fields": [
+    "keyword",
+    "left_angle",
+    "types",
+    "right_angle"
+   ]
+  },
+  "varray_type_specifier": {
+   "typeName": "varray_type_specifier",
+   "prefix": "varray",
+   "fields": [
+    "keyword",
+    "left_angle",
+    "type",
+    "trailing_comma",
+    "right_angle"
+   ]
+  },
+  "function_ctx_type_specifier": {
+   "typeName": "function_ctx_type_specifier",
+   "prefix": "function_ctx_type",
+   "fields": [
+    "keyword",
+    "variable"
+   ]
+  },
+  "type_parameter": {
+   "typeName": "type_parameter",
+   "prefix": "type",
+   "fields": [
+    "attribute_spec",
+    "reified",
+    "variance",
+    "name",
+    "constraints"
+   ]
+  },
+  "type_constraint": {
+   "typeName": "type_constraint",
+   "prefix": "constraint",
+   "fields": [
+    "keyword",
+    "type"
+   ]
+  },
+  "context_constraint": {
+   "typeName": "context_constraint",
+   "prefix": "ctx_constraint",
+   "fields": [
+    "keyword",
+    "ctx_list"
+   ]
+  },
+  "darray_type_specifier": {
+   "typeName": "darray_type_specifier",
+   "prefix": "darray",
+   "fields": [
+    "keyword",
+    "left_angle",
+    "key",
+    "comma",
+    "value",
+    "trailing_comma",
+    "right_angle"
+   ]
+  },
+  "dictionary_type_specifier": {
+   "typeName": "dictionary_type_specifier",
+   "prefix": "dictionary_type",
+   "fields": [
+    "keyword",
+    "left_angle",
+    "members",
+    "right_angle"
+   ]
+  },
+  "closure_type_specifier": {
+   "typeName": "closure_type_specifier",
+   "prefix": "closure",
+   "fields": [
+    "outer_left_paren",
+    "readonly_keyword",
+    "function_keyword",
+    "type_parameters",
+    "inner_left_paren",
+    "parameter_list",
+    "inner_right_paren",
+    "contexts",
+    "colon",
+    "readonly_return",
+    "return_type",
+    "outer_right_paren"
+   ]
+  },
+  "closure_parameter_type_specifier": {
+   "typeName": "closure_parameter_type_specifier",
+   "prefix": "closure_parameter",
+   "fields": [
+    "optional",
+    "call_convention",
+    "named",
+    "readonly",
+    "pre_ellipsis",
+    "type",
+    "name",
+    "ellipsis"
+   ]
+  },
+  "tuple_or_union_or_intersection_element_type_specifier": {
+   "typeName": "tuple_or_union_or_intersection_element_type_specifier",
+   "prefix": "tuple_or_union_or_intersection_element",
+   "fields": [
+    "optional",
+    "pre_ellipsis",
+    "type",
+    "ellipsis"
+   ]
+  },
+  "type_refinement": {
+   "typeName": "type_refinement",
+   "prefix": "type_refinement",
+   "fields": [
+    "type",
+    "keyword",
+    "left_brace",
+    "members",
+    "right_brace"
+   ]
+  },
+  "type_in_refinement": {
+   "typeName": "type_in_refinement",
+   "prefix": "type_in_refinement",
+   "fields": [
+    "keyword",
+    "name",
+    "type_parameters",
+    "constraints",
+    "equal",
+    "type"
+   ]
+  },
+  "ctx_in_refinement": {
+   "typeName": "ctx_in_refinement",
+   "prefix": "ctx_in_refinement",
+   "fields": [
+    "keyword",
+    "name",
+    "type_parameters",
+    "constraints",
+    "equal",
+    "ctx_list"
+   ]
+  },
+  "classname_type_specifier": {
+   "typeName": "classname_type_specifier",
+   "prefix": "classname",
+   "fields": [
+    "keyword",
+    "left_angle",
+    "type",
+    "trailing_comma",
+    "right_angle"
+   ]
+  },
+  "class_ptr_type_specifier": {
+   "typeName": "class_ptr_type_specifier",
+   "prefix": "class_ptr",
+   "fields": [
+    "keyword",
+    "left_angle",
+    "type",
+    "trailing_comma",
+    "right_angle"
+   ]
+  },
+  "field_specifier": {
+   "typeName": "field_specifier",
+   "prefix": "field",
+   "fields": [
+    "question",
+    "name",
+    "arrow",
+    "type"
+   ]
+  },
+  "absent_field_specifier": {
+   "typeName": "absent_field_specifier",
+   "prefix": "absent_field",
+   "fields": [
+    "keyword",
+    "name"
+   ]
+  },
+  "field_initializer": {
+   "typeName": "field_initializer",
+   "prefix": "field_initializer",
+   "fields": [
+    "name",
+    "arrow",
+    "value"
+   ]
+  },
+  "shape_type_specifier": {
+   "typeName": "shape_type_specifier",
+   "prefix": "shape_type",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "fields",
+    "ellipsis_type",
+    "ellipsis",
+    "right_paren"
+   ]
+  },
+  "shape_splat_specifier": {
+   "typeName": "shape_splat_specifier",
+   "prefix": "shape_splat",
+   "fields": [
+    "ellipsis",
+    "type"
+   ]
+  },
+  "shape_splat_expression": {
+   "typeName": "shape_splat_expression",
+   "prefix": "shape_splat",
+   "fields": [
+    "ellipsis",
+    "expression"
+   ]
+  },
+  "shape_expression": {
+   "typeName": "shape_expression",
+   "prefix": "shape_expression",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "fields",
+    "ellipsis",
+    "right_paren"
+   ]
+  },
+  "tuple_expression": {
+   "typeName": "tuple_expression",
+   "prefix": "tuple_expression",
+   "fields": [
+    "keyword",
+    "left_paren",
+    "items",
+    "ellipsis",
+    "right_paren"
+   ]
+  },
+  "generic_type_specifier": {
+   "typeName": "generic_type_specifier",
+   "prefix": "generic",
+   "fields": [
+    "class_type",
+    "argument_list"
+   ]
+  },
+  "nullable_type_specifier": {
+   "typeName": "nullable_type_specifier",
+   "prefix": "nullable",
+   "fields": [
+    "question",
+    "type"
+   ]
+  },
+  "like_type_specifier": {
+   "typeName": "like_type_specifier",
+   "prefix": "like",
+   "fields": [
+    "tilde",
+    "type"
+   ]
+  },
+  "attributized_specifier": {
+   "typeName": "attributized_specifier",
+   "prefix": "attributized_specifier",
+   "fields": [
+    "attribute_spec",
+    "type"
+   ]
+  },
+  "reified_type_argument": {
+   "typeName": "reified_type_argument",
+   "prefix": "reified_type_argument",
+   "fields": [
+    "reified",
+    "type"
+   ]
+  },
+  "type_arguments": {
+   "typeName": "type_arguments",
+   "prefix": "type_arguments",
+   "fields": [
+    "left_angle",
+    "types",
+    "right_angle"
+   ]
+  },
+  "type_parameters": {
+   "typeName": "type_parameters",
+   "prefix": "type_parameters",
+   "fields": [
+    "left_angle",
+    "parameters",
+    "right_angle"
+   ]
+  },
+  "tuple_type_specifier": {
+   "typeName": "tuple_type_specifier",
+   "prefix": "tuple",
+   "fields": [
+    "left_paren",
+    "types",
+    "right_paren"
+   ]
+  },
+  "union_type_specifier": {
+   "typeName": "union_type_specifier",
+   "prefix": "union",
+   "fields": [
+    "left_paren",
+    "types",
+    "right_paren"
+   ]
+  },
+  "intersection_type_specifier": {
+   "typeName": "intersection_type_specifier",
+   "prefix": "intersection",
+   "fields": [
+    "left_paren",
+    "types",
+    "right_paren"
+   ]
+  },
+  "error": {
+   "typeName": "error",
+   "prefix": "error",
+   "fields": [
+    "error"
+   ]
+  },
+  "list_item": {
+   "typeName": "list_item",
+   "prefix": "list",
+   "fields": [
+    "item",
+    "separator"
+   ]
+  },
+  "enum_class_label": {
+   "typeName": "enum_class_label_expression",
+   "prefix": "enum_class_label",
+   "fields": [
+    "qualifier",
+    "hash",
+    "expression"
+   ]
+  },
+  "module_declaration": {
+   "typeName": "module_declaration",
+   "prefix": "module_declaration",
+   "fields": [
+    "attribute_spec",
+    "new_keyword",
+    "module_keyword",
+    "name",
+    "left_brace",
+    "right_brace"
+   ]
+  },
+  "module_membership_declaration": {
+   "typeName": "module_membership_declaration",
+   "prefix": "module_membership_declaration",
+   "fields": [
+    "module_keyword",
+    "name",
+    "semicolon"
+   ]
+  },
+  "package_expression": {
+   "typeName": "package_expression",
+   "prefix": "package_expression",
+   "fields": [
+    "keyword",
+    "name"
+   ]
+  }
+ }
+}
