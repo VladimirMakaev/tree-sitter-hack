@@ -23,6 +23,7 @@ export const TOKENS_NOT_PRODUCED = {
 export const DIFFERENCES = [
   ['`end_of_file`', "hh ends every script with a zero-width `end_of_file` node, which holds nothing. tree-sitter-hack leaves it out: a zero-width last child would make every ast-grep pattern that is a whole statement or declaration two nodes (ast-grep's `MultipleNode` error). The script still ends at the end of the file."],
   ['`list_item`', 'Flattened into `list`. A non-empty list is one `list` node with the list\'s field, as in hh; its items and separators are children of the `list` node, without a field. (The list is kept because ast-grep\'s `field:` checks only the first child with a field.)'],
+  ['`hashbang`', 'hh\'s `#!` token also spans the blank lines before it; tree-sitter-hack\'s starts at `#!`, the blank lines being whitespace (so that a file can start with a blank line and a heredoc). The script then starts at `#!` too.'],
   ['`script`', 'Starts at the first comment of the file, where tree-sitter\'s root node starts; hh starts it at the first token.'],
   ['`context_const_declaration`', 'hh accepts an attribute before a context constant but drops it from its tree (as skipped tokens); tree-sitter-hack keeps it as an `old_attribute_specification` child without a field.'],
   ['comments', 'Comments are extras named after hh\'s trivia kinds (`single_line_comment`, `delimited_comment`, `fix_me`, `ignore_error`, `ignore`, `fall_through`); whitespace is not a node.'],

@@ -562,20 +562,6 @@ bool tree_sitter_hack_external_scanner_scan(void *payload, TSLexer *lexer, const
     return scan_string_text(scanner, lexer, &copy, false, false, false);
   }
 
-  if (valid_symbols[HASHBANG] && (lexer->lookahead == '#' || lexer->lookahead == ' ' || lexer->lookahead == '\t' ||
-                                  is_newline(lexer->lookahead))) {
-    // Hack's #! token starts at the start of the file and spans the blank
-    // lines before it.
-    while (lexer->lookahead == ' ' || lexer->lookahead == '\t' || is_newline(lexer->lookahead)) advance(lexer);
-    if (lexer->lookahead != '#') return false;
-    advance(lexer);
-    if (lexer->lookahead != '!') return false;
-    while (!lexer->eof(lexer) && !is_newline(lexer->lookahead)) advance(lexer);
-    lexer->mark_end(lexer);
-    lexer->result_symbol = HASHBANG;
-    return true;
-  }
-
   if (valid_symbols[XHP_BODY] || valid_symbols[XHP_COMMENT]) {
     skip_whitespace(lexer);
     int32_t c = lexer->lookahead;
@@ -614,6 +600,18 @@ bool tree_sitter_hack_external_scanner_scan(void *payload, TSLexer *lexer, const
   }
 
   skip_whitespace(lexer);
+
+  if (valid_symbols[HASHBANG] && lexer->lookahead == '#') {
+    // Hack's #! token also spans the blank lines before it; here the blank
+    // lines are whitespace, so that a file can start with a blank line and a
+    // heredoc (README.md: Differences).
+    advance(lexer);
+    if (lexer->lookahead != '!') return false;
+    while (!lexer->eof(lexer) && !is_newline(lexer->lookahead)) advance(lexer);
+    lexer->mark_end(lexer);
+    lexer->result_symbol = HASHBANG;
+    return true;
+  }
 
   // The `as` of a foreach wherever the collection can end there.
   if (valid_symbols[FOREACH_AS] && lexer->lookahead == 'a') {
