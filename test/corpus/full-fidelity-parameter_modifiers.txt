@@ -1,0 +1,165 @@
+========================================================================
+parameter_modifiers/parameter_modifiers_double.php
+:error
+========================================================================
+<?hh
+// Duplicate parameter modifiers are invalid.
+
+function f1(readonly readonly int $x): void {}
+function f2((function(optional optional int $x): void) $f): void {}
+function f3(named named int $x): void {}
+function f3(readonly readonly int $x): void {}
+---
+
+
+========================================================================
+parameter_modifiers/parameter_modifiers_inout_inout.php
+:error
+========================================================================
+<?hh
+// Repeating the inout modifier is invalid.
+
+interface I1 {
+  public function ioio(inout inout int $x): void;
+}
+---
+
+
+========================================================================
+parameter_modifiers/parameter_modifiers_named_inout.php
+:error
+========================================================================
+<?hh
+// Named and inout modifiers are incompatible in either order.
+<<file:__EnableUnstableFeatures('named_parameters')>>
+
+function f1(named inout bool $x): void {}
+function f2(inout named bool $y): void {}
+---
+
+
+========================================================================
+parameter_modifiers/parameter_modifiers_optional.php
+========================================================================
+<?hh
+
+class C1 {
+  // Optional isn't allowed here anyway, Instead, a default argument should be used
+  public function ioio(optional readonly int $x): void {
+    echo $x;
+  }
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (classish_declaration
+    name: (name)
+    body: (classish_body
+      (single_line_comment)
+      elements: (methodish_declaration
+        function_decl_header: (function_declaration_header
+          name: (name)
+          parameter_list: (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable))
+          type: (simple_type_specifier))
+        function_body: (compound_statement
+          statements: (echo_statement
+            expressions: (variable
+              expression: (variable)))))))
+  declarations: (end_of_file))
+
+========================================================================
+parameter_modifiers/parameter_modifiers_optional_inout.php
+:error
+========================================================================
+<?hh
+// Optional and inout modifiers are incompatible in either order.
+
+function f1(optional inout bool $x): void {}
+function f2(inout optional bool $y): void {}
+---
+
+
+========================================================================
+parameter_modifiers/parameter_modifiers_optional_named.php
+:error
+========================================================================
+<?hh
+
+<<file:__EnableUnstableFeatures('named_parameters')>>
+
+type OptionalNamed = (function(optional named int $value): void);
+type NamedOptional = (function(named optional int $value): void);
+// Optional must precede named.
+---
+
+
+========================================================================
+parameter_modifiers/parameter_modifiers_optional_optional.php
+:error
+========================================================================
+<?hh
+// Repeating the optional modifier is invalid.
+
+function f1((function(optional optional bool): void) $_): void {}
+---
+
+
+========================================================================
+parameter_modifiers/parameter_modifiers_optional_readonly.php
+:error
+========================================================================
+<?hh
+// Optional must precede readonly.
+
+function f1((function(optional readonly bool): void) $_): void {}
+function f2((function(readonly optional bool): void) $_): void {}
+---
+
+
+========================================================================
+parameter_modifiers/parameter_modifiers_promoted.php
+:error
+========================================================================
+<?hh
+
+class C1 {
+  public function __construct(public public int $x) {}
+}
+
+class C2 {
+  public function __construct(public private int $x) {}
+}
+---
+
+
+========================================================================
+parameter_modifiers/parameter_modifiers_readonly_inout.php
+:error
+========================================================================
+<?hh
+// Readonly and inout modifiers are incompatible in either order.
+
+interface I1 {
+  public function ri1(inout readonly int $x): void;
+  public function ri2(readonly inout int $x): void;
+}
+---
+
+
+========================================================================
+parameter_modifiers/parameter_modifiers_readonly_readonly.php
+:error
+========================================================================
+<?hh
+// Repeating the readonly modifier is invalid.
+
+interface I1 {
+  public function roro(readonly readonly int $x): void;
+}
+---
+

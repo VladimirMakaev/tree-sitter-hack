@@ -1,0 +1,62 @@
+========================================================================
+modes/test_empty_mode.php
+========================================================================
+<?hh
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (end_of_file))
+
+========================================================================
+modes/test_incorrect_mode_1.php
+========================================================================
+<?hh // stric strict
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  (single_line_comment)
+  declarations: (end_of_file))
+
+========================================================================
+modes/test_incorrect_mode_2.php
+========================================================================
+<?hh //blah
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  (single_line_comment)
+  declarations: (end_of_file))
+
+========================================================================
+modes/test_multi_line_comment.php
+========================================================================
+<?hh /* stric strict */
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  (delimited_comment)
+  declarations: (end_of_file))
+
+========================================================================
+modes/test_strict_mode.php
+========================================================================
+<?hh
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (end_of_file))

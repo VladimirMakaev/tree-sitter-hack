@@ -1,0 +1,131 @@
+========================================================================
+function_default_args/array_non_static.php
+:error
+========================================================================
+<?hh
+
+function get(): int {
+  return 1;
+}
+
+function f(array<int> $vec = vec[get(), 2]): void{}
+---
+
+
+========================================================================
+function_default_args/await_expression.php
+:error
+========================================================================
+<?hh
+
+function f(bool $v = await genx()): void{}
+---
+
+
+========================================================================
+function_default_args/call_in_static_vec.php
+:error
+========================================================================
+<?hh
+
+class C {
+  public static function f() {
+    return "lol";
+  }
+}
+
+function f1($x = vec[C::f()]): void{}
+---
+
+
+========================================================================
+function_default_args/call_in_static_vec_like_array.php
+:error
+========================================================================
+<?hh
+
+class C {
+  public static function f() {
+    return "lol";
+  }
+}
+
+function f($x = vec[C::f()]): void{}
+---
+
+
+========================================================================
+function_default_args/func_arg.php
+:error
+========================================================================
+<?hh
+// Copyright 2004-present Facebook. All Rights Reserved.
+
+class A {
+
+  public static function get_int():int {return 5;}
+  public function take_int(int $a = A::get_int()): void{}
+
+}
+---
+
+
+========================================================================
+function_default_args/list_expression.php
+:error
+========================================================================
+<?hh
+// Copyright 2004-present Facebook. All Rights Reserved.
+
+class A {
+  const string S = "hello";
+  public string $s = "${A::S}";
+  const string S1 = "${A::S}";
+
+  public function foo(string $p = "${A::S}"): void{}
+}
+---
+
+
+========================================================================
+function_default_args/list_non_static.php
+:error
+========================================================================
+<?hh
+
+function get(): int {
+  return 1;
+}
+
+function f((int, int, int) $list_tuple = list(get(), 3, 4)): void{}
+---
+
+
+========================================================================
+function_default_args/tuple_as_constant.php
+:error
+========================================================================
+<?hh
+// Copyright 2004-present Facebook. All Rights Reserved.
+
+function get_int(): int {
+  return 0;
+}
+
+function f((int, int)$mt = tuple(get_int(), get_int())): void{}
+
+class A {
+  public function f((int, int)$mt = tuple(get_int(), get_int())): void{}
+}
+---
+
+
+========================================================================
+function_default_args/yield_expression.php
+:error
+========================================================================
+<?hh
+
+function f(int $v = yield genx()): void{}
+---
+

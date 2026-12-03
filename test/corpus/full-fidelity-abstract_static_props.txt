@@ -1,0 +1,48 @@
+========================================================================
+abstract_static_props/abstract_const_init.php
+:error
+========================================================================
+<?hh
+// Copyright 2004-present Facebook. All Rights Reserved.
+
+abstract class A {
+  <<__Const>> abstract static public int $a = 5;
+  abstract const int C = 5;
+}
+class B {
+  <<__Const>> static public int $b;
+  const int C;
+}
+---
+
+
+========================================================================
+abstract_static_props/abstract_private_prop.php
+:error
+========================================================================
+<?hh
+// Copyright 2004-present Facebook. All Rights Reserved.
+
+abstract class A {
+  private abstract static int $p;
+  protected abstract static int $l;
+  public abstract static int $m;
+}
+---
+
+
+========================================================================
+abstract_static_props/abstract_static_prop.php
+:error
+========================================================================
+<?hh
+// Copyright 2004-present Facebook. All Rights Reserved.
+
+class A {
+  abstract public static int $p;
+  abstract public int $l;
+  <<__Const>> abstract public static int $m;
+  <<__Const>> abstract public int $n;
+}
+---
+

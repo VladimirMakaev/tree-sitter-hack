@@ -1,0 +1,176 @@
+========================================================================
+case_types/case_type_error_bounds.php
+:error
+========================================================================
+<?hh
+
+case type CT as = int;
+
+case type CT2 as nonnull, = string;
+---
+
+
+========================================================================
+case_types/case_type_error_variants.php
+:error
+========================================================================
+<?hh
+
+case type CT = |;
+
+case type CT2 = ;
+
+case type CT3 = string |;
+
+// Recover from forgetting to put a semicolon
+case type CT4 = int | string
+
+case type CT5 = int;
+
+case type CT6 = string |
+
+case type CT7 = int;
+---
+
+
+========================================================================
+case_types/case_type_errors_inside_module.php
+:error
+========================================================================
+<?hh
+<<file:__EnableUnstableFeatures('case_types')>>
+
+module some.mod;
+
+case type CT = C::T;
+
+internal case type CT2 = int;
+
+public case type CT3 = int | C::T;
+---
+
+
+========================================================================
+case_types/case_type_errors_outside_module.php
+:error
+========================================================================
+<?hh
+<<file:__EnableUnstableFeatures('case_types')>>
+
+case type CT = C::T;
+
+internal case type CT2 = int;
+
+public case type CT3 = int | C::T;
+---
+
+
+========================================================================
+case_types/case_type_where_clause.php
+:error
+========================================================================
+<?hh
+
+interface MyInt {}
+interface MyString {}
+interface MyOther {}
+
+case type CTSingleVariant<T> = int where T super MyInt;
+
+case type CTwoVariants<T> = int where T super MyInt | string where T super MyString;
+
+case type CTwoVariantsOneWithoutWhere<T> = int where T super MyInt | string;
+
+case type CMultipleConstraints<Tu, Tv> =
+  | int where Tu super MyInt, Tv as MyOther
+  | string where Tu super MyString;
+
+function foo(string $b): CMultipleConstraints<MyString, nothing> {
+  return $b;
+}
+---
+
+
+========================================================================
+case_types/case_types_basic.php
+========================================================================
+<?hh
+
+case type CT1 = vec<int>;
+
+case type CT2 as arraykey, num = int;
+
+case type CT3 as nonnull = string | int | bool;
+
+case type CT4 = | string | int | bool;
+
+<<SomeAttr, OtherAttr>>
+case type CT5<+Tout, -Tin, T> = null;
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (case_type_declaration
+    name: (name)
+    variants: (case_type_variant
+      type: (vector_type_specifier
+        type: (simple_type_specifier))))
+  declarations: (case_type_declaration
+    name: (name)
+    bounds: (simple_type_specifier)
+    bounds: (simple_type_specifier)
+    variants: (case_type_variant
+      type: (simple_type_specifier)))
+  declarations: (case_type_declaration
+    name: (name)
+    bounds: (simple_type_specifier
+      specifier: (name))
+    variants: (case_type_variant
+      type: (simple_type_specifier))
+    variants: (case_type_variant
+      type: (simple_type_specifier))
+    variants: (case_type_variant
+      type: (simple_type_specifier)))
+  declarations: (case_type_declaration
+    name: (name)
+    variants: (case_type_variant
+      type: (simple_type_specifier))
+    variants: (case_type_variant
+      type: (simple_type_specifier))
+    variants: (case_type_variant
+      type: (simple_type_specifier)))
+  declarations: (case_type_declaration
+    attribute_spec: (old_attribute_specification
+      attributes: (constructor_call
+        type: (name))
+      attributes: (constructor_call
+        type: (name)))
+    name: (name)
+    generic_parameter: (type_parameters
+      parameters: (type_parameter
+        name: (name))
+      parameters: (type_parameter
+        name: (name))
+      parameters: (type_parameter
+        name: (name)))
+    variants: (case_type_variant
+      type: (simple_type_specifier)))
+  declarations: (end_of_file))
+
+========================================================================
+case_types/case_types_modules.php
+:error
+========================================================================
+<?hh
+
+module some.mod;
+
+public case type CT1 = int;
+
+internal case type CT2 = string;
+
+module case type Err = bool;
+---
+

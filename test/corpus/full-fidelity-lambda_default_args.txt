@@ -1,0 +1,193 @@
+========================================================================
+lambda_default_args/array_non_static.php
+:error
+========================================================================
+<?hh
+
+function get(): int {
+  return 1;
+}
+
+function test(): void {
+  $_ = (array<int> $vec = vec[get(), 2]): void ==> {};
+}
+---
+
+
+========================================================================
+lambda_default_args/await_expression.php
+:error
+========================================================================
+<?hh
+
+function test(): void {
+  $_ = (bool $v = await genx()): void ==> {};
+}
+---
+
+
+========================================================================
+lambda_default_args/call_in_static_vec.php
+:error
+========================================================================
+<?hh
+
+class C {
+  public static function f() {
+    return "lol";
+  }
+}
+
+function test(): void {
+  $_ = ($x = vec[C::f()]): void ==> {};
+}
+---
+
+
+========================================================================
+lambda_default_args/call_in_static_vec_like_array.php
+:error
+========================================================================
+<?hh
+
+class C {
+  public static function f() {
+    return "lol";
+  }
+}
+
+function test(): void {
+  $_ = ($x = vec[C::f()]): void ==> {};
+}
+---
+
+
+========================================================================
+lambda_default_args/default_borrowed_variable.php
+:error
+========================================================================
+<?hh
+
+function test(): void {
+  $_ = (int $x = 4, int $y = $x): void ==> {};
+}
+---
+
+
+========================================================================
+lambda_default_args/default_local_variable.php
+:error
+========================================================================
+<?hh
+
+function test(): void {
+  $y = 4;
+  $_ = (int $x = $y): void ==> {};
+}
+---
+
+
+========================================================================
+lambda_default_args/func_arg.php
+:error
+========================================================================
+<?hh
+// Copyright 2004-present Facebook. All Rights Reserved.
+
+class A {
+
+  public static function get_int():int {return 5;}
+  public function test(): void {
+    $_ = (int $a = A::get_int()): void ==> {};
+  }
+
+}
+---
+
+
+========================================================================
+lambda_default_args/list_expression.php
+:error
+========================================================================
+<?hh
+// Copyright 2004-present Facebook. All Rights Reserved.
+
+class A {
+  const string S = "hello";
+  public string $s = "${A::S}";
+  const string S1 = "${A::S}";
+
+  public function test(): void {
+    $_ = (string $p = "${A::S}"): void ==> {};
+  }
+}
+---
+
+
+========================================================================
+lambda_default_args/list_non_static.php
+:error
+========================================================================
+<?hh
+
+function get(): int {
+  return 1;
+}
+
+function test(): void {
+  $_ = ((int, int, int) $list_tuple = list(get(), 3, 4)): void ==> {};
+}
+---
+
+
+========================================================================
+lambda_default_args/static_const.php
+:error
+========================================================================
+<?hh
+
+abstract class Foo {
+  const int BAR = 1;
+
+  public function test(): void {
+    $_ = (int $x = static::BAR): void ==> {};
+    $_ = function(string $y = static::class): void {};
+  }
+}
+---
+
+
+========================================================================
+lambda_default_args/tuple_as_constant.php
+:error
+========================================================================
+<?hh
+// Copyright 2004-present Facebook. All Rights Reserved.
+
+function get_int(): int {
+  return 0;
+}
+
+function test(): void {
+  $_ = ((int, int) $mt = tuple(get_int(), get_int())): void ==> {};
+}
+
+class A {
+  public function test(): void {
+    $_ = ((int, int) $mt = tuple(get_int(), get_int())): void ==> {};
+  }
+}
+---
+
+
+========================================================================
+lambda_default_args/yield_expression.php
+:error
+========================================================================
+<?hh
+
+function test(): void {
+  $_ = (int $v = yield genx()): void ==> {};
+}
+---
+

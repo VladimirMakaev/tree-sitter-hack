@@ -1,0 +1,280 @@
+========================================================================
+modules/internal_keyword1.php
+========================================================================
+<?hh
+module foo;
+internal abstract class Foo {
+  internal function foo(): void {}
+  internal abstract function bar(): void {}
+  abstract internal function bar2(): void {}
+  internal async function as(): Awaitable<void> {}
+}
+
+internal function foo(): void {}
+
+internal trait TFoo {}
+
+internal interface IFoo {}
+
+<<SomeAttribute>>
+internal class ClassWithAttribute {
+
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (module_membership_declaration
+    name: (module_name
+      parts: (name)))
+  declarations: (classish_declaration
+    name: (name)
+    body: (classish_body
+      elements: (methodish_declaration
+        function_decl_header: (function_declaration_header
+          name: (name)
+          type: (simple_type_specifier))
+        function_body: (compound_statement))
+      elements: (methodish_declaration
+        function_decl_header: (function_declaration_header
+          name: (name)
+          type: (simple_type_specifier))
+        function_body: (compound_statement))
+      elements: (methodish_declaration
+        function_decl_header: (function_declaration_header
+          name: (name)
+          type: (simple_type_specifier))
+        function_body: (compound_statement))
+      elements: (methodish_declaration
+        function_decl_header: (function_declaration_header
+          name: (name)
+          type: (generic_type_specifier
+            class_type: (name)
+            argument_list: (type_arguments
+              types: (simple_type_specifier))))
+        function_body: (compound_statement))))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      type: (simple_type_specifier))
+    body: (compound_statement))
+  declarations: (classish_declaration
+    name: (name)
+    body: (classish_body))
+  declarations: (classish_declaration
+    name: (name)
+    body: (classish_body))
+  declarations: (classish_declaration
+    attribute: (old_attribute_specification
+      attributes: (constructor_call
+        type: (name)))
+    name: (name)
+    body: (classish_body))
+  declarations: (end_of_file))
+
+========================================================================
+modules/module_decl_bad1.php
+:error
+========================================================================
+<?hh
+
+new module {}
+---
+
+
+========================================================================
+modules/module_decl_bad2.php
+:error
+========================================================================
+<?hh
+
+new module Foobar [}
+---
+
+
+========================================================================
+modules/module_decl_bad3.php
+:error
+========================================================================
+<?hh
+
+new module Bing {>
+---
+
+
+========================================================================
+modules/module_decl_bad4.php
+:error
+========================================================================
+<?hh
+
+
+new module Baz {
+---
+
+
+========================================================================
+modules/module_decl_bad5.php
+:error
+========================================================================
+<?hh
+
+new module x. {}
+---
+
+
+========================================================================
+modules/module_decl_bad_xhp.php
+:error
+========================================================================
+<?hh
+
+new module :lol {}
+---
+
+
+========================================================================
+modules/module_decl_good.php
+========================================================================
+<?hh
+
+new module Foobar {
+
+}
+
+new module BiNgBaZ {}
+
+
+<<Attributes('?'), YesAttributes('.')>>
+new module Lol_Attributes {}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (module_declaration
+    name: (module_name
+      parts: (name)))
+  declarations: (module_declaration
+    name: (module_name
+      parts: (name)))
+  declarations: (module_declaration
+    attribute_spec: (old_attribute_specification
+      attributes: (constructor_call
+        type: (simple_type_specifier
+          specifier: (name))
+        argument_list: (literal
+          expression: (single_quoted_string_literal)))
+      attributes: (constructor_call
+        type: (simple_type_specifier
+          specifier: (name))
+        argument_list: (literal
+          expression: (single_quoted_string_literal))))
+    name: (module_name
+      parts: (name)))
+  declarations: (end_of_file))
+
+========================================================================
+modules/module_decl_good1.php
+========================================================================
+<?hh
+
+new module x.y.z {}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (module_declaration
+    name: (module_name
+      parts: (name)
+      parts: (name)
+      parts: (name)))
+  declarations: (end_of_file))
+
+========================================================================
+modules/module_membership_decl_bad1.php
+========================================================================
+<?hh
+
+module Foo;
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (module_membership_declaration
+    name: (module_name
+      parts: (name)))
+  declarations: (end_of_file))
+
+========================================================================
+modules/module_membership_decl_bad2.php
+:error
+========================================================================
+<?hh
+
+module :foo;
+---
+
+
+========================================================================
+modules/module_membership_decl_bad3.php
+:error
+========================================================================
+<?hh
+
+module foo
+---
+
+
+========================================================================
+modules/module_membership_decl_bad4.php
+:error
+========================================================================
+<?hh
+
+module foo.;
+---
+
+
+========================================================================
+modules/module_membership_decl_good.php
+========================================================================
+<?hh
+
+module Foo;
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (module_membership_declaration
+    name: (module_name
+      parts: (name)))
+  declarations: (end_of_file))
+
+========================================================================
+modules/module_membership_decl_good1.php
+========================================================================
+<?hh
+
+module foo.bar.baz;
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (module_membership_declaration
+    name: (module_name
+      parts: (name)
+      parts: (name)
+      parts: (name)))
+  declarations: (end_of_file))

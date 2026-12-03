@@ -1,0 +1,169 @@
+========================================================================
+namespaces/namespace_as_namespace_name.php
+:error
+========================================================================
+<?hh
+
+// namespace should not be allowed to be the name of a namespace
+
+namespace namespace {}
+---
+
+
+========================================================================
+namespaces/namespace_as_namespace_name3.php
+:error
+========================================================================
+<?hh
+
+// namespace should not be allowed to be the name of a namespace
+// This checks for case sensitivity. Should still not be allowed
+
+namespace Namespace {}
+---
+
+
+========================================================================
+namespaces/namespace_as_namespace_name4.php
+:error
+========================================================================
+<?hh
+
+// namespace should not be allowed to be the name of a namespace
+// This checks for case sensitivity. Should still not be allowed
+
+namespace namespace\Foo {}
+---
+
+
+========================================================================
+namespaces/preceding_backslash_group_use_clause.php
+:error
+========================================================================
+<?hh
+
+// The clauses in namespace use should not have preceding backslashes
+
+use NS1\{\C, \D, E};
+---
+
+
+========================================================================
+namespaces/preceding_backslash_name.php
+========================================================================
+<?hh
+
+function test(): void {
+  $x = \Foospace\bar();
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      type: (simple_type_specifier))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (function_call_expression
+            receiver: (qualified_name
+              parts: (name)
+              parts: (name)))))))
+  declarations: (end_of_file))
+
+========================================================================
+namespaces/reserved_namespace_token.php
+:error
+========================================================================
+<?hh
+
+// Using `namespace` in any case as a name is not allowed
+
+class Namespace {}
+
+function test(): void {
+  $y = new Namespace();
+}
+
+function Namespace(): void {}
+---
+
+
+========================================================================
+namespaces/reserved_namespace_token2.php
+:error
+========================================================================
+<?hh
+
+// Using `namespace` as a name is not allowed
+
+class namespace {}
+
+function test(): void {
+  $x = new namespace();
+}
+
+function namespace(): void {}
+---
+
+
+========================================================================
+namespaces/trailing_backslash_namespace_use.php
+:error
+========================================================================
+<?hh
+
+// Namespace group use clauses should not have trailing backslashes
+// Prefix of namespace group use is okay to have trailing backslash
+
+use namespace A\{B\};
+---
+
+
+========================================================================
+namespaces/trailing_backslashes.php
+:error
+========================================================================
+<?hh
+
+// Qualified names should not have trailing backslashes
+
+function test(): void {
+  $x = new Foospace\();
+
+  $y = Foospace\bar\();
+
+  $z = Foo\::class;
+}
+---
+
+
+========================================================================
+namespaces/trailing_backslashes_namespace.php
+:error
+========================================================================
+<?hh
+
+// Namespace names should not have trailing backslashes
+
+namespace Foospace\;
+---
+
+
+========================================================================
+namespaces/trailing_backslashes_namespace2.php
+:error
+========================================================================
+<?hh
+
+// Namespace names should not have trailing backslashes
+
+namespace Foospace\Subnamespace\;
+---
+

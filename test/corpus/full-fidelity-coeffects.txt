@@ -1,0 +1,407 @@
+========================================================================
+coeffects/ctx_const_both_bounds.php
+========================================================================
+<?hh
+abstract class AtLeastRxShallowButImpureIterator {
+  abstract const ctx C super [rx_shallow] as [rx] = [rx];
+
+  public function call_into_rx()[this::C]: void {
+    require_rx(); // ok (rx_shallow <: C <: rx)
+  }
+}
+
+function require_rx()[rx]: void {}
+
+class ExactlyRxIterator extends AtLeastRxShallowButImpureIterator {
+  const ctx C super [rx_shallow] as [rx] = [rx];
+}
+
+class ExactlyRxShallowIterator extends AtLeastRxShallowButImpureIterator {
+  const ctx C super [rx_shallow] as [rx] = [rx_shallow];
+  public function call_into_rx_shallow()[this::C]: void {}
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (classish_declaration
+    name: (name)
+    body: (classish_body
+      elements: (context_const_declaration
+        name: (name)
+        constraint: (context_constraint
+          ctx_list: (contexts
+            types: (simple_type_specifier
+              specifier: (name))))
+        constraint: (context_constraint
+          ctx_list: (contexts
+            types: (simple_type_specifier
+              specifier: (name))))
+        ctx_list: (contexts
+          types: (simple_type_specifier
+            specifier: (name))))
+      elements: (methodish_declaration
+        function_decl_header: (function_declaration_header
+          name: (name)
+          contexts: (contexts
+            types: (type_constant
+              right_type: (name)))
+          type: (simple_type_specifier))
+        function_body: (compound_statement
+          statements: (expression_statement
+            expression: (function_call_expression
+              receiver: (name)))
+          (single_line_comment)))))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      contexts: (contexts
+        types: (simple_type_specifier
+          specifier: (name)))
+      type: (simple_type_specifier))
+    body: (compound_statement))
+  declarations: (classish_declaration
+    name: (name)
+    extends_list: (simple_type_specifier
+      specifier: (name))
+    body: (classish_body
+      elements: (context_const_declaration
+        name: (name)
+        constraint: (context_constraint
+          ctx_list: (contexts
+            types: (simple_type_specifier
+              specifier: (name))))
+        constraint: (context_constraint
+          ctx_list: (contexts
+            types: (simple_type_specifier
+              specifier: (name))))
+        ctx_list: (contexts
+          types: (simple_type_specifier
+            specifier: (name))))))
+  declarations: (classish_declaration
+    name: (name)
+    extends_list: (simple_type_specifier
+      specifier: (name))
+    body: (classish_body
+      elements: (context_const_declaration
+        name: (name)
+        constraint: (context_constraint
+          ctx_list: (contexts
+            types: (simple_type_specifier
+              specifier: (name))))
+        constraint: (context_constraint
+          ctx_list: (contexts
+            types: (simple_type_specifier
+              specifier: (name))))
+        ctx_list: (contexts
+          types: (simple_type_specifier
+            specifier: (name))))
+      elements: (methodish_declaration
+        function_decl_header: (function_declaration_header
+          name: (name)
+          contexts: (contexts
+            types: (type_constant
+              right_type: (name)))
+          type: (simple_type_specifier))
+        function_body: (compound_statement))))
+  declarations: (end_of_file))
+
+========================================================================
+coeffects/ctx_const_no_bounds.php
+========================================================================
+<?hh
+interface Iterator {
+  abstract const ctx Tc;
+}
+
+interface NonDetIterator extends Iterator {
+  abstract const ctx Tc = [non_det];
+}
+
+interface ImpureIterator extends Iterator {
+  abstract const ctx Tc = [defaults];
+}
+
+class ImpureIteratorImpl extends ImpureIterator {
+  const ctx Tc = [non_det, rx];
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (classish_declaration
+    name: (name)
+    body: (classish_body
+      elements: (context_const_declaration
+        name: (name))))
+  declarations: (classish_declaration
+    name: (name)
+    extends_list: (simple_type_specifier
+      specifier: (name))
+    body: (classish_body
+      elements: (context_const_declaration
+        name: (name)
+        ctx_list: (contexts
+          types: (simple_type_specifier
+            specifier: (name))))))
+  declarations: (classish_declaration
+    name: (name)
+    extends_list: (simple_type_specifier
+      specifier: (name))
+    body: (classish_body
+      elements: (context_const_declaration
+        name: (name)
+        ctx_list: (contexts
+          types: (simple_type_specifier
+            specifier: (name))))))
+  declarations: (classish_declaration
+    name: (name)
+    extends_list: (simple_type_specifier
+      specifier: (name))
+    body: (classish_body
+      elements: (context_const_declaration
+        name: (name)
+        ctx_list: (contexts
+          types: (simple_type_specifier
+            specifier: (name))
+          types: (simple_type_specifier
+            specifier: (name))))))
+  declarations: (end_of_file))
+
+========================================================================
+coeffects/ctx_const_redeclared.php
+:error
+========================================================================
+<?hh
+
+abstract class Base {
+  abstract const ctx C;
+  abstract const ctx C = [write_props];
+}
+
+class Concrete {
+  const ctx C = [];
+  const ctx C = [rx];
+}
+---
+
+
+========================================================================
+coeffects/ctx_const_super_bounds.php
+========================================================================
+<?hh
+interface PureIterator {
+  abstract const ctx Tc super [];
+}
+
+interface AtMostNonDetIterator {
+  abstract const ctx Tc as [non_det] = [non_det];
+}
+
+class ImpureIterator extends Iterator {
+  protected const ctx Tc super [defaults] = [defaults];
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (classish_declaration
+    name: (name)
+    body: (classish_body
+      elements: (context_const_declaration
+        name: (name)
+        constraint: (context_constraint
+          ctx_list: (contexts)))))
+  declarations: (classish_declaration
+    name: (name)
+    body: (classish_body
+      elements: (context_const_declaration
+        name: (name)
+        constraint: (context_constraint
+          ctx_list: (contexts
+            types: (simple_type_specifier
+              specifier: (name))))
+        ctx_list: (contexts
+          types: (simple_type_specifier
+            specifier: (name))))))
+  declarations: (classish_declaration
+    name: (name)
+    extends_list: (simple_type_specifier
+      specifier: (name))
+    body: (classish_body
+      elements: (context_const_declaration
+        name: (name)
+        constraint: (context_constraint
+          ctx_list: (contexts
+            types: (simple_type_specifier
+              specifier: (name))))
+        ctx_list: (contexts
+          types: (simple_type_specifier
+            specifier: (name))))))
+  declarations: (end_of_file))
+
+========================================================================
+coeffects/ctx_list_anon.php
+========================================================================
+<?hh
+function anons_with_ctx_list(): void {
+  $anon_no_use = function()[defaults]: int use () { return 0; };
+
+  $x = 1;
+  $anon_no_ret = function()[defaults] use ($ret) { return $x; };
+  $anon = function()[defaults]: int use ($ret) { return $x; };
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      type: (simple_type_specifier))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (anonymous_function
+            ctx_list: (contexts
+              types: (simple_type_specifier
+                specifier: (name)))
+            type: (simple_type_specifier)
+            use: (anonymous_function_use_clause)
+            body: (compound_statement
+              statements: (return_statement
+                expression: (literal
+                  expression: (decimal_literal)))))))
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (literal
+            expression: (decimal_literal))))
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (anonymous_function
+            ctx_list: (contexts
+              types: (simple_type_specifier
+                specifier: (name)))
+            use: (anonymous_function_use_clause
+              variables: (variable))
+            body: (compound_statement
+              statements: (return_statement
+                expression: (variable
+                  expression: (variable)))))))
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (anonymous_function
+            ctx_list: (contexts
+              types: (simple_type_specifier
+                specifier: (name)))
+            type: (simple_type_specifier)
+            use: (anonymous_function_use_clause
+              variables: (variable))
+            body: (compound_statement
+              statements: (return_statement
+                expression: (variable
+                  expression: (variable)))))))))
+  declarations: (end_of_file))
+
+========================================================================
+coeffects/effect_encapsulation.php
+========================================================================
+<?hh
+<<file:__EnableUnstableFeatures('context_alias_declaration')>>
+
+newctx X as [a] = [b];
+
+newctx Y as [a, b] = [c];
+
+newctx Z as [a] = [b, c];
+
+newctx W as [] = [a];
+
+newctx U as [a] = [];
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (file_attribute_specification
+    attributes: (constructor_call
+      type: (simple_type_specifier
+        specifier: (name))
+      argument_list: (literal
+        expression: (single_quoted_string_literal))))
+  declarations: (context_alias_declaration
+    name: (name)
+    as_constraint: (context_constraint
+      ctx_list: (contexts
+        types: (simple_type_specifier
+          specifier: (name))))
+    context: (contexts
+      types: (simple_type_specifier
+        specifier: (name))))
+  declarations: (context_alias_declaration
+    name: (name)
+    as_constraint: (context_constraint
+      ctx_list: (contexts
+        types: (simple_type_specifier
+          specifier: (name))
+        types: (simple_type_specifier
+          specifier: (name))))
+    context: (contexts
+      types: (simple_type_specifier
+        specifier: (name))))
+  declarations: (context_alias_declaration
+    name: (name)
+    as_constraint: (context_constraint
+      ctx_list: (contexts
+        types: (simple_type_specifier
+          specifier: (name))))
+    context: (contexts
+      types: (simple_type_specifier
+        specifier: (name))
+      types: (simple_type_specifier
+        specifier: (name))))
+  declarations: (context_alias_declaration
+    name: (name)
+    as_constraint: (context_constraint
+      ctx_list: (contexts))
+    context: (contexts
+      types: (simple_type_specifier
+        specifier: (name))))
+  declarations: (context_alias_declaration
+    name: (name)
+    as_constraint: (context_constraint
+      ctx_list: (contexts
+        types: (simple_type_specifier
+          specifier: (name))))
+    context: (contexts))
+  declarations: (end_of_file))
+
+========================================================================
+coeffects/effect_encapsulation_parse_error.php
+:error
+========================================================================
+<?hh
+<<file:__EnableUnstableFeatures('context_alias_declaration')>>
+
+newctx X as [a] = [b];
+
+newtype Y as [a] = [b]; // error
+---
+

@@ -35,6 +35,8 @@ export function mapTree(root) {
   let firstToken = null;
   // Returns [start, end] of the tokens below `node`, or null if it has none.
   const visit = (node, field, parent) => {
+    // Trees printed with --ignore-missing-json leave out missing children.
+    if (node === undefined) return null;
     switch (node.kind) {
       case 'missing':
         return null;

@@ -1,0 +1,333 @@
+========================================================================
+context/test_extra_error_trivia.php
+:error
+========================================================================
+<?hh
+
+class C {
+
+  // 'sta' becomes error trivia
+  public sta function f() {
+  }
+
+  // 'meaninglessword' becomes error trivia
+  public static meaninglessword function f() {
+  }
+
+  // no change in parsing
+  public meaninglessword static function f() {
+  }
+
+  // no change in parsing
+  public meaninglessword1 meaninglessword2 function f() {
+  }
+
+}
+---
+
+
+========================================================================
+context/test_method_decl_extra_token.php
+:error
+========================================================================
+<?hh
+
+class C {
+
+  // parsed as a method containing an extra, invalid word: error1056
+  public sta function f() {
+  }
+
+  // parsed as a method containing an extra, invalid word: error1056
+  public static meaninglessword function f() {
+  }
+
+  // the below case isn't fixed yet; it retains its old behavior.
+  public meaninglessword static function f() {
+  }
+
+  // the below case isn't fixed yet; it retains its old behavior.
+  public meaninglessword1 meaninglessword2 function f() {
+  }
+
+}
+
+class C {
+
+  public sta // parsed as property declaration
+
+  function f() { // parsed as method
+  }
+
+}
+
+class C {
+
+  public sta // parsed as property declaration
+
+  public function f() { // parsed as method
+  }
+
+}
+---
+
+
+========================================================================
+context/test_missing_foreach_value.php
+:error
+========================================================================
+<?hh
+
+abstract class C {
+
+  public static function f1(): SomeMap {
+    foreach($type_map as $key => ) { // missing '$value'
+      $type_string_map[(string)$key] =
+        Str\lowercase((string)str_replace('_', ' ', (string)$value));
+    }
+    return new SomeMap(
+      new Map($type_string_map)
+    );
+  }
+
+  public static function f2():SomeMap {
+    $other_type_map = Numbers::getValues();
+    $other_type_string_map = Map {};
+    foreach($other_type_map as $key => $value) {
+      $other_type_string_map[(string)$key] =
+        Str\lowercase((string)str_replace('_', ' ', (string)$value));
+    }
+    return new SomeMap(
+      new Map($other_type_string_map)
+    );
+  }
+}
+---
+
+
+========================================================================
+context/test_missing_name_in_expression.php
+:error
+========================================================================
+<?hh
+
+$x = $y + ;
+$x = $y < ;
+$x = 0 - ;
+---
+
+
+========================================================================
+context/test_nested_function.php
+:error
+========================================================================
+<?hh
+
+class C {
+  public function f() {
+                          // ERROR RECOVERY: report missing brace here
+  public function g() {
+  }
+} // instead of reporting it here, as was formerly done.
+
+// note that if there *is* a '}' at (9,1), the new behavior will report
+// two distinct errors: "missing '}' on line 5," and "extra '}' on line 9."
+
+// More cases.
+
+class C {
+  public function f() {
+                          // ERROR RECOVERY: report missing brace here
+  private function g() {
+  }
+}
+
+class C {
+  public function f() {
+                          // ERROR RECOVERY: report missing brace here
+  protected function g() {
+  }
+
+  public function h() {
+  }
+}
+
+class C {
+  public function f(){
+
+  function g(){ // however, this is still parsed as a function inside method f.
+  }
+}
+// missing '}' reported here.
+---
+
+
+========================================================================
+context/test_nested_function_lite.php
+:error
+========================================================================
+<?hh
+
+class C {
+  public function f() {
+                          // ERROR RECOVERY: report missing brace here
+  public function g() {
+  }
+} // instead of reporting it here, as was formerly done.
+
+// note that if there *is* a '}' at (9,1), the new behavior will report
+// two distinct errors: "missing '}' on line 5," and "extra '}' on line 9."
+---
+
+
+========================================================================
+context/test_nested_incomplete_if.php
+:error
+========================================================================
+<?hh
+
+class C {
+  public function f() {
+    if ($x // ERROR RECOVERY: report missing right paren and right brace here
+
+  public function g() {
+  }
+}
+
+class C {
+  public function f() {
+    if ($x // ERROR RECOVERY: report missing right paren and right brace here
+
+  private function g() {
+  }
+}
+
+class C {
+  public function f() {
+    if ($x // ERROR RECOVERY: report missing right paren and right brace here
+
+  protected function g() {
+  }
+}
+
+// there are three of basically the same case just to make sure that
+// 'public', 'private', and 'protected' are all treated the same in
+// with respect to error recovery.
+---
+
+
+========================================================================
+context/test_recovery_to_classish1.php
+:error
+========================================================================
+<?hh
+
+// report right brace of C1 as missing
+class C1 {
+
+class C2 {
+}
+---
+
+
+========================================================================
+context/test_recovery_to_classish2.php
+:error
+========================================================================
+<?hh
+
+// This test simply exists to demonstrate a suboptimal case of error recovery
+// in the FFP. If you break this test, it doesn't necessarily mean you've done
+// anything wrong, since the FFP never behaved ideally on this code.
+
+// Ideally, this code would produce an error indicating that nested classes are
+// forbidden. But right now, the FFP assumes the programmer did *not* intend
+// to nest classes, and throws the errors commented below.
+
+class C1 { // missing right brace
+
+  class C2 {
+  }
+
+} // missing expression, missing semicolon
+---
+
+
+========================================================================
+context/test_recovery_to_classish3.php
+:error
+========================================================================
+<?hh           
+
+// report the right braces as missing at the ends of lines 4, 6, 8, and 11
+trait T1 {
+
+interface I {
+
+class C {
+  public $showingThat = 'this still works on partially completed classishes';
+
+trait T2 {
+
+// class D still parses as nested inside of f, though.
+class C {
+  function f() {
+
+    class D{
+    }
+  }
+}
+---
+
+
+========================================================================
+context/test_single_extra_token_recovery.php
+:error
+========================================================================
+<?hh
+// Copyright 2004-present Facebook. All Rights Reserved.
+
+trait T1 extraNonsense {
+  require extends T2 extraNonsense;
+
+  private
+    $x = CAPITAL_LETTERS !;
+
+  final protected async function f1 extraNonsense (array $inputs extra) {
+    $x = $x->getSomething());
+    $x = await X::forSomething($x)->gen('s');
+
+    if extraNonsense (!$x) {
+      $x->y = false;
+      $x->y[] = 's' 67835;
+      // known error recovery suboptimality: './.65$' isn't parsed as
+      // a contiguous token
+      $x->y[] = 's' ./.65$;
+      return false extraNonsense;
+    }
+
+    // All code below this point is error-free.
+
+    if ((count($inputs) != 1) || (f($inputs) != $x->getSomething())) {
+      $x->y[] = 's';
+      $x->y = false;
+      return false;
+    }
+
+    if (!$x->test()) {
+      $x->y[] = 's';
+      $x->y= false;
+      return false;
+    }
+
+    list(
+      $x,
+      $x,
+    ) = await genSomething(
+      X::genSomething($x),
+      X::get()->genSomething($x),
+    );
+  }
+}
+---
+

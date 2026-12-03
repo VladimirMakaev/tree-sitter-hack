@@ -1,0 +1,116 @@
+========================================================================
+package/package_bad_invalid_names.php
+:error
+========================================================================
+<?hh
+
+$_ = package 123 || package $some_var || package :xhp-name;
+---
+
+
+========================================================================
+package/package_bad_mul_names.php
+:error
+========================================================================
+<?hh
+
+$_ = package foo bar;
+---
+
+
+========================================================================
+package/package_default.php
+========================================================================
+<?hh
+
+if (package default) {
+  invariant(package default, "package default exists");
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (if_statement
+    condition: (package_expression)
+    statement: (compound_statement
+      statements: (expression_statement
+        expression: (function_call_expression
+          receiver: (name)
+          argument_list: (package_expression)
+          argument_list: (literal
+            expression: (double_quoted_string_literal))))))
+  declarations: (end_of_file))
+
+========================================================================
+package/package_good.php
+========================================================================
+<?hh
+
+if (package foo) {
+  invariant(package foo, "package foo exists");
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (if_statement
+    condition: (package_expression
+      name: (name))
+    statement: (compound_statement
+      statements: (expression_statement
+        expression: (function_call_expression
+          receiver: (name)
+          argument_list: (package_expression
+            name: (name))
+          argument_list: (literal
+            expression: (double_quoted_string_literal))))))
+  declarations: (end_of_file))
+
+========================================================================
+package/require_package_good.php
+========================================================================
+<?hh
+
+class C {
+  <<__RequirePackage("foo")>>
+  function f(): void {}
+}
+
+<<__RequirePackage("bar")>>
+function h(): void {}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (classish_declaration
+    name: (name)
+    body: (classish_body
+      elements: (methodish_declaration
+        attribute: (old_attribute_specification
+          attributes: (constructor_call
+            type: (simple_type_specifier
+              specifier: (name))
+            argument_list: (literal
+              expression: (double_quoted_string_literal))))
+        function_decl_header: (function_declaration_header
+          name: (name)
+          type: (simple_type_specifier))
+        function_body: (compound_statement))))
+  declarations: (function_declaration
+    attribute_spec: (old_attribute_specification
+      attributes: (constructor_call
+        type: (simple_type_specifier
+          specifier: (name))
+        argument_list: (literal
+          expression: (double_quoted_string_literal))))
+    declaration_header: (function_declaration_header
+      name: (name)
+      type: (simple_type_specifier))
+    body: (compound_statement))
+  declarations: (end_of_file))

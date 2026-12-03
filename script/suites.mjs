@@ -6,6 +6,9 @@
 //   hphp-test  hphp/test/**/*.{php,hack,hhi} (PHP 3.01 and Zend 2.00
 //              licenses). Local runs only, with hh_parse; nothing from it is
 //              committed.
+//   repros     test/repros/*.php: synthetic inputs written for this
+//              repository. Local runs only, with hh_parse (their trees are
+//              in test/corpus/repros.txt).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +23,11 @@ export const HHVM_COMMIT = '507abc1229fcdbb5ff88936a1cee6d37e9ef4d93';
 export const SUITE_DIRS = {
   'hack-test': 'hphp/hack/test',
   'hphp-test': 'hphp/test',
+  // Synthetic inputs written for this repository.
+  repros: 'test/repros',
 };
+
+const baseOf = suite => (suite === 'repros' ? ROOT : HHVM);
 
 const INPUT = /\.(php|hack|hhi)$/;
 
@@ -40,12 +47,13 @@ export function walk(dir, accept, out = []) {
 
 // The inputs of a suite: [{name, file}], name relative to the hhvm checkout.
 export function suiteInputs(suite) {
-  const dir = path.join(HHVM, SUITE_DIRS[suite]);
-  return walk(dir, p => INPUT.test(p)).sort().map(file => ({name: path.relative(HHVM, file), file}));
+  const base = baseOf(suite);
+  const dir = path.join(base, SUITE_DIRS[suite]);
+  return walk(dir, p => INPUT.test(p)).sort().map(file => ({name: path.relative(base, file), file}));
 }
 
 export function suiteExists(suite) {
-  return fs.existsSync(path.join(HHVM, SUITE_DIRS[suite]));
+  return fs.existsSync(path.join(baseOf(suite), SUITE_DIRS[suite]));
 }
 
 // Reads an input as Latin-1, so that string offsets are byte offsets, as in

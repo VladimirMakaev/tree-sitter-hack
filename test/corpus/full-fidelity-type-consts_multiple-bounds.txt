@@ -1,0 +1,50 @@
+========================================================================
+type-consts_multiple-bounds/as-only.php
+========================================================================
+<?hh
+
+<<file:__EnableUnstableFeatures('type_const_multiple_bounds')>>
+
+abstract class A {
+  abstract const type T0;
+  abstract const type T1 as string;
+  abstract const type T2 as arraykey as int;
+  abstract const type T3 as int as arraykey as num = int;
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (file_attribute_specification
+    attributes: (constructor_call
+      type: (simple_type_specifier
+        specifier: (name))
+      argument_list: (literal
+        expression: (single_quoted_string_literal))))
+  declarations: (classish_declaration
+    name: (name)
+    body: (classish_body
+      elements: (type_const_declaration
+        name: (name))
+      elements: (type_const_declaration
+        name: (name)
+        type_constraints: (type_constraint
+          type: (simple_type_specifier)))
+      elements: (type_const_declaration
+        name: (name)
+        type_constraints: (type_constraint
+          type: (simple_type_specifier))
+        type_constraints: (type_constraint
+          type: (simple_type_specifier)))
+      elements: (type_const_declaration
+        name: (name)
+        type_constraints: (type_constraint
+          type: (simple_type_specifier))
+        type_constraints: (type_constraint
+          type: (simple_type_specifier))
+        type_constraints: (type_constraint
+          type: (simple_type_specifier))
+        type_specifier: (simple_type_specifier))))
+  declarations: (end_of_file))

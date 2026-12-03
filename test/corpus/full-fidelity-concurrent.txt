@@ -1,0 +1,548 @@
+========================================================================
+concurrent/concurrent_complex_assign.php
+========================================================================
+<?hh
+
+async function foo1(): Awaitable<void> {
+  $obj = new stdClass();
+  $obj_alias = $obj;
+  $vec = vec[];
+  concurrent {
+    $obj->prop1 = await gen_id(1);
+    $obj_alias->prop1 = await gen_id(2);
+    $vec[] = await gen_id(3);
+    $vec[] = await gen_id(4);
+    $obj->prop2 = await gen_id(5);
+  }
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      type: (generic_type_specifier
+        class_type: (name)
+        argument_list: (type_arguments
+          types: (simple_type_specifier))))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (object_creation_expression
+            object: (constructor_call
+              type: (simple_type_specifier
+                specifier: (name))))))
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (variable
+            expression: (variable))))
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (vector_intrinsic_expression)))
+      statements: (concurrent_statement
+        statement: (compound_statement
+          statements: (expression_statement
+            expression: (binary_expression
+              left_operand: (member_selection_expression
+                object: (variable
+                  expression: (variable))
+                name: (name))
+              right_operand: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (literal
+                    expression: (decimal_literal))))))
+          statements: (expression_statement
+            expression: (binary_expression
+              left_operand: (member_selection_expression
+                object: (variable
+                  expression: (variable))
+                name: (name))
+              right_operand: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (literal
+                    expression: (decimal_literal))))))
+          statements: (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable)))
+              right_operand: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (literal
+                    expression: (decimal_literal))))))
+          statements: (expression_statement
+            expression: (binary_expression
+              left_operand: (subscript_expression
+                receiver: (variable
+                  expression: (variable)))
+              right_operand: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (literal
+                    expression: (decimal_literal))))))
+          statements: (expression_statement
+            expression: (binary_expression
+              left_operand: (member_selection_expression
+                object: (variable
+                  expression: (variable))
+                name: (name))
+              right_operand: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)
+                  argument_list: (literal
+                    expression: (decimal_literal))))))))))
+  declarations: (end_of_file))
+
+========================================================================
+concurrent/concurrent_nested_with_async_closure_1.php
+========================================================================
+<?hh
+
+async function f() {
+  concurrent {
+    await async {
+      concurrent {
+        await g();
+        await h();
+      }
+    };
+    await f();
+  }
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name))
+    body: (compound_statement
+      statements: (concurrent_statement
+        statement: (compound_statement
+          statements: (expression_statement
+            expression: (prefix_unary_expression
+              operand: (awaitable_creation_expression
+                compound_statement: (compound_statement
+                  statements: (concurrent_statement
+                    statement: (compound_statement
+                      statements: (expression_statement
+                        expression: (prefix_unary_expression
+                          operand: (function_call_expression
+                            receiver: (name))))
+                      statements: (expression_statement
+                        expression: (prefix_unary_expression
+                          operand: (function_call_expression
+                            receiver: (name))))))))))
+          statements: (expression_statement
+            expression: (prefix_unary_expression
+              operand: (function_call_expression
+                receiver: (name))))))))
+  declarations: (end_of_file))
+
+========================================================================
+concurrent/concurrent_nested_with_async_closure_2.php
+========================================================================
+<?hh
+
+async function f() {
+  concurrent {
+    await async {
+      await g();
+    };
+    await h();
+  }
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name))
+    body: (compound_statement
+      statements: (concurrent_statement
+        statement: (compound_statement
+          statements: (expression_statement
+            expression: (prefix_unary_expression
+              operand: (awaitable_creation_expression
+                compound_statement: (compound_statement
+                  statements: (expression_statement
+                    expression: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name))))))))
+          statements: (expression_statement
+            expression: (prefix_unary_expression
+              operand: (function_call_expression
+                receiver: (name))))))))
+  declarations: (end_of_file))
+
+========================================================================
+concurrent/concurrent_reuse_lval_1.php
+========================================================================
+<?hh
+
+async function f() {
+  concurrent {
+    $x = await genx();
+    $x = await genx();
+  }
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name))
+    body: (compound_statement
+      statements: (concurrent_statement
+        statement: (compound_statement
+          statements: (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)))))
+          statements: (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)))))))))
+  declarations: (end_of_file))
+
+========================================================================
+concurrent/concurrent_reuse_lval_2.php
+========================================================================
+<?hh
+
+async function f() {
+  $x = 42;
+  concurrent {
+    $x = await genx();
+    await genx($x);
+  }
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (literal
+            expression: (decimal_literal))))
+      statements: (concurrent_statement
+        statement: (compound_statement
+          statements: (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)))))
+          statements: (expression_statement
+            expression: (prefix_unary_expression
+              operand: (function_call_expression
+                receiver: (name)
+                argument_list: (variable
+                  expression: (variable)))))))))
+  declarations: (end_of_file))
+
+========================================================================
+concurrent/concurrent_simple.php
+========================================================================
+<?hh
+
+async function foo(): Awaitable<void> {
+  concurrent {
+    $x = await genx();
+    await geny();
+  }
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      type: (generic_type_specifier
+        class_type: (name)
+        argument_list: (type_arguments
+          types: (simple_type_specifier))))
+    body: (compound_statement
+      statements: (concurrent_statement
+        statement: (compound_statement
+          statements: (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)))))
+          statements: (expression_statement
+            expression: (prefix_unary_expression
+              operand: (function_call_expression
+                receiver: (name))))))))
+  declarations: (end_of_file))
+
+========================================================================
+concurrent/concurrent_with_other_await.php
+========================================================================
+<?hh
+async function foo1(): Awaitable<void> {
+  await g();
+  concurrent {
+    $x = await genx();
+    await geny();
+  }
+  await h();
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      type: (generic_type_specifier
+        class_type: (name)
+        argument_list: (type_arguments
+          types: (simple_type_specifier))))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (prefix_unary_expression
+          operand: (function_call_expression
+            receiver: (name))))
+      statements: (concurrent_statement
+        statement: (compound_statement
+          statements: (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)))))
+          statements: (expression_statement
+            expression: (prefix_unary_expression
+              operand: (function_call_expression
+                receiver: (name))))))
+      statements: (expression_statement
+        expression: (prefix_unary_expression
+          operand: (function_call_expression
+            receiver: (name))))))
+  declarations: (end_of_file))
+
+========================================================================
+concurrent/error/concurrent_complex_lval.php
+:error
+========================================================================
+<?hh
+
+async function f() {
+  concurrent {
+    await genx($x->y = 42);
+    await genx();
+  }
+}
+---
+
+
+========================================================================
+concurrent/error/concurrent_empty.php
+:error
+========================================================================
+<?hh
+
+async function f() {
+  concurrent {}
+}
+---
+
+
+========================================================================
+concurrent/error/concurrent_nested_concurrent.php
+:error
+========================================================================
+<?hh
+
+async function foo(): Awaitable<void> {
+  concurrent {
+    concurrent {
+      $x = await genx();
+      await geny();
+    }
+    await genz();
+  }
+}
+---
+
+
+========================================================================
+concurrent/error/concurrent_nested_with_async_closure_1.php
+:error
+========================================================================
+<?hh
+
+async function f() {
+  concurrent {
+    async {
+      concurrent {
+        await g();
+        await h();
+      }
+    };
+    await f();
+  }
+}
+---
+
+
+========================================================================
+concurrent/error/concurrent_no_await.php
+:error
+========================================================================
+<?hh
+
+async function f() {
+  concurrent {
+    await genx();
+    geny();
+  }
+}
+---
+
+
+========================================================================
+concurrent/error/concurrent_no_compound.php
+:error
+========================================================================
+<?hh
+
+async function f() {
+  concurrent $x = await genx();
+}
+---
+
+
+========================================================================
+concurrent/error/concurrent_return.php
+:error
+========================================================================
+<?hh
+
+function f() {
+  concurrent {
+    $a = await f1();
+    return await f2();
+  }
+}
+---
+
+
+========================================================================
+concurrent/error/concurrent_reuse_lval_1.php
+:error
+========================================================================
+<?hh
+
+async function f() {
+  concurrent {
+    await genx($x = 42);
+    await genx($x);
+  }
+}
+---
+
+
+========================================================================
+concurrent/error/concurrent_reuse_lval_2.php
+:error
+========================================================================
+<?hh
+
+async function f() {
+  concurrent {
+    await genx(inout_fun(inout $x));
+    await genx($x);
+  }
+}
+---
+
+
+========================================================================
+concurrent/error/concurrent_reuse_lval_4.php
+:error
+========================================================================
+<?hh
+
+async function f() {
+  concurrent {
+    await genx($x .= 'foo');
+    await genx($x);
+  }
+}
+---
+
+
+========================================================================
+concurrent/error/concurrent_reuse_lval_5.php
+:error
+========================================================================
+<?hh
+
+async function f() {
+  concurrent {
+    await genx($x++);
+    await genx($x);
+  }
+}
+---
+
+
+========================================================================
+concurrent/error/concurrent_reuse_lval_6.php
+:error
+========================================================================
+<?hh
+
+async function f() {
+  concurrent {
+    await genx($x++);
+    await genx($x--);
+  }
+}
+---
+

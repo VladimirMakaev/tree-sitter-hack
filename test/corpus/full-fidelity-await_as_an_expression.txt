@@ -1,0 +1,330 @@
+========================================================================
+await_as_an_expression/await_as_an_expression_assignment_inside_lambda.php
+:error
+========================================================================
+<?hh
+
+async function foo(): Awaitable<void> {
+  $x = await async { $x = 42; };
+  $x = await async { if ($x = 42) {} };
+}
+---
+
+
+========================================================================
+await_as_an_expression/await_as_an_expression_lambda.php
+========================================================================
+<?hh
+
+async function foo(): Awaitable<void> {
+  $x = async { await genx(); };
+  $x = async { f(await genx()); };
+  $x = async () ==> await genx();
+  $x = async () ==> f(await genx());
+  $x = async () ==> { await genx(); };
+  $x = async () ==> { f(await genx()); };
+  $x = async function () { await genx(); };
+  $x = async function () { f(await genx()); };
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      type: (generic_type_specifier
+        class_type: (name)
+        argument_list: (type_arguments
+          types: (simple_type_specifier))))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (awaitable_creation_expression
+            compound_statement: (compound_statement
+              statements: (expression_statement
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name))))))))
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (awaitable_creation_expression
+            compound_statement: (compound_statement
+              statements: (expression_statement
+                expression: (function_call_expression
+                  receiver: (name)
+                  argument_list: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)))))))))
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (lambda_expression
+            signature: (lambda_signature)
+            body: (prefix_unary_expression
+              operand: (function_call_expression
+                receiver: (name))))))
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (lambda_expression
+            signature: (lambda_signature)
+            body: (function_call_expression
+              receiver: (name)
+              argument_list: (prefix_unary_expression
+                operand: (function_call_expression
+                  receiver: (name)))))))
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (lambda_expression
+            signature: (lambda_signature)
+            body: (compound_statement
+              statements: (expression_statement
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name))))))))
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (lambda_expression
+            signature: (lambda_signature)
+            body: (compound_statement
+              statements: (expression_statement
+                expression: (function_call_expression
+                  receiver: (name)
+                  argument_list: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)))))))))
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (anonymous_function
+            body: (compound_statement
+              statements: (expression_statement
+                expression: (prefix_unary_expression
+                  operand: (function_call_expression
+                    receiver: (name))))))))
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (anonymous_function
+            body: (compound_statement
+              statements: (expression_statement
+                expression: (function_call_expression
+                  receiver: (name)
+                  argument_list: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)))))))))))
+  declarations: (end_of_file))
+
+========================================================================
+await_as_an_expression/await_as_an_expression_simple.php
+:error
+========================================================================
+<?hh
+
+async function foo(): Awaitable<void> {
+  $x = (await genx()) ? 1 : 2;
+  $x = (await genx())->foo(await geny());
+  $x = (await genx())?->foo(42);
+  $x = (int)(await genx());
+  $x = (await genx())->foo;
+  $x = Foo::FOO;
+  $x = Foo::foo(await geny());
+  $x = (await genx()) is int;
+  $x = (await genx()) as int;
+  $x = (await genx()) ?as int;
+  $x = isset(vec[][await genx()]);
+  $x = Map { (await genx()) => (await geny()) };
+  $x = Vector { (await genx()) };
+  $x = Set { (await genx()) };
+  $x = new (await genx())(await geny());
+  $x = shape('key' => (await genx()));
+  $x = tuple((await genx()), (await geny()));
+  $x = dict[0 => (await genx()), (await geny()) => (await genz())];
+  $x = dict[(await genx()) => (await geny())];
+  $x = vec[(await genx()), (await geny())];
+  $x = dict[(await genx()) => (await geny())];
+  $x = vec[(await genx()), (await geny())];
+  $x = keyset[(await genx()), (await geny())];
+  $x = (await genx())[(await geny())];
+  $x = (await genx()) && true;
+  $x = (await genx()) || true;
+  $x = (await genx()) ?: 42;
+  $x = (await genx()) ?? 42;
+  $x += (await genx());
+  $x -= (await genx());
+  $x *= (await genx());
+  $x /= (await genx());
+  $x **= (await genx());
+  $x .= (await genx());
+  $x %= (await genx());
+  $x ^= (await genx());
+  $x |= (await genx());
+  $x &= (await genx());
+  $x <<= (await genx());
+  $x >>= (await genx());
+
+  $x = (await genx()) + (await geny());
+  $x = (await genx()) - (await geny());
+  $x = (await genx()) * (await geny());
+  $x = (await genx()) / (await geny());
+  $x = (await genx()) ** (await geny());
+  $x = (await genx()) === (await geny());
+  $x = (await genx()) == (await geny());
+  $x = (await genx()) <= (await geny());
+  $x = (await genx()) >= (await geny());
+  $x = (await genx()) < (await geny());
+  $x = (await genx()) > (await geny());
+  $x = (await genx()) <=> (await geny());
+  $x = (await genx()) != (await geny());
+  $x = (await genx()) !== (await geny());
+  $x = (await genx()) & (await geny());
+  $x = (await genx()) | (await geny());
+  $x = (await genx()) << (await geny());
+  $x = (await genx()) >> (await geny());
+  $x = (await genx()) % (await geny());
+  $x = (await genx()) ^ (await geny());
+  $x = (await genx()) |> f($$);
+
+  <div attr={await genx()} {...(await genx())}/>;
+  <div attr={await genx()} {...(await genx())}>{await genx()}</div>;
+
+  +(await genx());
+  -(await genx());
+  !(await genx());
+  ~(await genx());
+  @foo(await genx());
+  clone (await genx());
+  print (await genx());
+
+  await genx();
+  return await genx();
+  unset(vec[][await genx()]);
+  if (await genx()) {}
+  throw (await genx());
+  switch (await genx()) { default: break; }
+  foreach ((await genx()) as $k => $v) {}
+  foreach ((await genx()) await as $k => $v) {}
+  for ((await genx()); 42; 43) {}
+  try { await genx(); } catch (Exception $_) {} finally {}
+  try {} catch (Exception $_) { await geny(); } finally {}
+  try {} catch (Exception $_) {} finally { await genz(); }
+  echo (await genx());
+  do { await genx(); } while (false);
+}
+
+async function bar() {
+  yield (await genx());
+}
+---
+
+
+========================================================================
+await_as_an_expression/error/await_as_an_expression_invalid_location.php
+:error
+========================================================================
+<?hh
+<<file:__EnableUnstableFeatures('allow_extended_await_syntax', 'allow_conditional_await_syntax')>>
+async function foo(): Awaitable<void> {
+  $x = 1 ? (await genx()) : 2;
+  $x = 1 ? 2 : (await genx());
+  $x = $y?->foo(await genx());
+  $x = (false && (await genx()));
+  $x = (true || (await genx()));
+  $x = true ?: (await genx());
+  $x = $y ?? (await genx());
+  $x[(await genx())] = 42;
+  $x[(await genx())] += 42;
+  $x[(await genx())] -= 42;
+  $x[(await genx())] *= 42;
+  $x[(await genx())] /= 42;
+  $x[(await genx())] **= 42;
+  $x[(await genx())] .= 42;
+  $x[(await genx())] %= 42;
+  $x[(await genx())] ^= 42;
+  $x[(await genx())] |= 42;
+  $x[(await genx())] &= 42;
+  $x[(await genx())] <<= 42;
+  $x[(await genx())] >>= 42;
+  $x[(await genx())] ??= 42;
+  $x ??= (await genx());
+  $x = true |> await f($$);
+  $x = 42 |> f(await $$);
+  $x = true |> (await f(42)) + $$;
+  $x = (await (await genx()));
+  for ($i = 0; (await genx()); 43) {}
+  for ($i = 0; 42; (await genx())) {}
+  while (await genx()) {}
+  do {} while (await genx());
+  require (await genx());
+  require_once (await genx());
+  include (await genx());
+  include_once (await genx());
+  ++$a[(await genx())];
+  --$a[(await genx())];
+  foo(inout (await genx()));
+}
+---
+
+
+========================================================================
+await_as_an_expression/error/await_as_an_expression_reuse_lval_1.php
+:error
+========================================================================
+<?hh
+
+async function foo(): Awaitable<void> {
+  $x = (await genx($y = 42)) + $y;
+}
+---
+
+
+========================================================================
+await_as_an_expression/error/await_as_an_expression_reuse_lval_2.php
+:error
+========================================================================
+<?hh
+
+async function foo(): Awaitable<void> {
+  $x = (await genx()) + ($y = 42) + $y;
+}
+---
+
+
+========================================================================
+await_as_an_expression/error/await_as_an_expression_reuse_lval_3.php
+:error
+========================================================================
+<?hh
+
+async function foo(): Awaitable<void> {
+  $x = (await genx($x = 42, $x));
+}
+---
+
+
+========================================================================
+await_as_an_expression/error/await_as_an_expression_reuse_lval_4.php
+:error
+========================================================================
+<?hh
+
+async function foo(): Awaitable<void> {
+  $x = await genx($x = 42, $x);
+}
+---
+

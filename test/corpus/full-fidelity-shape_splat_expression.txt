@@ -1,0 +1,435 @@
+========================================================================
+shape_splat_expression/constant_context.php
+:error
+========================================================================
+<?hh
+<<file:__EnableUnstableFeatures('shape_splat_expression')>>
+
+const GOOD = shape(...shape('x' => 1));
+const BAD = shape(...not_constant());
+---
+
+
+========================================================================
+shape_splat_expression/disabled.php
+========================================================================
+<?hh
+
+function test(mixed $fields): void {
+  $_ = shape(...$fields);
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      type: (simple_type_specifier))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (shape_expression
+            fields: (shape_splat_expression
+              expression: (variable
+                expression: (variable))))))))
+  declarations: (end_of_file))
+
+========================================================================
+shape_splat_expression/enabled.php
+========================================================================
+<?hh
+<<file:__EnableUnstableFeatures(
+  'shape_field_punning',
+  'shape_splat_expression',
+)>>
+
+function test(mixed $fields): void {
+  $_ = shape(...$fields);
+}
+
+function test_multiple_splats(mixed $a, mixed $b, mixed $c): void {
+  $_ = shape(...$a, ...$b, ...$c);
+}
+
+function test_field_then_splat(mixed $tail): void {
+  $_ = shape('x' => 2, 'y' => 'hi', ...$tail);
+}
+
+function test_interleaved(mixed $middle): void {
+  $_ = shape('a' => 1, ...$middle, 'b' => 'hi');
+}
+
+function test_trailing_comma(mixed $fields): void {
+  $_ = shape(...$fields,);
+  $_ = shape('x' => 1,);
+}
+
+function test_expression_operands(
+  mixed $factory,
+  bool $condition,
+  mixed $a,
+  mixed $b,
+): void {
+  $_ = shape(...$factory($a, $b));
+  $_ = shape(...$condition ? $a : $b, 'x' => 1);
+}
+
+function test_punned_fields(mixed $first, mixed $middle, mixed $last): void {
+  $_ = shape($first, ...$middle, $last);
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (file_attribute_specification
+    attributes: (constructor_call
+      type: (simple_type_specifier
+        specifier: (name))
+      argument_list: (literal
+        expression: (single_quoted_string_literal))
+      argument_list: (literal
+        expression: (single_quoted_string_literal))))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      type: (simple_type_specifier))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (shape_expression
+            fields: (shape_splat_expression
+              expression: (variable
+                expression: (variable))))))))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      type: (simple_type_specifier))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (shape_expression
+            fields: (shape_splat_expression
+              expression: (variable
+                expression: (variable)))
+            fields: (shape_splat_expression
+              expression: (variable
+                expression: (variable)))
+            fields: (shape_splat_expression
+              expression: (variable
+                expression: (variable))))))))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      type: (simple_type_specifier))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (shape_expression
+            fields: (field_initializer
+              name: (literal
+                expression: (single_quoted_string_literal))
+              value: (literal
+                expression: (decimal_literal)))
+            fields: (field_initializer
+              name: (literal
+                expression: (single_quoted_string_literal))
+              value: (literal
+                expression: (single_quoted_string_literal)))
+            fields: (shape_splat_expression
+              expression: (variable
+                expression: (variable))))))))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      type: (simple_type_specifier))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (shape_expression
+            fields: (field_initializer
+              name: (literal
+                expression: (single_quoted_string_literal))
+              value: (literal
+                expression: (decimal_literal)))
+            fields: (shape_splat_expression
+              expression: (variable
+                expression: (variable)))
+            fields: (field_initializer
+              name: (literal
+                expression: (single_quoted_string_literal))
+              value: (literal
+                expression: (single_quoted_string_literal))))))))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      type: (simple_type_specifier))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (shape_expression
+            fields: (shape_splat_expression
+              expression: (variable
+                expression: (variable))))))
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (shape_expression
+            fields: (field_initializer
+              name: (literal
+                expression: (single_quoted_string_literal))
+              value: (literal
+                expression: (decimal_literal))))))))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      type: (simple_type_specifier))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (shape_expression
+            fields: (shape_splat_expression
+              expression: (function_call_expression
+                receiver: (variable
+                  expression: (variable))
+                argument_list: (variable
+                  expression: (variable))
+                argument_list: (variable
+                  expression: (variable)))))))
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (shape_expression
+            fields: (shape_splat_expression
+              expression: (conditional_expression
+                test: (variable
+                  expression: (variable))
+                consequence: (variable
+                  expression: (variable))
+                alternative: (variable
+                  expression: (variable))))
+            fields: (field_initializer
+              name: (literal
+                expression: (single_quoted_string_literal))
+              value: (literal
+                expression: (decimal_literal))))))))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      type: (simple_type_specifier))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (shape_expression
+            fields: (variable
+              expression: (variable))
+            fields: (shape_splat_expression
+              expression: (variable
+                expression: (variable)))
+            fields: (variable
+              expression: (variable)))))))
+  declarations: (end_of_file))
+
+========================================================================
+shape_splat_expression/expression_feature_does_not_enable_type.php
+========================================================================
+<?hh
+<<file:__EnableUnstableFeatures('shape_splat_expression')>>
+
+// Enabling expression splats must not also enable type-level splats.
+type T = shape(...shape('x' => int));
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (file_attribute_specification
+    attributes: (constructor_call
+      type: (simple_type_specifier
+        specifier: (name))
+      argument_list: (literal
+        expression: (single_quoted_string_literal))))
+  (single_line_comment)
+  declarations: (alias_declaration
+    name: (name)
+    type: (shape_type_specifier
+      fields: (shape_splat_specifier
+        type: (shape_type_specifier
+          fields: (field_specifier
+            name: (literal
+              expression: (single_quoted_string_literal))
+            type: (simple_type_specifier))))))
+  declarations: (end_of_file))
+
+========================================================================
+shape_splat_expression/missing_comma.php
+:error
+========================================================================
+<?hh
+<<file:__EnableUnstableFeatures('shape_splat_expression')>>
+
+function missing_comma(mixed $base): void {
+  $_ = shape(...$base 'b' => 2);
+}
+---
+
+
+========================================================================
+shape_splat_expression/recovery.php
+:error
+========================================================================
+<?hh
+<<file:__EnableUnstableFeatures('shape_splat_expression')>>
+
+function test_recovery(mixed $fields): void {
+  $_ = shape(, ...$fields);
+  $_ = shape(...$fields,, 'x' => 1);
+  $_ = shape('x' => 1 ...$fields);
+  $_ = shape(...,);
+  $_ = shape(_);
+}
+---
+
+
+========================================================================
+shape_splat_expression/type_feature_does_not_enable_expression.php
+========================================================================
+<?hh
+<<file:__EnableUnstableFeatures('shape_splat_concrete')>>
+
+// Enabling the type-level feature must not also enable expression splats.
+function test(mixed $fields): void {
+  $_ = shape(...$fields);
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (file_attribute_specification
+    attributes: (constructor_call
+      type: (simple_type_specifier
+        specifier: (name))
+      argument_list: (literal
+        expression: (single_quoted_string_literal))))
+  (single_line_comment)
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier)
+        name: (variable))
+      type: (simple_type_specifier))
+    body: (compound_statement
+      statements: (expression_statement
+        expression: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (shape_expression
+            fields: (shape_splat_expression
+              expression: (variable
+                expression: (variable))))))))
+  declarations: (end_of_file))
+
+========================================================================
+shape_splat_expression/unexpected_eof.php
+:error
+========================================================================
+<?hh
+<<file:__EnableUnstableFeatures('shape_splat_expression')>>
+
+function unexpected_eof(mixed $fields): void {
+  $_ = shape(...$fields,
+---
+
+
+========================================================================
+shape_splat_expression/write_context.php
+:error
+========================================================================
+<?hh
+<<file:__EnableUnstableFeatures(
+  'shape_and_tuple_destructuring',
+  'shape_field_punning',
+  'shape_splat_expression',
+)>>
+
+function test(mixed $source): void {
+  shape('x' => $x, ...) = $source;
+  foreach ($source as shape(?$value, ...)) {}
+
+  shape(...1) = $source;
+  shape('x' => $x, ...$source) = $source;
+  foreach ($source as shape(...2)) {}
+}
+---
+

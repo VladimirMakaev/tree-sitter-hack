@@ -1,0 +1,496 @@
+========================================================================
+type-refinements/alias-toplevel.php
+========================================================================
+<?hh
+
+abstract class A { abstract const ctx C; abstract const type T; }
+
+type AWithTIntSub = A with { type T as int; };
+type AWithSuperDefaults = A with { ctx C super [defaults]; };
+
+class G<T> {}
+
+type GA<Ta as A with {
+  type T = int;
+  ctx C as [globals] super [defaults];
+}> = G<Ta>;
+
+type ANoTrailingSemiSingleMember = A with { type T = int };
+type ANoTrailingSemiMultiMember = A with {
+  ctx C = [];
+  type T as arraykey
+};
+
+type AWithEmptyRefinement = A with {};
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (classish_declaration
+    name: (name)
+    body: (classish_body
+      elements: (context_const_declaration
+        name: (name))
+      elements: (type_const_declaration
+        name: (name))))
+  declarations: (alias_declaration
+    name: (name)
+    type: (type_refinement
+      type: (simple_type_specifier
+        specifier: (name))
+      members: (type_in_refinement
+        name: (name)
+        constraints: (type_constraint
+          type: (simple_type_specifier)))))
+  declarations: (alias_declaration
+    name: (name)
+    type: (type_refinement
+      type: (simple_type_specifier
+        specifier: (name))
+      members: (ctx_in_refinement
+        name: (name)
+        constraints: (context_constraint
+          ctx_list: (contexts
+            types: (simple_type_specifier
+              specifier: (name)))))))
+  declarations: (classish_declaration
+    name: (name)
+    type_parameters: (type_parameters
+      parameters: (type_parameter
+        name: (name)))
+    body: (classish_body))
+  declarations: (alias_declaration
+    name: (name)
+    generic_parameter: (type_parameters
+      parameters: (type_parameter
+        name: (name)
+        constraints: (type_constraint
+          type: (type_refinement
+            type: (simple_type_specifier
+              specifier: (name))
+            members: (type_in_refinement
+              name: (name)
+              type: (simple_type_specifier))
+            members: (ctx_in_refinement
+              name: (name)
+              constraints: (context_constraint
+                ctx_list: (contexts
+                  types: (simple_type_specifier
+                    specifier: (name))))
+              constraints: (context_constraint
+                ctx_list: (contexts
+                  types: (simple_type_specifier
+                    specifier: (name)))))))))
+    type: (generic_type_specifier
+      class_type: (name)
+      argument_list: (type_arguments
+        types: (simple_type_specifier
+          specifier: (name)))))
+  declarations: (alias_declaration
+    name: (name)
+    type: (type_refinement
+      type: (simple_type_specifier
+        specifier: (name))
+      members: (type_in_refinement
+        name: (name)
+        type: (simple_type_specifier))))
+  declarations: (alias_declaration
+    name: (name)
+    type: (type_refinement
+      type: (simple_type_specifier
+        specifier: (name))
+      members: (ctx_in_refinement
+        name: (name)
+        ctx_list: (contexts))
+      members: (type_in_refinement
+        name: (name)
+        constraints: (type_constraint
+          type: (simple_type_specifier)))))
+  declarations: (alias_declaration
+    name: (name)
+    type: (type_refinement
+      type: (simple_type_specifier
+        specifier: (name))))
+  declarations: (end_of_file))
+
+========================================================================
+type-refinements/chained-with_bad.php
+:error
+========================================================================
+<?hh
+
+interface I { const type T1; const type T2; }
+
+type TBadAmbiguous = I with { type T1 = int } with { type T1 = string };
+
+type TBadMinimal = I with {} with {};
+---
+
+
+========================================================================
+type-refinements/empty_class.php
+========================================================================
+<?hh
+
+abstract class A {
+  abstract const type T;
+}
+
+class G<T as A with {}> {}
+
+class G2<T2 as G<A with {}>> {}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (classish_declaration
+    name: (name)
+    body: (classish_body
+      elements: (type_const_declaration
+        name: (name))))
+  declarations: (classish_declaration
+    name: (name)
+    type_parameters: (type_parameters
+      parameters: (type_parameter
+        name: (name)
+        constraints: (type_constraint
+          type: (type_refinement
+            type: (simple_type_specifier
+              specifier: (name))))))
+    body: (classish_body))
+  declarations: (classish_declaration
+    name: (name)
+    type_parameters: (type_parameters
+      parameters: (type_parameter
+        name: (name)
+        constraints: (type_constraint
+          type: (generic_type_specifier
+            class_type: (name)
+            argument_list: (type_arguments
+              types: (type_refinement
+                type: (simple_type_specifier
+                  specifier: (name))))))))
+    body: (classish_body))
+  declarations: (end_of_file))
+
+========================================================================
+type-refinements/empty_fun.php
+========================================================================
+<?hh
+
+abstract class A {
+  abstract const type T;
+}
+
+function in_param_parens((A with {}) $a): void {}
+function in_param(A with {} $a): void {}
+
+function in_return(): A with {} {}
+function in_return_parens(): (A with {}) {}
+
+function in_fun_hint((function(A with {}): A with {}) $_): void {}
+
+abstract class B extends A {
+  public abstract function in_meth_type_param<Ta as A with {}>(Ta $_): void;
+  public abstract function in_meth_param(A with {} $a): A with {};
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (classish_declaration
+    name: (name)
+    body: (classish_body
+      elements: (type_const_declaration
+        name: (name))))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      parameter_list: (parameter_declaration
+        type: (tuple_type_specifier
+          types: (tuple_or_union_or_intersection_element_type_specifier
+            type: (type_refinement
+              type: (simple_type_specifier
+                specifier: (name)))))
+        name: (variable))
+      type: (simple_type_specifier))
+    body: (compound_statement))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      parameter_list: (parameter_declaration
+        type: (type_refinement
+          type: (simple_type_specifier
+            specifier: (name)))
+        name: (variable))
+      type: (simple_type_specifier))
+    body: (compound_statement))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      type: (type_refinement
+        type: (simple_type_specifier
+          specifier: (name))))
+    body: (compound_statement))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      type: (tuple_type_specifier
+        types: (tuple_or_union_or_intersection_element_type_specifier
+          type: (type_refinement
+            type: (simple_type_specifier
+              specifier: (name))))))
+    body: (compound_statement))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      parameter_list: (parameter_declaration
+        type: (closure_type_specifier
+          parameter_list: (closure_parameter_type_specifier
+            type: (type_refinement
+              type: (simple_type_specifier
+                specifier: (name))))
+          return_type: (type_refinement
+            type: (simple_type_specifier
+              specifier: (name))))
+        name: (variable))
+      type: (simple_type_specifier))
+    body: (compound_statement))
+  declarations: (classish_declaration
+    name: (name)
+    extends_list: (simple_type_specifier
+      specifier: (name))
+    body: (classish_body
+      elements: (methodish_declaration
+        function_decl_header: (function_declaration_header
+          name: (name)
+          type_parameter_list: (type_parameters
+            parameters: (type_parameter
+              name: (name)
+              constraints: (type_constraint
+                type: (type_refinement
+                  type: (simple_type_specifier
+                    specifier: (name))))))
+          parameter_list: (parameter_declaration
+            type: (simple_type_specifier
+              specifier: (name))
+            name: (variable))
+          type: (simple_type_specifier)))
+      elements: (methodish_declaration
+        function_decl_header: (function_declaration_header
+          name: (name)
+          parameter_list: (parameter_declaration
+            type: (type_refinement
+              type: (simple_type_specifier
+                specifier: (name)))
+            name: (variable))
+          type: (type_refinement
+            type: (simple_type_specifier
+              specifier: (name)))))))
+  declarations: (end_of_file))
+
+========================================================================
+type-refinements/keyword-missing_bad.php
+:error
+========================================================================
+<?hh
+
+abstract class A {
+  abstract const type T;
+
+  // returns refined A, or A and empty body?
+  public abstract function ambiguous_parse(): A {} ;
+}
+
+type TAlias = A { type T = int };
+---
+
+
+========================================================================
+type-refinements/nested_box-of-box.php
+========================================================================
+<?hh
+
+interface Box {
+  const type T;
+  function box_of_box_of_int(): Box with { type T as Box with { type T = int } };
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (classish_declaration
+    name: (name)
+    body: (classish_body
+      elements: (type_const_declaration
+        name: (name))
+      elements: (methodish_declaration
+        function_decl_header: (function_declaration_header
+          name: (name)
+          type: (type_refinement
+            type: (simple_type_specifier
+              specifier: (name))
+            members: (type_in_refinement
+              name: (name)
+              constraints: (type_constraint
+                type: (type_refinement
+                  type: (simple_type_specifier
+                    specifier: (name))
+                  members: (type_in_refinement
+                    name: (name)
+                    type: (simple_type_specifier))))))))))
+  declarations: (end_of_file))
+
+========================================================================
+type-refinements/refinement-duplicate-member.php
+:error
+========================================================================
+<?hh
+
+type A = A with { type T as int; type T = int; };
+---
+
+
+========================================================================
+type-refinements/refinement-member_bounds-missing_bad.php
+:error
+========================================================================
+<?hh
+
+interface I {}
+
+function bad_no_bounds1(I with { type T } $a): void {}
+
+function bad_no_bounds2(): I with { type T; ctx C } {}
+
+function bad_no_bounds_first(): I with { type T; ctx C = []; } {}
+
+function bad_no_bounds_last(): I with { type T as int; ctx C; } {}
+---
+
+
+========================================================================
+type-refinements/refinement-member_eq+non-eq-bounds_bad.php
+:error
+========================================================================
+<?hh
+
+interface I {}
+
+function bad_eq_and_as(): I with { type T as arraykey = int } {}
+
+function bad_eq_and_super(): I with { ctx C super [defaults] = [] } {}
+
+function bad_eq_and_both_super_and_as(
+  I with { ctx C as [read_globals] super [globals] = [globals] } $_
+): void {}
+---
+
+
+========================================================================
+type-refinements/refinement-member_extra-const_bad.php
+:error
+========================================================================
+<?hh
+
+class A {}
+
+function f(
+  A with {
+    const type T = int
+  } $_
+): void {}
+---
+
+
+========================================================================
+type-refinements/with-in-xhp-attr_good.php
+========================================================================
+<?hh
+
+class :simple-type extends XHPTest {
+  attribute bool with-b;
+}
+function simple_attr(:simple-type $obj): bool {
+  return $obj->:with-b;
+}
+
+class :nonsimple-types extends XHPTest {
+  attribute
+    ?bool with-b1,
+    ?bool with-b2;
+}
+function nonsimple_attrs(:nonsimple-types $obj): bool {
+  return $foo->:with-b1 + $foo->:with-b2;
+}
+---
+
+(script
+  declarations: (markup_section
+    suffix: (markup_suffix
+      name: (name)))
+  declarations: (classish_declaration
+    name: (XHP_class_name)
+    extends_list: (simple_type_specifier
+      specifier: (name))
+    body: (classish_body
+      elements: (xhp_class_attribute_declaration
+        attributes: (xhp_class_attribute
+          type: (simple_type_specifier)
+          name: (XHP_element_name)))))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier
+          specifier: (XHP_class_name))
+        name: (variable))
+      type: (simple_type_specifier))
+    body: (compound_statement
+      statements: (return_statement
+        expression: (member_selection_expression
+          object: (variable
+            expression: (variable))
+          name: (XHP_class_name)))))
+  declarations: (classish_declaration
+    name: (XHP_class_name)
+    extends_list: (simple_type_specifier
+      specifier: (name))
+    body: (classish_body
+      elements: (xhp_class_attribute_declaration
+        attributes: (xhp_class_attribute
+          type: (nullable_type_specifier
+            type: (simple_type_specifier))
+          name: (XHP_element_name))
+        attributes: (xhp_class_attribute
+          type: (nullable_type_specifier
+            type: (simple_type_specifier))
+          name: (XHP_element_name)))))
+  declarations: (function_declaration
+    declaration_header: (function_declaration_header
+      name: (name)
+      parameter_list: (parameter_declaration
+        type: (simple_type_specifier
+          specifier: (XHP_class_name))
+        name: (variable))
+      type: (simple_type_specifier))
+    body: (compound_statement
+      statements: (return_statement
+        expression: (binary_expression
+          left_operand: (member_selection_expression
+            object: (variable
+              expression: (variable))
+            name: (XHP_class_name))
+          right_operand: (member_selection_expression
+            object: (variable
+              expression: (variable))
+            name: (XHP_class_name))))))
+  declarations: (end_of_file))
