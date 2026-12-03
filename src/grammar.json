@@ -6372,6 +6372,14 @@
                     "name": "function_pointer_expression"
                   },
                   {
+                    "type": "SYMBOL",
+                    "name": "function_call_expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "scope_resolution_expression"
+                  },
+                  {
                     "type": "ALIAS",
                     "content": {
                       "type": "CHOICE",

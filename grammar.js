@@ -1085,7 +1085,10 @@ export default grammar({
     expression_statement: $ => choice(
       seq(optional(field('expression', $._expression)), ';'),
       seq(
+        // hh does so when the statement starts with a name or one of these
+        // type keywords; these are the expressions that start so.
         field('expression', choice($.name, $.qualified_name, $.function_pointer_expression,
+          $.function_call_expression, $.scope_resolution_expression,
           alias(choice('darray', 'dict', 'int', 'keyset', 'string', 'varray', 'vec'), $.name))),
         $._local_variable_type_end,
       ),

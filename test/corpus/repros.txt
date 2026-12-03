@@ -476,6 +476,67 @@ abstract class C { public function f()[this::T::C]: void {} }
               statements: (list))))))))
 
 ========================================================================
+elseif_without_if
+========================================================================
+<?hh
+
+// Without an `if`, hh reads `elseif (...)` as a call; before a variable, it
+// ends the statement without a `;` (and its checks reject it).
+function f(): void {
+  elseif (g()) $x = 1;
+  elseif (g());
+  Foo::bar() $y = 2;
+}
+---
+
+(script
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (single_line_comment)
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_call_expression
+              receiver: (name)
+              argument_list: (list
+                (function_call_expression
+                  receiver: (name)
+                  argument_list: (list)))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (function_call_expression
+              receiver: (name)
+              argument_list: (list
+                (function_call_expression
+                  receiver: (name)
+                  argument_list: (list)))))
+          (expression_statement
+            expression: (function_call_expression
+              receiver: (scope_resolution_expression
+                qualifier: (name)
+                name: (name))
+              argument_list: (list)))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (literal
+                expression: (decimal_literal)))))))))
+
+========================================================================
 empty_where
 ========================================================================
 <?hh
