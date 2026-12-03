@@ -5,9 +5,10 @@ modes/test_empty_mode.php
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))))
 
 ========================================================================
 modes/test_incorrect_mode_1.php
@@ -16,9 +17,10 @@ modes/test_incorrect_mode_1.php
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name))))
   (single_line_comment))
 
 ========================================================================
@@ -28,9 +30,10 @@ modes/test_incorrect_mode_2.php
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name))))
   (single_line_comment))
 
 ========================================================================
@@ -40,9 +43,10 @@ modes/test_multi_line_comment.php
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name))))
   (delimited_comment))
 
 ========================================================================
@@ -52,6 +56,7 @@ modes/test_strict_mode.php
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))))

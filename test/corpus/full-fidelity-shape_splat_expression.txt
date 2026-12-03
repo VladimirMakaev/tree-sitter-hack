@@ -21,25 +21,29 @@ function test(mixed $fields): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (shape_expression
-            fields: (shape_splat_expression
-              expression: (variable
-                expression: (variable)))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (shape_expression
+                fields: (list
+                  (shape_splat_expression
+                    expression: (variable
+                      expression: (variable))))))))))))
 
 ========================================================================
 shape_splat_expression/enabled.php
@@ -87,213 +91,240 @@ function test_punned_fields(mixed $first, mixed $middle, mixed $last): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (file_attribute_specification
-    attributes: (constructor_call
-      type: (simple_type_specifier
-        specifier: (name))
-      argument_list: (literal
-        expression: (single_quoted_string_literal))
-      argument_list: (literal
-        expression: (single_quoted_string_literal))))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (shape_expression
-            fields: (shape_splat_expression
-              expression: (variable
-                expression: (variable))))))))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (shape_expression
-            fields: (shape_splat_expression
-              expression: (variable
-                expression: (variable)))
-            fields: (shape_splat_expression
-              expression: (variable
-                expression: (variable)))
-            fields: (shape_splat_expression
-              expression: (variable
-                expression: (variable))))))))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (shape_expression
-            fields: (field_initializer
-              name: (literal
-                expression: (single_quoted_string_literal))
-              value: (literal
-                expression: (decimal_literal)))
-            fields: (field_initializer
-              name: (literal
-                expression: (single_quoted_string_literal))
-              value: (literal
-                expression: (single_quoted_string_literal)))
-            fields: (shape_splat_expression
-              expression: (variable
-                expression: (variable))))))))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (shape_expression
-            fields: (field_initializer
-              name: (literal
-                expression: (single_quoted_string_literal))
-              value: (literal
-                expression: (decimal_literal)))
-            fields: (shape_splat_expression
-              expression: (variable
-                expression: (variable)))
-            fields: (field_initializer
-              name: (literal
-                expression: (single_quoted_string_literal))
-              value: (literal
-                expression: (single_quoted_string_literal))))))))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (shape_expression
-            fields: (shape_splat_expression
-              expression: (variable
-                expression: (variable))))))
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (shape_expression
-            fields: (field_initializer
-              name: (literal
-                expression: (single_quoted_string_literal))
-              value: (literal
-                expression: (decimal_literal))))))))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (shape_expression
-            fields: (shape_splat_expression
-              expression: (function_call_expression
-                receiver: (variable
-                  expression: (variable))
-                argument_list: (variable
-                  expression: (variable))
-                argument_list: (variable
-                  expression: (variable)))))))
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (shape_expression
-            fields: (shape_splat_expression
-              expression: (conditional_expression
-                test: (variable
-                  expression: (variable))
-                consequence: (variable
-                  expression: (variable))
-                alternative: (variable
-                  expression: (variable))))
-            fields: (field_initializer
-              name: (literal
-                expression: (single_quoted_string_literal))
-              value: (literal
-                expression: (decimal_literal))))))))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (shape_expression
-            fields: (variable
-              expression: (variable))
-            fields: (shape_splat_expression
-              expression: (variable
-                expression: (variable)))
-            fields: (variable
-              expression: (variable))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (shape_expression
+                fields: (list
+                  (shape_splat_expression
+                    expression: (variable
+                      expression: (variable))))))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable))
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable))
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (shape_expression
+                fields: (list
+                  (shape_splat_expression
+                    expression: (variable
+                      expression: (variable)))
+                  (shape_splat_expression
+                    expression: (variable
+                      expression: (variable)))
+                  (shape_splat_expression
+                    expression: (variable
+                      expression: (variable))))))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (shape_expression
+                fields: (list
+                  (field_initializer
+                    name: (literal
+                      expression: (single_quoted_string_literal))
+                    value: (literal
+                      expression: (decimal_literal)))
+                  (field_initializer
+                    name: (literal
+                      expression: (single_quoted_string_literal))
+                    value: (literal
+                      expression: (single_quoted_string_literal)))
+                  (shape_splat_expression
+                    expression: (variable
+                      expression: (variable))))))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (shape_expression
+                fields: (list
+                  (field_initializer
+                    name: (literal
+                      expression: (single_quoted_string_literal))
+                    value: (literal
+                      expression: (decimal_literal)))
+                  (shape_splat_expression
+                    expression: (variable
+                      expression: (variable)))
+                  (field_initializer
+                    name: (literal
+                      expression: (single_quoted_string_literal))
+                    value: (literal
+                      expression: (single_quoted_string_literal))))))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (shape_expression
+                fields: (list
+                  (shape_splat_expression
+                    expression: (variable
+                      expression: (variable)))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (shape_expression
+                fields: (list
+                  (field_initializer
+                    name: (literal
+                      expression: (single_quoted_string_literal))
+                    value: (literal
+                      expression: (decimal_literal))))))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable))
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable))
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable))
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (shape_expression
+                fields: (list
+                  (shape_splat_expression
+                    expression: (function_call_expression
+                      receiver: (variable
+                        expression: (variable))
+                      argument_list: (list
+                        (variable
+                          expression: (variable))
+                        (variable
+                          expression: (variable)))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (shape_expression
+                fields: (list
+                  (shape_splat_expression
+                    expression: (conditional_expression
+                      test: (variable
+                        expression: (variable))
+                      consequence: (variable
+                        expression: (variable))
+                      alternative: (variable
+                        expression: (variable))))
+                  (field_initializer
+                    name: (literal
+                      expression: (single_quoted_string_literal))
+                    value: (literal
+                      expression: (decimal_literal))))))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable))
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable))
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (shape_expression
+                fields: (list
+                  (variable
+                    expression: (variable))
+                  (shape_splat_expression
+                    expression: (variable
+                      expression: (variable)))
+                  (variable
+                    expression: (variable)))))))))))
 
 ========================================================================
 shape_splat_expression/expression_feature_does_not_enable_type.php
@@ -306,25 +337,30 @@ type T = shape(...shape('x' => int));
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (file_attribute_specification
-    attributes: (constructor_call
-      type: (simple_type_specifier
-        specifier: (name))
-      argument_list: (literal
-        expression: (single_quoted_string_literal))))
-  (single_line_comment)
-  declarations: (alias_declaration
-    name: (name)
-    type: (shape_type_specifier
-      fields: (shape_splat_specifier
-        type: (shape_type_specifier
-          fields: (field_specifier
-            name: (literal
-              expression: (single_quoted_string_literal))
-            type: (simple_type_specifier)))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (single_line_comment)
+    (alias_declaration
+      name: (name)
+      type: (shape_type_specifier
+        fields: (list
+          (shape_splat_specifier
+            type: (shape_type_specifier
+              fields: (list
+                (field_specifier
+                  name: (literal
+                    expression: (single_quoted_string_literal))
+                  type: (simple_type_specifier))))))))))
 
 ========================================================================
 shape_splat_expression/missing_comma.php
@@ -369,32 +405,38 @@ function test(mixed $fields): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (file_attribute_specification
-    attributes: (constructor_call
-      type: (simple_type_specifier
-        specifier: (name))
-      argument_list: (literal
-        expression: (single_quoted_string_literal))))
-  (single_line_comment)
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier)
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (shape_expression
-            fields: (shape_splat_expression
-              expression: (variable
-                expression: (variable)))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (single_line_comment)
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier)
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (shape_expression
+                fields: (list
+                  (shape_splat_expression
+                    expression: (variable
+                      expression: (variable))))))))))))
 
 ========================================================================
 shape_splat_expression/unexpected_eof.php

@@ -12,24 +12,33 @@ abstract class GoodWithExperimental {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (file_attribute_specification
-    attributes: (constructor_call
-      type: (simple_type_specifier
-        specifier: (name))
-      argument_list: (literal
-        expression: (single_quoted_string_literal))))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      elements: (type_const_declaration
-        name: (name)
-        type_constraints: (type_constraint
-          type: (simple_type_specifier)))
-      elements: (type_const_declaration
-        name: (name)
-        type_constraints: (type_constraint
-          type: (simple_type_specifier))
-        type_specifier: (simple_type_specifier)))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (classish_declaration
+      modifiers: (list)
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (type_const_declaration
+            modifiers: (list)
+            name: (name)
+            type_constraints: (list
+              (type_constraint
+                type: (simple_type_specifier))))
+          (type_const_declaration
+            modifiers: (list)
+            name: (name)
+            type_constraints: (list
+              (type_constraint
+                type: (simple_type_specifier)))
+            type_specifier: (simple_type_specifier)))))))

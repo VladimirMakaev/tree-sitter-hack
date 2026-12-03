@@ -23,89 +23,115 @@ class ExactlyRxShallowIterator extends AtLeastRxShallowButImpureIterator {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      elements: (context_const_declaration
-        name: (name)
-        constraint: (context_constraint
-          ctx_list: (contexts
-            types: (simple_type_specifier
-              specifier: (name))))
-        constraint: (context_constraint
-          ctx_list: (contexts
-            types: (simple_type_specifier
-              specifier: (name))))
-        ctx_list: (contexts
-          types: (simple_type_specifier
-            specifier: (name))))
-      elements: (methodish_declaration
-        function_decl_header: (function_declaration_header
-          name: (name)
-          contexts: (contexts
-            types: (type_constant
-              right_type: (name)))
-          type: (simple_type_specifier))
-        function_body: (compound_statement
-          statements: (expression_statement
-            expression: (function_call_expression
-              receiver: (name)))
-          (single_line_comment)))))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      modifiers: (list)
       name: (name)
-      contexts: (contexts
-        types: (simple_type_specifier
+      body: (classish_body
+        elements: (list
+          (context_const_declaration
+            modifiers: (list)
+            name: (name)
+            constraint: (list
+              (context_constraint
+                ctx_list: (contexts
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name)))))
+              (context_constraint
+                ctx_list: (contexts
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))
+            ctx_list: (contexts
+              types: (list
+                (simple_type_specifier
+                  specifier: (name)))))
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              contexts: (contexts
+                types: (list
+                  (type_constant
+                    right_type: (name))))
+              type: (simple_type_specifier))
+            function_body: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (function_call_expression
+                    receiver: (name))))
+              (single_line_comment))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        contexts: (contexts
+          types: (list
+            (simple_type_specifier
+              specifier: (name))))
+        type: (simple_type_specifier))
+      body: (compound_statement))
+    (classish_declaration
+      name: (name)
+      extends_list: (list
+        (simple_type_specifier
           specifier: (name)))
-      type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (classish_declaration
-    name: (name)
-    extends_list: (simple_type_specifier
-      specifier: (name))
-    body: (classish_body
-      elements: (context_const_declaration
-        name: (name)
-        constraint: (context_constraint
-          ctx_list: (contexts
-            types: (simple_type_specifier
-              specifier: (name))))
-        constraint: (context_constraint
-          ctx_list: (contexts
-            types: (simple_type_specifier
-              specifier: (name))))
-        ctx_list: (contexts
-          types: (simple_type_specifier
-            specifier: (name))))))
-  declarations: (classish_declaration
-    name: (name)
-    extends_list: (simple_type_specifier
-      specifier: (name))
-    body: (classish_body
-      elements: (context_const_declaration
-        name: (name)
-        constraint: (context_constraint
-          ctx_list: (contexts
-            types: (simple_type_specifier
-              specifier: (name))))
-        constraint: (context_constraint
-          ctx_list: (contexts
-            types: (simple_type_specifier
-              specifier: (name))))
-        ctx_list: (contexts
-          types: (simple_type_specifier
-            specifier: (name))))
-      elements: (methodish_declaration
-        function_decl_header: (function_declaration_header
-          name: (name)
-          contexts: (contexts
-            types: (type_constant
-              right_type: (name)))
-          type: (simple_type_specifier))
-        function_body: (compound_statement)))))
+      body: (classish_body
+        elements: (list
+          (context_const_declaration
+            name: (name)
+            constraint: (list
+              (context_constraint
+                ctx_list: (contexts
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name)))))
+              (context_constraint
+                ctx_list: (contexts
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))
+            ctx_list: (contexts
+              types: (list
+                (simple_type_specifier
+                  specifier: (name))))))))
+    (classish_declaration
+      name: (name)
+      extends_list: (list
+        (simple_type_specifier
+          specifier: (name)))
+      body: (classish_body
+        elements: (list
+          (context_const_declaration
+            name: (name)
+            constraint: (list
+              (context_constraint
+                ctx_list: (contexts
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name)))))
+              (context_constraint
+                ctx_list: (contexts
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))
+            ctx_list: (contexts
+              types: (list
+                (simple_type_specifier
+                  specifier: (name)))))
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              contexts: (contexts
+                types: (list
+                  (type_constant
+                    right_type: (name))))
+              type: (simple_type_specifier))
+            function_body: (compound_statement)))))))
 
 ========================================================================
 coeffects/ctx_const_no_bounds.php
@@ -129,46 +155,60 @@ class ImpureIteratorImpl extends ImpureIterator {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      elements: (context_const_declaration
-        name: (name))))
-  declarations: (classish_declaration
-    name: (name)
-    extends_list: (simple_type_specifier
-      specifier: (name))
-    body: (classish_body
-      elements: (context_const_declaration
-        name: (name)
-        ctx_list: (contexts
-          types: (simple_type_specifier
-            specifier: (name))))))
-  declarations: (classish_declaration
-    name: (name)
-    extends_list: (simple_type_specifier
-      specifier: (name))
-    body: (classish_body
-      elements: (context_const_declaration
-        name: (name)
-        ctx_list: (contexts
-          types: (simple_type_specifier
-            specifier: (name))))))
-  declarations: (classish_declaration
-    name: (name)
-    extends_list: (simple_type_specifier
-      specifier: (name))
-    body: (classish_body
-      elements: (context_const_declaration
-        name: (name)
-        ctx_list: (contexts
-          types: (simple_type_specifier
-            specifier: (name))
-          types: (simple_type_specifier
-            specifier: (name)))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (context_const_declaration
+            modifiers: (list)
+            name: (name)))))
+    (classish_declaration
+      name: (name)
+      extends_list: (list
+        (simple_type_specifier
+          specifier: (name)))
+      body: (classish_body
+        elements: (list
+          (context_const_declaration
+            modifiers: (list)
+            name: (name)
+            ctx_list: (contexts
+              types: (list
+                (simple_type_specifier
+                  specifier: (name))))))))
+    (classish_declaration
+      name: (name)
+      extends_list: (list
+        (simple_type_specifier
+          specifier: (name)))
+      body: (classish_body
+        elements: (list
+          (context_const_declaration
+            modifiers: (list)
+            name: (name)
+            ctx_list: (contexts
+              types: (list
+                (simple_type_specifier
+                  specifier: (name))))))))
+    (classish_declaration
+      name: (name)
+      extends_list: (list
+        (simple_type_specifier
+          specifier: (name)))
+      body: (classish_body
+        elements: (list
+          (context_const_declaration
+            name: (name)
+            ctx_list: (contexts
+              types: (list
+                (simple_type_specifier
+                  specifier: (name))
+                (simple_type_specifier
+                  specifier: (name))))))))))
 
 ========================================================================
 coeffects/ctx_const_redeclared.php
@@ -207,42 +247,57 @@ class ImpureIterator extends Iterator {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      elements: (context_const_declaration
-        name: (name)
-        constraint: (context_constraint
-          ctx_list: (contexts)))))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      elements: (context_const_declaration
-        name: (name)
-        constraint: (context_constraint
-          ctx_list: (contexts
-            types: (simple_type_specifier
-              specifier: (name))))
-        ctx_list: (contexts
-          types: (simple_type_specifier
-            specifier: (name))))))
-  declarations: (classish_declaration
-    name: (name)
-    extends_list: (simple_type_specifier
-      specifier: (name))
-    body: (classish_body
-      elements: (context_const_declaration
-        name: (name)
-        constraint: (context_constraint
-          ctx_list: (contexts
-            types: (simple_type_specifier
-              specifier: (name))))
-        ctx_list: (contexts
-          types: (simple_type_specifier
-            specifier: (name)))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (context_const_declaration
+            modifiers: (list)
+            name: (name)
+            constraint: (list
+              (context_constraint
+                ctx_list: (contexts)))))))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (context_const_declaration
+            modifiers: (list)
+            name: (name)
+            constraint: (list
+              (context_constraint
+                ctx_list: (contexts
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))
+            ctx_list: (contexts
+              types: (list
+                (simple_type_specifier
+                  specifier: (name))))))))
+    (classish_declaration
+      name: (name)
+      extends_list: (list
+        (simple_type_specifier
+          specifier: (name)))
+      body: (classish_body
+        elements: (list
+          (context_const_declaration
+            modifiers: (list)
+            name: (name)
+            constraint: (list
+              (context_constraint
+                ctx_list: (contexts
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))
+            ctx_list: (contexts
+              types: (list
+                (simple_type_specifier
+                  specifier: (name))))))))))
 
 ========================================================================
 coeffects/ctx_list_anon.php
@@ -258,63 +313,73 @@ function anons_with_ctx_list(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (anonymous_function
-            ctx_list: (contexts
-              types: (simple_type_specifier
-                specifier: (name)))
-            type: (simple_type_specifier)
-            use: (anonymous_function_use_clause)
-            body: (compound_statement
-              statements: (return_statement
-                expression: (literal
-                  expression: (decimal_literal)))))))
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (literal
-            expression: (decimal_literal))))
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (anonymous_function
-            ctx_list: (contexts
-              types: (simple_type_specifier
-                specifier: (name)))
-            use: (anonymous_function_use_clause
-              variables: (variable))
-            body: (compound_statement
-              statements: (return_statement
-                expression: (variable
-                  expression: (variable)))))))
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (anonymous_function
-            ctx_list: (contexts
-              types: (simple_type_specifier
-                specifier: (name)))
-            type: (simple_type_specifier)
-            use: (anonymous_function_use_clause
-              variables: (variable))
-            body: (compound_statement
-              statements: (return_statement
-                expression: (variable
-                  expression: (variable))))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (anonymous_function
+                ctx_list: (contexts
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))
+                type: (simple_type_specifier)
+                use: (anonymous_function_use_clause)
+                body: (compound_statement
+                  statements: (list
+                    (return_statement
+                      expression: (literal
+                        expression: (decimal_literal))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (anonymous_function
+                ctx_list: (contexts
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))
+                use: (anonymous_function_use_clause
+                  variables: (list
+                    (variable)))
+                body: (compound_statement
+                  statements: (list
+                    (return_statement
+                      expression: (variable
+                        expression: (variable))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (anonymous_function
+                ctx_list: (contexts
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))
+                type: (simple_type_specifier)
+                use: (anonymous_function_use_clause
+                  variables: (list
+                    (variable)))
+                body: (compound_statement
+                  statements: (list
+                    (return_statement
+                      expression: (variable
+                        expression: (variable)))))))))))))
 
 ========================================================================
 coeffects/effect_encapsulation.php
@@ -334,60 +399,76 @@ newctx U as [a] = [];
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (file_attribute_specification
-    attributes: (constructor_call
-      type: (simple_type_specifier
-        specifier: (name))
-      argument_list: (literal
-        expression: (single_quoted_string_literal))))
-  declarations: (context_alias_declaration
-    name: (name)
-    as_constraint: (context_constraint
-      ctx_list: (contexts
-        types: (simple_type_specifier
-          specifier: (name))))
-    context: (contexts
-      types: (simple_type_specifier
-        specifier: (name))))
-  declarations: (context_alias_declaration
-    name: (name)
-    as_constraint: (context_constraint
-      ctx_list: (contexts
-        types: (simple_type_specifier
-          specifier: (name))
-        types: (simple_type_specifier
-          specifier: (name))))
-    context: (contexts
-      types: (simple_type_specifier
-        specifier: (name))))
-  declarations: (context_alias_declaration
-    name: (name)
-    as_constraint: (context_constraint
-      ctx_list: (contexts
-        types: (simple_type_specifier
-          specifier: (name))))
-    context: (contexts
-      types: (simple_type_specifier
-        specifier: (name))
-      types: (simple_type_specifier
-        specifier: (name))))
-  declarations: (context_alias_declaration
-    name: (name)
-    as_constraint: (context_constraint
-      ctx_list: (contexts))
-    context: (contexts
-      types: (simple_type_specifier
-        specifier: (name))))
-  declarations: (context_alias_declaration
-    name: (name)
-    as_constraint: (context_constraint
-      ctx_list: (contexts
-        types: (simple_type_specifier
-          specifier: (name))))
-    context: (contexts)))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (context_alias_declaration
+      name: (name)
+      as_constraint: (list
+        (context_constraint
+          ctx_list: (contexts
+            types: (list
+              (simple_type_specifier
+                specifier: (name))))))
+      context: (contexts
+        types: (list
+          (simple_type_specifier
+            specifier: (name)))))
+    (context_alias_declaration
+      name: (name)
+      as_constraint: (list
+        (context_constraint
+          ctx_list: (contexts
+            types: (list
+              (simple_type_specifier
+                specifier: (name))
+              (simple_type_specifier
+                specifier: (name))))))
+      context: (contexts
+        types: (list
+          (simple_type_specifier
+            specifier: (name)))))
+    (context_alias_declaration
+      name: (name)
+      as_constraint: (list
+        (context_constraint
+          ctx_list: (contexts
+            types: (list
+              (simple_type_specifier
+                specifier: (name))))))
+      context: (contexts
+        types: (list
+          (simple_type_specifier
+            specifier: (name))
+          (simple_type_specifier
+            specifier: (name)))))
+    (context_alias_declaration
+      name: (name)
+      as_constraint: (list
+        (context_constraint
+          ctx_list: (contexts)))
+      context: (contexts
+        types: (list
+          (simple_type_specifier
+            specifier: (name)))))
+    (context_alias_declaration
+      name: (name)
+      as_constraint: (list
+        (context_constraint
+          ctx_list: (contexts
+            types: (list
+              (simple_type_specifier
+                specifier: (name))))))
+      context: (contexts))))
 
 ========================================================================
 coeffects/effect_encapsulation_parse_error.php

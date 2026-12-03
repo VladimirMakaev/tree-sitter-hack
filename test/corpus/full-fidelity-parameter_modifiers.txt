@@ -52,24 +52,30 @@ class C1 {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      (single_line_comment)
-      elements: (methodish_declaration
-        function_decl_header: (function_declaration_header
-          name: (name)
-          parameter_list: (parameter_declaration
-            type: (simple_type_specifier)
-            name: (variable))
-          type: (simple_type_specifier))
-        function_body: (compound_statement
-          statements: (echo_statement
-            expressions: (variable
-              expression: (variable))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        (single_line_comment)
+        elements: (list
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              parameter_list: (list
+                (parameter_declaration
+                  type: (simple_type_specifier)
+                  name: (variable)))
+              type: (simple_type_specifier))
+            function_body: (compound_statement
+              statements: (list
+                (echo_statement
+                  expressions: (list
+                    (variable
+                      expression: (variable))))))))))))
 
 ========================================================================
 parameter_modifiers/parameter_modifiers_optional_inout.php

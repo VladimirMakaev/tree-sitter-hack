@@ -110,54 +110,64 @@ case type CT5<+Tout, -Tin, T> = null;
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (case_type_declaration
-    name: (name)
-    variants: (case_type_variant
-      type: (vector_type_specifier
-        type: (simple_type_specifier))))
-  declarations: (case_type_declaration
-    name: (name)
-    bounds: (simple_type_specifier)
-    bounds: (simple_type_specifier)
-    variants: (case_type_variant
-      type: (simple_type_specifier)))
-  declarations: (case_type_declaration
-    name: (name)
-    bounds: (simple_type_specifier
-      specifier: (name))
-    variants: (case_type_variant
-      type: (simple_type_specifier))
-    variants: (case_type_variant
-      type: (simple_type_specifier))
-    variants: (case_type_variant
-      type: (simple_type_specifier)))
-  declarations: (case_type_declaration
-    name: (name)
-    variants: (case_type_variant
-      type: (simple_type_specifier))
-    variants: (case_type_variant
-      type: (simple_type_specifier))
-    variants: (case_type_variant
-      type: (simple_type_specifier)))
-  declarations: (case_type_declaration
-    attribute_spec: (old_attribute_specification
-      attributes: (constructor_call
-        type: (name))
-      attributes: (constructor_call
-        type: (name)))
-    name: (name)
-    generic_parameter: (type_parameters
-      parameters: (type_parameter
-        name: (name))
-      parameters: (type_parameter
-        name: (name))
-      parameters: (type_parameter
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
         name: (name)))
-    variants: (case_type_variant
-      type: (simple_type_specifier))))
+    (case_type_declaration
+      name: (name)
+      variants: (list
+        (case_type_variant
+          type: (vector_type_specifier
+            type: (simple_type_specifier)))))
+    (case_type_declaration
+      name: (name)
+      bounds: (list
+        (simple_type_specifier)
+        (simple_type_specifier))
+      variants: (list
+        (case_type_variant
+          type: (simple_type_specifier))))
+    (case_type_declaration
+      name: (name)
+      bounds: (list
+        (simple_type_specifier
+          specifier: (name)))
+      variants: (list
+        (case_type_variant
+          type: (simple_type_specifier))
+        (case_type_variant
+          type: (simple_type_specifier))
+        (case_type_variant
+          type: (simple_type_specifier))))
+    (case_type_declaration
+      name: (name)
+      variants: (list
+        (case_type_variant
+          type: (simple_type_specifier))
+        (case_type_variant
+          type: (simple_type_specifier))
+        (case_type_variant
+          type: (simple_type_specifier))))
+    (case_type_declaration
+      attribute_spec: (old_attribute_specification
+        attributes: (list
+          (constructor_call
+            type: (name))
+          (constructor_call
+            type: (name))))
+      name: (name)
+      generic_parameter: (type_parameters
+        parameters: (list
+          (type_parameter
+            name: (name))
+          (type_parameter
+            name: (name))
+          (type_parameter
+            name: (name))))
+      variants: (list
+        (case_type_variant
+          type: (simple_type_specifier))))))
 
 ========================================================================
 case_types/case_types_modules.php

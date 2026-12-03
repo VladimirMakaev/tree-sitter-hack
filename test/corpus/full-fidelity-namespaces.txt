@@ -62,22 +62,25 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (function_call_expression
-            receiver: (qualified_name
-              parts: (name)
-              parts: (name))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_call_expression
+                receiver: (qualified_name
+                  parts: (list
+                    (name)
+                    (name)))))))))))
 
 ========================================================================
 namespaces/reserved_namespace_token.php

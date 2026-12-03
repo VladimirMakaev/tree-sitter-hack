@@ -101,12 +101,12 @@ function anyCase(word) {
 
 function functionHeader($, named, modifiers) {
   return seq(
-    optional(field('modifiers', modifiers)),
+    optional(field('modifiers', alias(modifiers, $.list))),
     'function',
     ...(named ? [field('name', choice($.name, '__construct'))] : []),
     optional(field('type_parameter_list', $.type_parameters)),
     '(',
-    parameterList($, 'parameter_list'),
+    optional(field('parameter_list', list($, '_parameters'))),
     ')',
     optional(field('contexts', $.contexts)),
     optional($._return_type),
@@ -119,12 +119,12 @@ function listMembers(member) {
   return choice(seq(optional(member), repeat1(seq(',', optional(member)))), member);
 }
 
-function cxIntrinsic($, keyword, member) {
+function cxIntrinsic($, keyword, members) {
   return seq(
     keyword,
     optional(field('explicit_type', $.type_arguments)),
     '[',
-    commaList('members', member),
+    optional(field('members', list($, members))),
     ']',
   );
 }
@@ -135,11 +135,11 @@ function classishNameAndParents($, canExtend, canImplement) {
     optional(field('type_parameters', $.type_parameters)),
     ...(canExtend ? [optional(seq(
       field('extends_keyword', 'extends'),
-      field('extends_list', commaSep1Trailing($._type_specifier)),
+      field('extends_list', list($, '_type_specifier_list')),
     ))] : []),
     ...(canImplement ? [optional(seq(
       field('implements_keyword', 'implements'),
-      field('implements_list', commaSep1Trailing($._type_specifier)),
+      field('implements_list', list($, '_type_specifier_list')),
     ))] : []),
   ];
 }
@@ -159,12 +159,14 @@ function commaSep1Trailing(rule) {
 }
 
 // A possibly empty comma list in field `name`.
-function parameterList($, name) {
-  return commaList(name, $.parameter_declaration);
-}
-
 function commaList(name, rule) {
   return optional(field(name, commaSep1Trailing(rule)));
+}
+
+// hh wraps every non-empty list in a `list` node (its `list_item`s are
+// flattened into it): `name` is the hidden rule of the items and separators.
+function list($, name) {
+  return alias($[name], $.list);
 }
 
 export default grammar({
@@ -346,6 +348,20 @@ export default grammar({
     [$._list_members, $._lvalue_list],
     [$.list_expression, $._lvalue_list],
     [$._namespace_use, $._declaration],
+    [$.enum_class_declaration, $.const_declaration, $.classish_declaration],
+    [$._list_members, $._lvalue_list_members],
+    [$._qualified_name_parts],
+    [$._shape_expression_fields],
+    [$._type_specifier_list, $._type_arguments_types],
+    [$.keyset_type_specifier, $._type_arguments_types],
+    [$._shape_expression_fields, $._shape_type_specifier_fields],
+    [$.varray_type_specifier, $._type_arguments_types],
+    [$.vector_type_specifier, $._type_arguments_types],
+    [$._expression, $._qualified_name_parts],
+    [$.simple_type_specifier, $._qualified_name_parts],
+    [$._shape_type_specifier_fields],
+    [$.simple_type_specifier, $._trait_use_names],
+    [$.darray_type_specifier, $._type_arguments_types],
     // (end of conflicts)
   ],
 
@@ -357,16 +373,19 @@ export default grammar({
     // leaves it out (README.md: Differences).
     // Once a file has a namespace in braces, all its code is in such
     // namespaces (but `use`, file attributes and `module`).
-    script: $ => seq(
-      optional(field('declarations', $.markup_section)),
-      choice(
-        repeat(field('declarations', choice($._declaration, $._metavariable_name))),
-        seq(
-          repeat(field('declarations', $._namespace_use)),
-          field('declarations', alias($._bracketed_namespace, $.namespace_declaration)),
-          repeat(field('declarations', choice(alias($._bracketed_namespace, $.namespace_declaration),
-            $._namespace_use))),
-        ),
+    script: $ => optional(field('declarations', list($, '_script_declarations'))),
+
+    _script_declarations: $ => choice(
+      seq($.markup_section, optional($._script_body)),
+      $._script_body,
+    ),
+
+    _script_body: $ => choice(
+      repeat1(choice($._declaration, $._metavariable_name)),
+      seq(
+        repeat($._namespace_use),
+        alias($._bracketed_namespace, $.namespace_declaration),
+        repeat(choice(alias($._bracketed_namespace, $.namespace_declaration), $._namespace_use)),
       ),
     ),
 
@@ -424,27 +443,12 @@ export default grammar({
     XHP_category_name: _ => new RegExp('%' + XHP_NAME),
     XHP_string_literal: _ => /"[^"]*"/,
 
-    qualified_name: $ => choice(
-      seq(
-        optional(field('parts', '\\')),
-        field('parts', choice($.name, 'namespace')),
-        repeat1(seq(field('parts', '\\'), field('parts', $.name))),
-      ),
-      seq(field('parts', '\\'), field('parts', $.name)),
-    ),
+    qualified_name: $ => field('parts', list($, '_qualified_name_parts')),
 
     // A qualified name that ends with `\`, before the braces of a group use.
-    _group_use_prefix: $ => seq(
-      optional(field('parts', '\\')),
-      field('parts', choice($.name, 'namespace')),
-      repeat(seq(field('parts', '\\'), field('parts', $.name))),
-      field('parts', '\\'),
-    ),
+    _group_use_prefix: $ => field('parts', list($, '_group_use_prefix_parts')),
 
-    module_name: $ => seq(
-      field('parts', $.name),
-      repeat(seq(field('parts', '.'), field('parts', $.name))),
-    ),
+    module_name: $ => field('parts', list($, '_module_name_parts')),
 
     _class_name: $ => choice($.name, $.qualified_name),
 
@@ -486,13 +490,13 @@ export default grammar({
       '<<',
       'file',
       ':',
-      field('attributes', commaSep1Trailing($.constructor_call)),
+      field('attributes', list($, '_file_attribute_specification_attributes')),
       '>>',
     ),
 
     old_attribute_specification: $ => seq(
       '<<',
-      field('attributes', commaSep1Trailing($.constructor_call)),
+      field('attributes', list($, '_file_attribute_specification_attributes')),
       '>>',
     ),
 
@@ -512,17 +516,17 @@ export default grammar({
       optional(field('attribute_spec', $.old_attribute_specification)),
       choice(
         seq(
-          optional(field('modifiers', $._toplevel_modifiers)),
+          optional(field('modifiers', alias($._toplevel_modifiers, $.list))),
           field('keyword', 'type'),
           field('name', $.name),
           optional(field('generic_parameter', $.type_parameters)),
         ),
         seq(
-          choice(optional(field('modifiers', $._toplevel_modifiers)), field('module_kw_opt', 'module')),
+          choice(optional(field('modifiers', alias($._toplevel_modifiers, $.list))), field('module_kw_opt', 'module')),
           field('keyword', 'newtype'),
           field('name', $.name),
           optional(field('generic_parameter', $.type_parameters)),
-          repeat(field('constraint', $.type_constraint)),
+          optional(field('constraint', list($, '_alias_declaration_constraint'))),
         ),
       ),
       '=',
@@ -537,24 +541,21 @@ export default grammar({
       'newctx',
       field('name', $.name),
       optional(field('generic_parameter', $.type_parameters)),
-      repeat(field('as_constraint', $.context_constraint)),
+      optional(field('as_constraint', list($, '_context_alias_declaration_as_constraint'))),
       optional(seq('=', field('context', $.contexts))),
       ';',
     ),
 
     case_type_declaration: $ => seq(
       optional(field('attribute_spec', $.old_attribute_specification)),
-      optional(field('modifiers', $._toplevel_modifiers)),
+      optional(field('modifiers', alias($._toplevel_modifiers, $.list))),
       'case',
       'type',
       field('name', $.name),
       optional(field('generic_parameter', $.type_parameters)),
-      optional(seq('as', field('bounds', commaSep1Trailing($._type_specifier)))),
+      optional(seq('as', field('bounds', list($, '_type_specifier_list')))),
       '=',
-      field('variants', choice(
-        seq($.case_type_variant, repeat($._case_type_variant_with_bar)),
-        repeat1($._case_type_variant_with_bar),
-      )),
+      field('variants', list($, '_case_type_variants')),
       ';',
     ),
 
@@ -573,21 +574,21 @@ export default grammar({
 
     enum_declaration: $ => seq(
       optional(field('attribute_spec', $.old_attribute_specification)),
-      optional(field('modifiers', $._toplevel_modifiers)),
+      optional(field('modifiers', alias($._toplevel_modifiers, $.list))),
       'enum',
       field('name', $.name),
       ':',
       field('base', $._type_specifier),
       optional(field('type', $.type_constraint)),
       '{',
-      repeat(field('use_clauses', $.enum_use)),
-      repeat(field('enumerators', choice($.enumerator, $._metavariable_name))),
+      optional(field('use_clauses', list($, '_enum_declaration_use_clauses'))),
+      optional(field('enumerators', list($, '_enum_declaration_enumerators'))),
       '}',
     ),
 
     enum_use: $ => seq(
       'use',
-      field('names', commaSep1Trailing($._type_specifier)),
+      field('names', list($, '_type_specifier_list')),
       ';',
     ),
 
@@ -602,7 +603,7 @@ export default grammar({
 
     enum_class_declaration: $ => seq(
       optional(field('attribute_spec', $.old_attribute_specification)),
-      optional(field('modifiers', repeat1(choice('abstract', 'internal', 'public')))),
+      optional(field('modifiers', list($, '_enum_class_modifiers'))),
       'enum',
       'class',
       field('name', $.name),
@@ -610,15 +611,15 @@ export default grammar({
       field('base', $._type_specifier),
       optional(seq(
         'extends',
-        field('extends_list', commaSep1Trailing($._type_specifier)),
+        field('extends_list', list($, '_type_specifier_list')),
       )),
       '{',
-      repeat(field('elements', choice($.enum_class_enumerator, $.type_const_declaration, $._metavariable_name))),
+      optional(field('elements', list($, '_enum_class_declaration_elements'))),
       '}',
     ),
 
     enum_class_enumerator: $ => seq(
-      repeat(field('modifiers', 'abstract')),
+      optional(field('modifiers', list($, '_abstract_modifiers'))),
       field('type', $._type_specifier),
       field('name', choice($.name, alias($._keyword_as_name, $.name))),
       optional(field('initializer', $.simple_initializer)),
@@ -647,8 +648,7 @@ export default grammar({
 
     namespace_body: $ => seq(
       '{',
-      repeat(field('declarations', choice($._declaration, alias($._bracketed_namespace, $.namespace_declaration),
-        $._metavariable_name))),
+      optional(field('declarations', list($, '_namespace_body_declarations'))),
       '}',
     ),
 
@@ -660,7 +660,7 @@ export default grammar({
     namespace_use_declaration: $ => seq(
       'use',
       optional(field('kind', $._namespace_use_kind)),
-      field('clauses', commaSep1Trailing($.namespace_use_clause)),
+      field('clauses', list($, '_namespace_use_declaration_clauses')),
       ';',
     ),
 
@@ -669,7 +669,7 @@ export default grammar({
       optional(field('kind', $._namespace_use_kind)),
       field('prefix', alias($._group_use_prefix, $.qualified_name)),
       '{',
-      field('clauses', commaSep1Trailing($.namespace_use_clause)),
+      field('clauses', list($, '_namespace_use_declaration_clauses')),
       '}',
       ';',
     ),
@@ -702,15 +702,15 @@ export default grammar({
         optional(field('attribute_spec', $.old_attribute_specification)),
         'const',
         optional(field('type_specifier', $._type_specifier)),
-        field('declarators', commaSep1Trailing($.constant_declarator)),
+        field('declarators', list($, '_const_declaration_declarators')),
         ';',
       ),
       seq(
         optional(field('attribute_spec', $.old_attribute_specification)),
-        field('modifiers', 'abstract'),
+        field('modifiers', list($, '_abstract_modifiers')),
         'const',
         optional(field('type_specifier', $._type_specifier)),
-        field('declarators', commaSep1Trailing(alias($._abstract_constant_declarator, $.constant_declarator))),
+        field('declarators', list($, '_const_declaration_declarators2')),
         ';',
       ),
     ),
@@ -746,7 +746,7 @@ export default grammar({
     _nameless_function_header: $ => functionHeader($, false, $._modifiers),
 
     // A function takes only `async`, `internal` and `public`.
-    _toplevel_function_header: $ => functionHeader($, true, repeat1(choice('async', 'internal', 'public'))),
+    _toplevel_function_header: $ => functionHeader($, true, $._function_modifiers),
 
     _return_type: $ => seq(
       ':',
@@ -784,7 +784,7 @@ export default grammar({
 
     contexts: $ => seq(
       '[',
-      commaList('types', $._context),
+      optional(field('types', list($, '_contexts_types'))),
       ']',
     ),
 
@@ -810,7 +810,7 @@ export default grammar({
 
     where_clause: $ => seq(
       'where',
-      field('constraints', commaSep1Trailing($.where_constraint)),
+      field('constraints', list($, '_where_clause_constraints')),
     ),
 
     where_constraint: $ => seq(
@@ -827,18 +827,18 @@ export default grammar({
       optional(field('attribute', $.old_attribute_specification)),
       choice(
         seq(
-          optional(field('modifiers', repeat1(choice('abstract', 'final', 'internal', 'public')))),
+          optional(field('modifiers', list($, '_class_modifiers'))),
           optional(field('xhp', 'xhp')),
           field('keyword', 'class'),
           ...classishNameAndParents($, true, true),
         ),
         seq(
-          optional(field('modifiers', $._toplevel_modifiers)),
+          optional(field('modifiers', alias($._toplevel_modifiers, $.list))),
           field('keyword', 'interface'),
           ...classishNameAndParents($, true, false),
         ),
         seq(
-          optional(field('modifiers', $._toplevel_modifiers)),
+          optional(field('modifiers', alias($._toplevel_modifiers, $.list))),
           field('keyword', 'trait'),
           ...classishNameAndParents($, false, true),
         ),
@@ -864,7 +864,7 @@ export default grammar({
 
     classish_body: $ => seq(
       '{',
-      repeat(field('elements', choice($._classish_element, $._metavariable_name))),
+      optional(field('elements', list($, '_classish_body_elements'))),
       '}',
     ),
 
@@ -911,9 +911,9 @@ export default grammar({
 
     property_declaration: $ => seq(
       optional(field('attribute_spec', $.old_attribute_specification)),
-      field('modifiers', $._property_modifiers),
+      field('modifiers', alias($._property_modifiers, $.list)),
       optional(field('type', $._property_type)),
-      field('declarators', commaSep1Trailing($.property_declarator)),
+      field('declarators', list($, '_property_declaration_declarators')),
       ';',
     ),
 
@@ -936,12 +936,12 @@ export default grammar({
 
     type_const_declaration: $ => seq(
       optional(field('attribute_spec', $.old_attribute_specification)),
-      optional(field('modifiers', 'abstract')),
+      optional(field('modifiers', list($, '_abstract_modifiers'))),
       'const',
       'type',
       field('name', $.name),
       optional(field('type_parameters', $.type_parameters)),
-      repeat(field('type_constraints', $.type_constraint)),
+      optional(field('type_constraints', list($, '_alias_declaration_constraint'))),
       optional(seq('=', field('type_specifier', $._type_specifier))),
       ';',
     ),
@@ -949,19 +949,19 @@ export default grammar({
     context_const_declaration: $ => seq(
       // hh's parser accepts an attribute here but drops it from its tree.
       optional($.old_attribute_specification),
-      optional(field('modifiers', $._modifiers)),
+      optional(field('modifiers', alias($._modifiers, $.list))),
       'const',
       'ctx',
       field('name', $.name),
       optional(field('type_parameters', $.type_parameters)),
-      repeat(field('constraint', $.context_constraint)),
+      optional(field('constraint', list($, '_context_alias_declaration_as_constraint'))),
       optional(seq('=', field('ctx_list', $.contexts))),
       ';',
     ),
 
     trait_use: $ => seq(
       'use',
-      field('names', commaSep1Trailing(choice($._type_specifier, prec(1, $.XHP_class_name)))),
+      field('names', list($, '_trait_use_names')),
       ';',
     ),
 
@@ -985,7 +985,7 @@ export default grammar({
 
     xhp_class_attribute_declaration: $ => seq(
       'attribute',
-      field('attributes', commaSep1Trailing(choice($.xhp_class_attribute, $.xhp_simple_class_attribute))),
+      field('attributes', list($, '_xhp_class_attribute_declaration_attributes')),
       ';',
     ),
 
@@ -1004,7 +1004,7 @@ export default grammar({
       optional(field('like', '~')),
       'enum',
       '{',
-      field('values', commaSep1Trailing($.literal)),
+      field('values', list($, '_xhp_enum_type_values')),
       '}',
     ),
 
@@ -1014,7 +1014,7 @@ export default grammar({
 
     xhp_category_declaration: $ => seq(
       'category',
-      field('categories', commaSep1Trailing($.XHP_category_name)),
+      field('categories', list($, '_xhp_category_declaration_categories')),
       ';',
     ),
 
@@ -1035,7 +1035,7 @@ export default grammar({
 
     xhp_children_parenthesized_list: $ => seq(
       '(',
-      field('xhp_children', commaSep1Trailing($._xhp_children_expression)),
+      field('xhp_children', list($, '_xhp_children_parenthesized_list_xhp_children')),
       ')',
     ),
 
@@ -1085,13 +1085,13 @@ export default grammar({
 
     _function_block: $ => seq(
       '{',
-      repeat(field('statements', choice($._statement, $.using_statement_function_scoped, $._metavariable_name))),
+      optional(field('statements', list($, '_function_block_statements'))),
       '}',
     ),
 
     compound_statement: $ => seq(
       '{',
-      repeat(field('statements', choice($._statement, $._metavariable_name))),
+      optional(field('statements', list($, '_compound_statement_statements'))),
       '}',
     ),
 
@@ -1233,11 +1233,11 @@ export default grammar({
     for_statement: $ => seq(
       'for',
       '(',
-      commaList('initializer', $._statement_expression),
+      optional(field('initializer', list($, '_for_statement_initializer'))),
       ';',
       optional(field('control', $._expression)),
       ';',
-      commaList('end_of_loop', $._statement_expression),
+      optional(field('end_of_loop', list($, '_for_statement_initializer'))),
       ')',
       field('body', $._statement),
     ),
@@ -1260,13 +1260,13 @@ export default grammar({
       field('expression', $._expression),
       ')',
       '{',
-      repeat(field('sections', choice($.switch_section, $._metavariable_name))),
+      optional(field('sections', list($, '_switch_statement_sections'))),
       '}',
     ),
 
     switch_section: $ => prec.right(seq(
-      repeat1(field('labels', choice($.case_label, $.default_label))),
-      repeat(field('statements', choice($._statement, $._metavariable_name))),
+      field('labels', list($, '_switch_section_labels')),
+      optional(field('statements', list($, '_compound_statement_statements'))),
       optional(field('fallthrough', $.switch_fallthrough)),
     )),
 
@@ -1288,7 +1288,7 @@ export default grammar({
       field('expression', $._expression),
       ')',
       '{',
-      repeat1(field('arms', choice($.match_statement_arm, $._metavariable_name))),
+      field('arms', list($, '_match_statement_arms')),
       '}',
     )),
 
@@ -1308,7 +1308,7 @@ export default grammar({
 
     constructor_pattern: $ => seq(
       field('constructor', $._class_name),
-      optional(seq('(', commaList('members', $._pattern), ')')),
+      optional(seq('(', optional(field('members', list($, '_constructor_pattern_members'))), ')')),
     ),
 
     refinement_pattern: $ => seq(
@@ -1320,7 +1320,7 @@ export default grammar({
     try_statement: $ => seq(
       'try',
       field('compound_statement', $.compound_statement),
-      repeat(field('catch_clauses', $.catch_clause)),
+      optional(field('catch_clauses', list($, '_try_statement_catch_clauses'))),
       optional(field('finally_clause', $.finally_clause)),
     ),
 
@@ -1358,7 +1358,7 @@ export default grammar({
 
     echo_statement: $ => seq(
       'echo',
-      field('expressions', commaSep1Trailing($._expression)),
+      field('expressions', list($, '_echo_statement_expressions')),
       ';',
     ),
 
@@ -1370,14 +1370,14 @@ export default grammar({
 
     _concurrent_block: $ => seq(
       '{',
-      repeat1(field('statements', choice($.expression_statement, $._metavariable_name))),
+      field('statements', list($, '_concurrent_block_statements')),
       '}',
     ),
 
     unset_statement: $ => seq(
       'unset',
       '(',
-      commaList('variables', $._unset_target),
+      optional(field('variables', list($, '_unset_statement_variables'))),
       ')',
       ';',
     ),
@@ -1386,7 +1386,7 @@ export default grammar({
       optional(field('await_keyword', 'await')),
       'using',
       '(',
-      field('expressions', commaSep1Trailing($._statement_expression)),
+      field('expressions', list($, '_for_statement_initializer')),
       ')',
       field('body', $.compound_statement),
     ),
@@ -1499,14 +1499,14 @@ export default grammar({
         $._collection_values,
         field('name', $._collection_name),
         '{',
-        commaList('initializers', $._constant_expression),
+        optional(field('initializers', list($, '_cx_members'))),
         '}',
       ),
       seq(
         $._collection_keys_and_values,
         field('name', $._collection_name),
         '{',
-        commaList('initializers', alias($._cx_element, $.element_initializer)),
+        optional(field('initializers', list($, '_cx_elements'))),
         '}',
       ),
     ),
@@ -1520,23 +1520,20 @@ export default grammar({
     _cx_tuple: $ => seq(
       'tuple',
       '(',
-      optional(field('items', commaSep1Trailing($._constant_expression))),
+      optional(field('items', list($, '_cx_members'))),
       ')',
     ),
 
-    _cx_vec: $ => cxIntrinsic($, 'vec', $._constant_expression),
-    _cx_keyset: $ => cxIntrinsic($, 'keyset', $._constant_expression),
-    _cx_varray: $ => cxIntrinsic($, 'varray', $._constant_expression),
-    _cx_dict: $ => cxIntrinsic($, 'dict', alias($._cx_element, $.element_initializer)),
-    _cx_darray: $ => cxIntrinsic($, 'darray', alias($._cx_element, $.element_initializer)),
+    _cx_vec: $ => cxIntrinsic($, 'vec', '_cx_members'),
+    _cx_keyset: $ => cxIntrinsic($, 'keyset', '_cx_members'),
+    _cx_varray: $ => cxIntrinsic($, 'varray', '_cx_members'),
+    _cx_dict: $ => cxIntrinsic($, 'dict', '_cx_elements'),
+    _cx_darray: $ => cxIntrinsic($, 'darray', '_cx_elements'),
 
     _cx_shape: $ => seq(
       'shape',
       '(',
-      optional(field('fields', commaSep1Trailing(choice(
-        alias($._cx_field, $.field_initializer),
-        alias($._cx_shape_splat, $.shape_splat_expression),
-      )))),
+      optional(field('fields', list($, '_cx_shape_fields'))),
       ')',
     ),
 
@@ -1570,7 +1567,7 @@ export default grammar({
       )),
       optional(field('type_args', $.type_arguments)),
       '(',
-      commaList('argument_list', $._constant_expression),
+      optional(field('argument_list', list($, '_cx_members'))),
       ')',
     )),
 
@@ -1657,8 +1654,8 @@ export default grammar({
       $.nowdoc_string_literal,
       $._boolean_literal,
       $._null,
-      $._interpolated_string,
-      $._interpolated_heredoc,
+      list($, '_interpolated_string'),
+      list($, '_interpolated_heredoc'),
     )),
 
     _plain_string_literal: $ => field('expression', choice($.single_quoted_string_literal,
@@ -1733,7 +1730,7 @@ export default grammar({
     _prefixed_string_literal: $ => field('expression', choice(
       $.single_quoted_string_literal,
       $.double_quoted_string_literal,
-      $._interpolated_string,
+      list($, '_interpolated_string'),
     )),
 
     // The scanner closes an expression tree at a backtick that can close it,
@@ -1753,14 +1750,14 @@ export default grammar({
         $._collection_values,
         field('name', $._collection_name),
         '{',
-        commaList('initializers', $._expression),
+        optional(field('initializers', list($, '_echo_statement_expressions'))),
         '}',
       ),
       seq(
         $._collection_keys_and_values,
         field('name', $._collection_name),
         '{',
-        commaList('initializers', $.element_initializer),
+        optional(field('initializers', list($, '_collection_literal_expression_initializers2'))),
         '}',
       ),
       // In an expression tree, any class.
@@ -1768,7 +1765,7 @@ export default grammar({
         $._collection_any,
         field('name', $._collection_name),
         '{',
-        commaList('initializers', choice($._expression, $.element_initializer)),
+        optional(field('initializers', list($, '_collection_literal_expression_initializers3'))),
         '}',
       ),
     ),
@@ -1827,7 +1824,7 @@ export default grammar({
         optional(field('type_parameters', $.type_parameters)),
       )),
       '(',
-      parameterList($, 'parameters'),
+      optional(field('parameters', list($, '_parameters'))),
       ')',
       optional(field('contexts', $.contexts)),
       optional($._return_type),
@@ -1839,7 +1836,7 @@ export default grammar({
       'function',
       optional(field('type_parameters', $.type_parameters)),
       '(',
-      parameterList($, 'parameters'),
+      optional(field('parameters', list($, '_parameters'))),
       ')',
       optional(field('ctx_list', $.contexts)),
       optional($._return_type),
@@ -1850,7 +1847,7 @@ export default grammar({
     anonymous_function_use_clause: $ => seq(
       'use',
       '(',
-      commaList('variables', alias($._variable_token, $.variable)),
+      optional(field('variables', list($, '_anonymous_function_use_clause_variables'))),
       ')',
     ),
 
@@ -1864,7 +1861,7 @@ export default grammar({
       seq(
         field('receiver', $._expression),
         '(',
-        commaList('argument_list', $._argument),
+        optional(field('argument_list', list($, '_function_call_expression_argument_list'))),
         ')',
       ),
       // Over a call of a function pointer, as Hack reads `f<T>()`.
@@ -1872,7 +1869,7 @@ export default grammar({
         field('receiver', $._type_arguments_receiver),
         field('type_args', $.type_arguments),
         '(',
-        commaList('argument_list', $._argument),
+        optional(field('argument_list', list($, '_function_call_expression_argument_list'))),
         ')',
       )),
     )),
@@ -1994,7 +1991,7 @@ export default grammar({
     _constructor_call_with_arguments: $ => seq(
       field('type', $._designator),
       '(',
-      commaList('argument_list', $._argument),
+      optional(field('argument_list', list($, '_function_call_expression_argument_list'))),
       ')',
     ),
 
@@ -2003,7 +2000,7 @@ export default grammar({
       seq(
         field('type', $._designator),
         '(',
-        commaList('argument_list', $._argument),
+        optional(field('argument_list', list($, '_function_call_expression_argument_list'))),
         ')',
       ),
       // Without arguments (an attribute, or an error after `new`), Hack reads
@@ -2160,7 +2157,7 @@ export default grammar({
     isset_expression: $ => seq(
       'isset',
       '(',
-      commaList('argument_list', $._argument),
+      optional(field('argument_list', list($, '_function_call_expression_argument_list'))),
       ')',
     ),
 
@@ -2190,18 +2187,20 @@ export default grammar({
     list_expression: $ => seq(
       'list',
       '(',
-      optional(field('members', $._list_members)),
+      optional(field('members', list($, '_list_members'))),
       ')',
     ),
 
     // list($a, , $b): members may be empty.
     _list_members: $ => listMembers($._expression),
 
+    _lvalue_list_members: $ => listMembers($._lvalue),
+
     // A list that is written to holds what can be written to.
     _lvalue_list: $ => seq(
       'list',
       '(',
-      optional(field('members', listMembers($._lvalue))),
+      optional(field('members', list($, '_lvalue_list_members'))),
       ')',
     ),
 
@@ -2209,7 +2208,7 @@ export default grammar({
       'vec',
       optional(field('explicit_type', $.type_arguments)),
       '[',
-      commaList('members', $._expression),
+      optional(field('members', list($, '_echo_statement_expressions'))),
       ']',
     )),
 
@@ -2217,7 +2216,7 @@ export default grammar({
       'keyset',
       optional(field('explicit_type', $.type_arguments)),
       '[',
-      commaList('members', $._expression),
+      optional(field('members', list($, '_echo_statement_expressions'))),
       ']',
     )),
 
@@ -2225,7 +2224,7 @@ export default grammar({
       'varray',
       optional(field('explicit_type', $.type_arguments)),
       '[',
-      commaList('members', $._expression),
+      optional(field('members', list($, '_echo_statement_expressions'))),
       ']',
     )),
 
@@ -2233,7 +2232,7 @@ export default grammar({
       'dict',
       optional(field('explicit_type', $.type_arguments)),
       '[',
-      commaList('members', $.element_initializer),
+      optional(field('members', list($, '_collection_literal_expression_initializers2'))),
       ']',
     )),
 
@@ -2241,14 +2240,14 @@ export default grammar({
       'darray',
       optional(field('explicit_type', $.type_arguments)),
       '[',
-      commaList('members', $.element_initializer),
+      optional(field('members', list($, '_collection_literal_expression_initializers2'))),
       ']',
     )),
 
     tuple_expression: $ => seq(
       'tuple',
       '(',
-      optional(field('items', commaSep1Trailing(choice($._expression, $._optional_tuple_item)))),
+      optional(field('items', list($, '_tuple_expression_items'))),
       optional(field('ellipsis', '...')),
       ')',
     ),
@@ -2263,13 +2262,7 @@ export default grammar({
     shape_expression: $ => seq(
       'shape',
       '(',
-      optional(field('fields', commaSep1Trailing(choice(
-        $.field_initializer,
-        $.shape_splat_expression,
-        $.variable,
-        $._metavariable_name,
-        alias($._optional_shape_field, $.prefix_unary_expression),
-      )))),
+      optional(field('fields', list($, '_shape_expression_fields'))),
       optional(field('ellipsis', '...')),
       ')',
     ),
@@ -2305,7 +2298,7 @@ export default grammar({
       field('open', alias($._xhp_open_self_closing, $.xhp_open)),
       seq(
         field('open', $.xhp_open),
-        repeat(field('body', $._xhp_body_element)),
+        optional(field('body', list($, '_xhp_expression_body'))),
         field('close', $.xhp_close),
       ),
     ),
@@ -2313,14 +2306,14 @@ export default grammar({
     xhp_open: $ => seq(
       '<',
       field('name', $.XHP_element_name),
-      repeat(field('attributes', choice($.xhp_simple_attribute, $.xhp_spread_attribute))),
+      optional(field('attributes', list($, '_xhp_open_attributes'))),
       field('right_angle', '>'),
     ),
 
     _xhp_open_self_closing: $ => seq(
       '<',
       field('name', $.XHP_element_name),
-      repeat(field('attributes', choice($.xhp_simple_attribute, $.xhp_spread_attribute))),
+      optional(field('attributes', list($, '_xhp_open_attributes'))),
       field('right_angle', '/>'),
     ),
 
@@ -2384,19 +2377,9 @@ export default grammar({
     // `new namespace\\C()` keeps the bare qualified name.
     _class_name_type_specifier: $ => field('specifier', choice($.name, alias($._qualified_name_from_root, $.qualified_name))),
 
-    _qualified_name_from_namespace: $ => seq(
-      field('parts', 'namespace'),
-      repeat1(seq(field('parts', '\\'), field('parts', $.name))),
-    ),
+    _qualified_name_from_namespace: $ => field('parts', list($, '_qualified_name_from_namespace_parts')),
 
-    _qualified_name_from_root: $ => choice(
-      seq(
-        optional(field('parts', '\\')),
-        field('parts', $.name),
-        repeat1(seq(field('parts', '\\'), field('parts', $.name))),
-      ),
-      seq(field('parts', '\\'), field('parts', $.name)),
-    ),
+    _qualified_name_from_root: $ => field('parts', list($, '_qualified_name_from_root_parts')),
 
     simple_type_specifier: $ => choice(
       field('specifier', choice(
@@ -2438,7 +2421,7 @@ export default grammar({
     // valid type argument list follows, and as an operator otherwise.
     type_arguments: $ => seq(
       alias($._type_arguments_less_than, '<'),
-      commaList('types', choice($._type_specifier, $.reified_type_argument)),
+      optional(field('types', list($, '_type_arguments_types'))),
       '>',
     ),
 
@@ -2449,7 +2432,7 @@ export default grammar({
 
     type_parameters: $ => seq(
       '<',
-      field('parameters', commaSep1Trailing($.type_parameter)),
+      field('parameters', list($, '_type_parameters_parameters')),
       '>',
     ),
 
@@ -2458,7 +2441,7 @@ export default grammar({
       optional(field('reified', 'reify')),
       optional(field('variance', choice('+', '-'))),
       field('name', $.name),
-      repeat(field('constraints', $.type_constraint)),
+      optional(field('constraints', list($, '_alias_declaration_constraint'))),
     ),
 
     type_constraint: $ => seq(
@@ -2490,25 +2473,19 @@ export default grammar({
 
     tuple_type_specifier: $ => seq(
       '(',
-      commaList('types', $.tuple_or_union_or_intersection_element_type_specifier),
+      optional(field('types', list($, '_tuple_type_specifier_types'))),
       ')',
     ),
 
     union_type_specifier: $ => seq(
       '(',
-      field('types', seq(
-        $.tuple_or_union_or_intersection_element_type_specifier,
-        repeat1(seq('|', $.tuple_or_union_or_intersection_element_type_specifier)),
-      )),
+      field('types', list($, '_union_types')),
       ')',
     ),
 
     intersection_type_specifier: $ => seq(
       '(',
-      field('types', seq(
-        $.tuple_or_union_or_intersection_element_type_specifier,
-        repeat1(seq('&', $.tuple_or_union_or_intersection_element_type_specifier)),
-      )),
+      field('types', list($, '_intersection_types')),
       ')',
     ),
 
@@ -2525,7 +2502,7 @@ export default grammar({
       'function',
       optional(field('type_parameters', $.type_parameters)),
       '(',
-      commaList('parameter_list', $.closure_parameter_type_specifier),
+      optional(field('parameter_list', list($, '_closure_type_specifier_parameter_list'))),
       ')',
       optional(field('contexts', $.contexts)),
       ':',
@@ -2560,12 +2537,7 @@ export default grammar({
     shape_type_specifier: $ => seq(
       'shape',
       '(',
-      optional(field('fields', commaSep1Trailing(choice(
-        $.field_specifier,
-        $.absent_field_specifier,
-        $.shape_splat_specifier,
-        $._metavariable_name,
-      )))),
+      optional(field('fields', list($, '_shape_type_specifier_fields'))),
       optional(seq(
         optional(field('ellipsis_type', $._type_specifier)),
         field('ellipsis', '...'),
@@ -2635,14 +2607,14 @@ export default grammar({
     dictionary_type_specifier: $ => seq(
       'dict',
       alias($._type_arguments_less_than, '<'),
-      field('members', commaSep1Trailing($._type_specifier)),
+      field('members', list($, '_type_specifier_list')),
       '>',
     ),
 
     tuple_type_explicit_specifier: $ => seq(
       'tuple',
       alias($._type_arguments_less_than, '<'),
-      field('types', commaSep1Trailing($._type_specifier)),
+      field('types', list($, '_type_specifier_list')),
       '>',
     ),
 
@@ -2673,10 +2645,7 @@ export default grammar({
         'like_type_specifier', 'attributized_specifier'].includes(k)).map(k => $[k]))),
       'with',
       '{',
-      optional(field('members', seq(
-        sep1(';', choice($.type_in_refinement, $.ctx_in_refinement)),
-        optional(';'),
-      ))),
+      optional(field('members', list($, '_refinement_members'))),
       '}',
     ),
 
@@ -2685,7 +2654,7 @@ export default grammar({
       field('name', $.name),
       optional(field('type_parameters', $.type_parameters)),
       choice(
-        repeat1(field('constraints', $.type_constraint)),
+        field('constraints', list($, '_alias_declaration_constraint')),
         seq('=', field('type', $._type_specifier)),
       ),
     ),
@@ -2695,9 +2664,177 @@ export default grammar({
       field('name', $.name),
       optional(field('type_parameters', $.type_parameters)),
       choice(
-        repeat1(field('constraints', $.context_constraint)),
+        field('constraints', list($, '_context_alias_declaration_as_constraint')),
         seq('=', field('ctx_list', $.contexts)),
       ),
     ),
+
+    // ------------------------------------------------------------------
+    // The items and separators of hh's lists; each is a `list` node where it
+    // is used (see `list`).
+
+    _parameters: $ => commaSep1Trailing($.parameter_declaration),
+
+    _function_modifiers: $ => repeat1(choice('async', 'internal', 'public')),
+
+    _enum_class_modifiers: $ => repeat1(choice('abstract', 'internal', 'public')),
+
+    _class_modifiers: $ => repeat1(choice('abstract', 'final', 'internal', 'public')),
+
+    _abstract_modifiers: $ => repeat1('abstract'),
+
+    _type_specifier_list: $ => commaSep1Trailing($._type_specifier),
+
+    _cx_members: $ => commaSep1Trailing($._constant_expression),
+
+    _cx_elements: $ => commaSep1Trailing(alias($._cx_element, $.element_initializer)),
+
+    _qualified_name_parts: $ => choice(
+      seq(
+        optional('\\'),
+        choice($.name, 'namespace'),
+        repeat1(seq('\\', $.name)),
+      ),
+      seq('\\', $.name),
+    ),
+
+    _group_use_prefix_parts: $ => seq(
+      optional('\\'),
+      choice($.name, 'namespace'),
+      repeat(seq('\\', $.name)),
+      '\\',
+    ),
+
+    _qualified_name_from_namespace_parts: $ => seq(
+      'namespace',
+      repeat1(seq('\\', $.name)),
+    ),
+
+    _qualified_name_from_root_parts: $ => choice(
+      seq(
+        optional('\\'),
+        $.name,
+        repeat1(seq('\\', $.name)),
+      ),
+      seq('\\', $.name),
+    ),
+
+    _module_name_parts: $ => seq(
+      $.name,
+      repeat(seq('.', $.name)),
+    ),
+
+    _union_types: $ => seq($.tuple_or_union_or_intersection_element_type_specifier, repeat1(seq('|', $.tuple_or_union_or_intersection_element_type_specifier))),
+
+    _intersection_types: $ => seq($.tuple_or_union_or_intersection_element_type_specifier, repeat1(seq('&', $.tuple_or_union_or_intersection_element_type_specifier))),
+
+    _refinement_members: $ => seq(sep1(';', choice($.type_in_refinement, $.ctx_in_refinement)), optional(';')),
+
+    _case_type_variants: $ => choice(seq($.case_type_variant, repeat($._case_type_variant_with_bar)), repeat1($._case_type_variant_with_bar)),
+
+    _file_attribute_specification_attributes: $ => commaSep1Trailing($.constructor_call),
+
+    _alias_declaration_constraint: $ => repeat1($.type_constraint),
+
+    _context_alias_declaration_as_constraint: $ => repeat1($.context_constraint),
+
+    _enum_declaration_use_clauses: $ => repeat1($.enum_use),
+
+    _enum_declaration_enumerators: $ => repeat1(choice($.enumerator, $._metavariable_name)),
+
+    _enum_class_declaration_elements: $ => repeat1(choice($.enum_class_enumerator, $.type_const_declaration, $._metavariable_name)),
+
+    _namespace_body_declarations: $ => repeat1(choice($._declaration, alias($._bracketed_namespace, $.namespace_declaration),
+        $._metavariable_name)),
+
+    _namespace_use_declaration_clauses: $ => commaSep1Trailing($.namespace_use_clause),
+
+    _const_declaration_declarators: $ => commaSep1Trailing($.constant_declarator),
+
+    _const_declaration_declarators2: $ => commaSep1Trailing(alias($._abstract_constant_declarator, $.constant_declarator)),
+
+    _contexts_types: $ => commaSep1Trailing($._context),
+
+    _where_clause_constraints: $ => commaSep1Trailing($.where_constraint),
+
+    _classish_body_elements: $ => repeat1(choice($._classish_element, $._metavariable_name)),
+
+    _property_declaration_declarators: $ => commaSep1Trailing($.property_declarator),
+
+    _trait_use_names: $ => commaSep1Trailing(choice($._type_specifier, prec(1, $.XHP_class_name))),
+
+    _xhp_class_attribute_declaration_attributes: $ => commaSep1Trailing(choice($.xhp_class_attribute, $.xhp_simple_class_attribute)),
+
+    _xhp_enum_type_values: $ => commaSep1Trailing($.literal),
+
+    _xhp_category_declaration_categories: $ => commaSep1Trailing($.XHP_category_name),
+
+    _xhp_children_parenthesized_list_xhp_children: $ => commaSep1Trailing($._xhp_children_expression),
+
+    _function_block_statements: $ => repeat1(choice($._statement, $.using_statement_function_scoped, $._metavariable_name)),
+
+    _compound_statement_statements: $ => repeat1(choice($._statement, $._metavariable_name)),
+
+    _for_statement_initializer: $ => commaSep1Trailing($._statement_expression),
+
+    _switch_statement_sections: $ => repeat1(choice($.switch_section, $._metavariable_name)),
+
+    _switch_section_labels: $ => repeat1(choice($.case_label, $.default_label)),
+
+    _match_statement_arms: $ => repeat1(choice($.match_statement_arm, $._metavariable_name)),
+
+    _constructor_pattern_members: $ => commaSep1Trailing($._pattern),
+
+    _try_statement_catch_clauses: $ => repeat1($.catch_clause),
+
+    _echo_statement_expressions: $ => commaSep1Trailing($._expression),
+
+    _concurrent_block_statements: $ => repeat1(choice($.expression_statement, $._metavariable_name)),
+
+    _unset_statement_variables: $ => commaSep1Trailing($._unset_target),
+
+    _cx_shape_fields: $ => commaSep1Trailing(choice(
+        alias($._cx_field, $.field_initializer),
+        alias($._cx_shape_splat, $.shape_splat_expression),
+      )),
+
+    _collection_literal_expression_initializers2: $ => commaSep1Trailing($.element_initializer),
+
+    _collection_literal_expression_initializers3: $ => commaSep1Trailing(choice($._expression, $.element_initializer)),
+
+    _anonymous_function_use_clause_variables: $ => commaSep1Trailing(alias($._variable_token, $.variable)),
+
+    _function_call_expression_argument_list: $ => commaSep1Trailing($._argument),
+
+    _tuple_expression_items: $ => commaSep1Trailing(choice($._expression, $._optional_tuple_item)),
+
+    _shape_expression_fields: $ => commaSep1Trailing(choice(
+        $.field_initializer,
+        $.shape_splat_expression,
+        $.variable,
+        $._metavariable_name,
+        alias($._optional_shape_field, $.prefix_unary_expression),
+      )),
+
+    _xhp_expression_body: $ => repeat1($._xhp_body_element),
+
+    _xhp_open_attributes: $ => repeat1(choice($.xhp_simple_attribute, $.xhp_spread_attribute)),
+
+    _type_arguments_types: $ => commaSep1Trailing(choice($._type_specifier, $.reified_type_argument)),
+
+    _type_parameters_parameters: $ => commaSep1Trailing($.type_parameter),
+
+    _tuple_type_specifier_types: $ => commaSep1Trailing($.tuple_or_union_or_intersection_element_type_specifier),
+
+    _closure_type_specifier_parameter_list: $ => commaSep1Trailing($.closure_parameter_type_specifier),
+
+    _shape_type_specifier_fields: $ => commaSep1Trailing(choice(
+        $.field_specifier,
+        $.absent_field_specifier,
+        $.shape_splat_specifier,
+        $._metavariable_name,
+      )),
+
+    _ctx_in_refinement_constraints: $ => repeat1($.context_constraint),
   },
 });

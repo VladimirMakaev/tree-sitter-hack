@@ -29,18 +29,21 @@ if (package default) {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (if_statement
-    condition: (package_expression)
-    statement: (compound_statement
-      statements: (expression_statement
-        expression: (function_call_expression
-          receiver: (name)
-          argument_list: (package_expression)
-          argument_list: (literal
-            expression: (double_quoted_string_literal)))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (if_statement
+      condition: (package_expression)
+      statement: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_call_expression
+              receiver: (name)
+              argument_list: (list
+                (package_expression)
+                (literal
+                  expression: (double_quoted_string_literal))))))))))
 
 ========================================================================
 package/package_good.php
@@ -53,20 +56,23 @@ if (package foo) {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (if_statement
-    condition: (package_expression
-      name: (name))
-    statement: (compound_statement
-      statements: (expression_statement
-        expression: (function_call_expression
-          receiver: (name)
-          argument_list: (package_expression
-            name: (name))
-          argument_list: (literal
-            expression: (double_quoted_string_literal)))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (if_statement
+      condition: (package_expression
+        name: (name))
+      statement: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_call_expression
+              receiver: (name)
+              argument_list: (list
+                (package_expression
+                  name: (name))
+                (literal
+                  expression: (double_quoted_string_literal))))))))))
 
 ========================================================================
 package/require_package_good.php
@@ -83,31 +89,37 @@ function h(): void {}
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      elements: (methodish_declaration
-        attribute: (old_attribute_specification
-          attributes: (constructor_call
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            attribute: (old_attribute_specification
+              attributes: (list
+                (constructor_call
+                  type: (simple_type_specifier
+                    specifier: (name))
+                  argument_list: (list
+                    (literal
+                      expression: (double_quoted_string_literal))))))
+            function_decl_header: (function_declaration_header
+              name: (name)
+              type: (simple_type_specifier))
+            function_body: (compound_statement)))))
+    (function_declaration
+      attribute_spec: (old_attribute_specification
+        attributes: (list
+          (constructor_call
             type: (simple_type_specifier
               specifier: (name))
-            argument_list: (literal
-              expression: (double_quoted_string_literal))))
-        function_decl_header: (function_declaration_header
-          name: (name)
-          type: (simple_type_specifier))
-        function_body: (compound_statement))))
-  declarations: (function_declaration
-    attribute_spec: (old_attribute_specification
-      attributes: (constructor_call
-        type: (simple_type_specifier
-          specifier: (name))
-        argument_list: (literal
-          expression: (double_quoted_string_literal))))
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement)))
+            argument_list: (list
+              (literal
+                expression: (double_quoted_string_literal))))))
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement))))

@@ -10,16 +10,18 @@ trait T {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  (single_line_comment)
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      elements: (require_clause
-        name: (simple_type_specifier
-          specifier: (name))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (require_clause
+            name: (simple_type_specifier
+              specifier: (name))))))))
 
 ========================================================================
 require_class/requireclass_not_experimental_01.good.php
@@ -33,16 +35,18 @@ trait T {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  (single_line_comment)
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      elements: (require_clause
-        name: (simple_type_specifier
-          specifier: (name))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (require_clause
+            name: (simple_type_specifier
+              specifier: (name))))))))
 
 ========================================================================
 require_class/requirethis_01.good.php
@@ -57,18 +61,22 @@ trait T {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (file_attribute_specification
-    attributes: (constructor_call
-      type: (simple_type_specifier
-        specifier: (name))
-      argument_list: (literal
-        expression: (single_quoted_string_literal))))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      elements: (require_clause_constraint
-        name: (simple_type_specifier
-          specifier: (name))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (file_attribute_specification
+      attributes: (list
+        (constructor_call
+          type: (simple_type_specifier
+            specifier: (name))
+          argument_list: (list
+            (literal
+              expression: (single_quoted_string_literal))))))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (require_clause_constraint
+            name: (simple_type_specifier
+              specifier: (name))))))))

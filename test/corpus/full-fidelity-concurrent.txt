@@ -18,91 +18,101 @@ async function foo1(): Awaitable<void> {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (generic_type_specifier
-        class_type: (name)
-        argument_list: (type_arguments
-          types: (simple_type_specifier))))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (object_creation_expression
-            object: (constructor_call
-              type: (simple_type_specifier
-                specifier: (name))))))
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (variable
-            expression: (variable))))
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (vector_intrinsic_expression)))
-      statements: (concurrent_statement
-        statement: (compound_statement
-          statements: (expression_statement
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
             expression: (binary_expression
-              left_operand: (member_selection_expression
-                object: (variable
-                  expression: (variable))
-                name: (name))
-              right_operand: (prefix_unary_expression
-                operand: (function_call_expression
-                  receiver: (name)
-                  argument_list: (literal
-                    expression: (decimal_literal))))))
-          statements: (expression_statement
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (object_creation_expression
+                object: (constructor_call
+                  type: (simple_type_specifier
+                    specifier: (name))))))
+          (expression_statement
             expression: (binary_expression
-              left_operand: (member_selection_expression
-                object: (variable
-                  expression: (variable))
-                name: (name))
-              right_operand: (prefix_unary_expression
-                operand: (function_call_expression
-                  receiver: (name)
-                  argument_list: (literal
-                    expression: (decimal_literal))))))
-          statements: (expression_statement
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (variable
+                expression: (variable))))
+          (expression_statement
             expression: (binary_expression
-              left_operand: (subscript_expression
-                receiver: (variable
-                  expression: (variable)))
-              right_operand: (prefix_unary_expression
-                operand: (function_call_expression
-                  receiver: (name)
-                  argument_list: (literal
-                    expression: (decimal_literal))))))
-          statements: (expression_statement
-            expression: (binary_expression
-              left_operand: (subscript_expression
-                receiver: (variable
-                  expression: (variable)))
-              right_operand: (prefix_unary_expression
-                operand: (function_call_expression
-                  receiver: (name)
-                  argument_list: (literal
-                    expression: (decimal_literal))))))
-          statements: (expression_statement
-            expression: (binary_expression
-              left_operand: (member_selection_expression
-                object: (variable
-                  expression: (variable))
-                name: (name))
-              right_operand: (prefix_unary_expression
-                operand: (function_call_expression
-                  receiver: (name)
-                  argument_list: (literal
-                    expression: (decimal_literal)))))))))))
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (vector_intrinsic_expression)))
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (binary_expression
+                    left_operand: (member_selection_expression
+                      object: (variable
+                        expression: (variable))
+                      name: (name))
+                    right_operand: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list
+                          (literal
+                            expression: (decimal_literal)))))))
+                (expression_statement
+                  expression: (binary_expression
+                    left_operand: (member_selection_expression
+                      object: (variable
+                        expression: (variable))
+                      name: (name))
+                    right_operand: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list
+                          (literal
+                            expression: (decimal_literal)))))))
+                (expression_statement
+                  expression: (binary_expression
+                    left_operand: (subscript_expression
+                      receiver: (variable
+                        expression: (variable)))
+                    right_operand: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list
+                          (literal
+                            expression: (decimal_literal)))))))
+                (expression_statement
+                  expression: (binary_expression
+                    left_operand: (subscript_expression
+                      receiver: (variable
+                        expression: (variable)))
+                    right_operand: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list
+                          (literal
+                            expression: (decimal_literal)))))))
+                (expression_statement
+                  expression: (binary_expression
+                    left_operand: (member_selection_expression
+                      object: (variable
+                        expression: (variable))
+                      name: (name))
+                    right_operand: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list
+                          (literal
+                            expression: (decimal_literal)))))))))))))))
 
 ========================================================================
 concurrent/concurrent_nested_with_async_closure_1.php
@@ -123,33 +133,39 @@ async function f() {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name))
-    body: (compound_statement
-      statements: (concurrent_statement
-        statement: (compound_statement
-          statements: (expression_statement
-            expression: (prefix_unary_expression
-              operand: (awaitable_creation_expression
-                compound_statement: (compound_statement
-                  statements: (concurrent_statement
-                    statement: (compound_statement
-                      statements: (expression_statement
-                        expression: (prefix_unary_expression
-                          operand: (function_call_expression
-                            receiver: (name))))
-                      statements: (expression_statement
-                        expression: (prefix_unary_expression
-                          operand: (function_call_expression
-                            receiver: (name))))))))))
-          statements: (expression_statement
-            expression: (prefix_unary_expression
-              operand: (function_call_expression
-                receiver: (name)))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (awaitable_creation_expression
+                      compound_statement: (compound_statement
+                        statements: (list
+                          (concurrent_statement
+                            statement: (compound_statement
+                              statements: (list
+                                (expression_statement
+                                  expression: (prefix_unary_expression
+                                    operand: (function_call_expression
+                                      receiver: (name))))
+                                (expression_statement
+                                  expression: (prefix_unary_expression
+                                    operand: (function_call_expression
+                                      receiver: (name))))))))))))
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name))))))))))))
 
 ========================================================================
 concurrent/concurrent_nested_with_async_closure_2.php
@@ -167,27 +183,32 @@ async function f() {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name))
-    body: (compound_statement
-      statements: (concurrent_statement
-        statement: (compound_statement
-          statements: (expression_statement
-            expression: (prefix_unary_expression
-              operand: (awaitable_creation_expression
-                compound_statement: (compound_statement
-                  statements: (expression_statement
-                    expression: (prefix_unary_expression
-                      operand: (function_call_expression
-                        receiver: (name))))))))
-          statements: (expression_statement
-            expression: (prefix_unary_expression
-              operand: (function_call_expression
-                receiver: (name)))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (awaitable_creation_expression
+                      compound_statement: (compound_statement
+                        statements: (list
+                          (expression_statement
+                            expression: (prefix_unary_expression
+                              operand: (function_call_expression
+                                receiver: (name)))))))))
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name))))))))))))
 
 ========================================================================
 concurrent/concurrent_reuse_lval_1.php
@@ -203,29 +224,33 @@ async function f() {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name))
-    body: (compound_statement
-      statements: (concurrent_statement
-        statement: (compound_statement
-          statements: (expression_statement
-            expression: (binary_expression
-              left_operand: (variable
-                expression: (variable))
-              right_operand: (prefix_unary_expression
-                operand: (function_call_expression
-                  receiver: (name)))))
-          statements: (expression_statement
-            expression: (binary_expression
-              left_operand: (variable
-                expression: (variable))
-              right_operand: (prefix_unary_expression
-                operand: (function_call_expression
-                  receiver: (name))))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (binary_expression
+                    left_operand: (variable
+                      expression: (variable))
+                    right_operand: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)))))
+                (expression_statement
+                  expression: (binary_expression
+                    left_operand: (variable
+                      expression: (variable))
+                    right_operand: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)))))))))))))
 
 ========================================================================
 concurrent/concurrent_reuse_lval_2.php
@@ -242,34 +267,39 @@ async function f() {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (literal
-            expression: (decimal_literal))))
-      statements: (concurrent_statement
-        statement: (compound_statement
-          statements: (expression_statement
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
             expression: (binary_expression
               left_operand: (variable
                 expression: (variable))
-              right_operand: (prefix_unary_expression
-                operand: (function_call_expression
-                  receiver: (name)))))
-          statements: (expression_statement
-            expression: (prefix_unary_expression
-              operand: (function_call_expression
-                receiver: (name)
-                argument_list: (variable
-                  expression: (variable))))))))))
+              right_operand: (literal
+                expression: (decimal_literal))))
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (binary_expression
+                    left_operand: (variable
+                      expression: (variable))
+                    right_operand: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)))))
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)
+                      argument_list: (list
+                        (variable
+                          expression: (variable))))))))))))))
 
 ========================================================================
 concurrent/concurrent_simple.php
@@ -285,30 +315,35 @@ async function foo(): Awaitable<void> {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (generic_type_specifier
-        class_type: (name)
-        argument_list: (type_arguments
-          types: (simple_type_specifier))))
-    body: (compound_statement
-      statements: (concurrent_statement
-        statement: (compound_statement
-          statements: (expression_statement
-            expression: (binary_expression
-              left_operand: (variable
-                expression: (variable))
-              right_operand: (prefix_unary_expression
-                operand: (function_call_expression
-                  receiver: (name)))))
-          statements: (expression_statement
-            expression: (prefix_unary_expression
-              operand: (function_call_expression
-                receiver: (name)))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (binary_expression
+                    left_operand: (variable
+                      expression: (variable))
+                    right_operand: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)))))
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name))))))))))))
 
 ========================================================================
 concurrent/concurrent_with_other_await.php
@@ -325,38 +360,43 @@ async function foo1(): Awaitable<void> {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (generic_type_specifier
-        class_type: (name)
-        argument_list: (type_arguments
-          types: (simple_type_specifier))))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (prefix_unary_expression
-          operand: (function_call_expression
-            receiver: (name))))
-      statements: (concurrent_statement
-        statement: (compound_statement
-          statements: (expression_statement
-            expression: (binary_expression
-              left_operand: (variable
-                expression: (variable))
-              right_operand: (prefix_unary_expression
-                operand: (function_call_expression
-                  receiver: (name)))))
-          statements: (expression_statement
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
             expression: (prefix_unary_expression
               operand: (function_call_expression
-                receiver: (name))))))
-      statements: (expression_statement
-        expression: (prefix_unary_expression
-          operand: (function_call_expression
-            receiver: (name)))))))
+                receiver: (name))))
+          (concurrent_statement
+            statement: (compound_statement
+              statements: (list
+                (expression_statement
+                  expression: (binary_expression
+                    left_operand: (variable
+                      expression: (variable))
+                    right_operand: (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name)))))
+                (expression_statement
+                  expression: (prefix_unary_expression
+                    operand: (function_call_expression
+                      receiver: (name)))))))
+          (expression_statement
+            expression: (prefix_unary_expression
+              operand: (function_call_expression
+                receiver: (name)))))))))
 
 ========================================================================
 concurrent/error/concurrent_complex_lval.php

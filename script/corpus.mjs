@@ -44,12 +44,19 @@ function buildTree(json) {
     switch (node.kind) {
       case 'missing':
         return;
-      case 'list':
-        for (const el of node.elements) visit(el, field, out);
+      case 'list': {
+        // A `list` node with the list's field; the script's end_of_file
+        // follows it.
+        const entry = {kind: 'list', field, children: [], named: true};
+        const after = [];
+        for (const el of node.elements) visit(el, null, el.kind === 'end_of_file' ? after : entry.children);
+        if (entry.children.length) out.push(entry);
+        out.push(...after);
         return;
+      }
       case 'list_item':
-        visit(node.list_item, field, out);
-        visit(node.list_separator, field, out);
+        visit(node.list_item, null, out);
+        visit(node.list_separator, null, out);
         return;
       case 'token': {
         const t = node.token;

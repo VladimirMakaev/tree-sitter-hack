@@ -29,105 +29,119 @@ async function foo(): Awaitable<void> {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (generic_type_specifier
-        class_type: (name)
-        argument_list: (type_arguments
-          types: (simple_type_specifier))))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (awaitable_creation_expression
-            compound_statement: (compound_statement
-              statements: (expression_statement
-                expression: (prefix_unary_expression
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        type: (generic_type_specifier
+          class_type: (name)
+          argument_list: (type_arguments
+            types: (list
+              (simple_type_specifier)))))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (awaitable_creation_expression
+                compound_statement: (compound_statement
+                  statements: (list
+                    (expression_statement
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (awaitable_creation_expression
+                compound_statement: (compound_statement
+                  statements: (list
+                    (expression_statement
+                      expression: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list
+                          (prefix_unary_expression
+                            operand: (function_call_expression
+                              receiver: (name)))))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (lambda_expression
+                signature: (lambda_signature)
+                body: (prefix_unary_expression
                   operand: (function_call_expression
-                    receiver: (name))))))))
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (awaitable_creation_expression
-            compound_statement: (compound_statement
-              statements: (expression_statement
-                expression: (function_call_expression
+                    receiver: (name))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (lambda_expression
+                signature: (lambda_signature)
+                body: (function_call_expression
                   receiver: (name)
-                  argument_list: (prefix_unary_expression
-                    operand: (function_call_expression
-                      receiver: (name)))))))))
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (lambda_expression
-            signature: (lambda_signature)
-            body: (prefix_unary_expression
-              operand: (function_call_expression
-                receiver: (name))))))
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (lambda_expression
-            signature: (lambda_signature)
-            body: (function_call_expression
-              receiver: (name)
-              argument_list: (prefix_unary_expression
-                operand: (function_call_expression
-                  receiver: (name)))))))
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (lambda_expression
-            signature: (lambda_signature)
-            body: (compound_statement
-              statements: (expression_statement
-                expression: (prefix_unary_expression
-                  operand: (function_call_expression
-                    receiver: (name))))))))
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (lambda_expression
-            signature: (lambda_signature)
-            body: (compound_statement
-              statements: (expression_statement
-                expression: (function_call_expression
-                  receiver: (name)
-                  argument_list: (prefix_unary_expression
-                    operand: (function_call_expression
-                      receiver: (name)))))))))
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (anonymous_function
-            body: (compound_statement
-              statements: (expression_statement
-                expression: (prefix_unary_expression
-                  operand: (function_call_expression
-                    receiver: (name))))))))
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (anonymous_function
-            body: (compound_statement
-              statements: (expression_statement
-                expression: (function_call_expression
-                  receiver: (name)
-                  argument_list: (prefix_unary_expression
-                    operand: (function_call_expression
-                      receiver: (name))))))))))))
+                  argument_list: (list
+                    (prefix_unary_expression
+                      operand: (function_call_expression
+                        receiver: (name))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (lambda_expression
+                signature: (lambda_signature)
+                body: (compound_statement
+                  statements: (list
+                    (expression_statement
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (lambda_expression
+                signature: (lambda_signature)
+                body: (compound_statement
+                  statements: (list
+                    (expression_statement
+                      expression: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list
+                          (prefix_unary_expression
+                            operand: (function_call_expression
+                              receiver: (name)))))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (anonymous_function
+                body: (compound_statement
+                  statements: (list
+                    (expression_statement
+                      expression: (prefix_unary_expression
+                        operand: (function_call_expression
+                          receiver: (name)))))))))
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (anonymous_function
+                body: (compound_statement
+                  statements: (list
+                    (expression_statement
+                      expression: (function_call_expression
+                        receiver: (name)
+                        argument_list: (list
+                          (prefix_unary_expression
+                            operand: (function_call_expression
+                              receiver: (name))))))))))))))))
 
 ========================================================================
 await_as_an_expression/await_as_an_expression_simple.php

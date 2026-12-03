@@ -23,55 +23,69 @@ internal class ClassWithAttribute {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (module_membership_declaration
-    name: (module_name
-      parts: (name)))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      elements: (methodish_declaration
-        function_decl_header: (function_declaration_header
-          name: (name)
-          type: (simple_type_specifier))
-        function_body: (compound_statement))
-      elements: (methodish_declaration
-        function_decl_header: (function_declaration_header
-          name: (name)
-          type: (simple_type_specifier))
-        function_body: (compound_statement))
-      elements: (methodish_declaration
-        function_decl_header: (function_declaration_header
-          name: (name)
-          type: (simple_type_specifier))
-        function_body: (compound_statement))
-      elements: (methodish_declaration
-        function_decl_header: (function_declaration_header
-          name: (name)
-          type: (generic_type_specifier
-            class_type: (name)
-            argument_list: (type_arguments
-              types: (simple_type_specifier))))
-        function_body: (compound_statement))))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (module_membership_declaration
+      name: (module_name
+        parts: (list
+          (name))))
+    (classish_declaration
+      modifiers: (list)
       name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body))
-  declarations: (classish_declaration
-    attribute: (old_attribute_specification
-      attributes: (constructor_call
-        type: (name)))
-    name: (name)
-    body: (classish_body)))
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              type: (simple_type_specifier))
+            function_body: (compound_statement))
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              type: (simple_type_specifier))
+            function_body: (compound_statement))
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              type: (simple_type_specifier))
+            function_body: (compound_statement))
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              type: (generic_type_specifier
+                class_type: (name)
+                argument_list: (type_arguments
+                  types: (list
+                    (simple_type_specifier)))))
+            function_body: (compound_statement)))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        modifiers: (list)
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement))
+    (classish_declaration
+      modifiers: (list)
+      name: (name)
+      body: (classish_body))
+    (classish_declaration
+      modifiers: (list)
+      name: (name)
+      body: (classish_body))
+    (classish_declaration
+      attribute: (old_attribute_specification
+        attributes: (list
+          (constructor_call
+            type: (name))))
+      modifiers: (list)
+      name: (name)
+      body: (classish_body))))
 
 ========================================================================
 modules/module_decl_bad1.php
@@ -151,29 +165,36 @@ new module Lol_Attributes {}
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (module_declaration
-    name: (module_name
-      parts: (name)))
-  declarations: (module_declaration
-    name: (module_name
-      parts: (name)))
-  declarations: (module_declaration
-    attribute_spec: (old_attribute_specification
-      attributes: (constructor_call
-        type: (simple_type_specifier
-          specifier: (name))
-        argument_list: (literal
-          expression: (single_quoted_string_literal)))
-      attributes: (constructor_call
-        type: (simple_type_specifier
-          specifier: (name))
-        argument_list: (literal
-          expression: (single_quoted_string_literal))))
-    name: (module_name
-      parts: (name))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (module_declaration
+      name: (module_name
+        parts: (list
+          (name))))
+    (module_declaration
+      name: (module_name
+        parts: (list
+          (name))))
+    (module_declaration
+      attribute_spec: (old_attribute_specification
+        attributes: (list
+          (constructor_call
+            type: (simple_type_specifier
+              specifier: (name))
+            argument_list: (list
+              (literal
+                expression: (single_quoted_string_literal))))
+          (constructor_call
+            type: (simple_type_specifier
+              specifier: (name))
+            argument_list: (list
+              (literal
+                expression: (single_quoted_string_literal))))))
+      name: (module_name
+        parts: (list
+          (name))))))
 
 ========================================================================
 modules/module_decl_good1.php
@@ -184,14 +205,16 @@ new module x.y.z {}
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (module_declaration
-    name: (module_name
-      parts: (name)
-      parts: (name)
-      parts: (name))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (module_declaration
+      name: (module_name
+        parts: (list
+          (name)
+          (name)
+          (name))))))
 
 ========================================================================
 modules/module_membership_decl_bad1.php
@@ -202,12 +225,14 @@ module Foo;
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (module_membership_declaration
-    name: (module_name
-      parts: (name))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (module_membership_declaration
+      name: (module_name
+        parts: (list
+          (name))))))
 
 ========================================================================
 modules/module_membership_decl_bad2.php
@@ -248,12 +273,14 @@ module Foo;
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (module_membership_declaration
-    name: (module_name
-      parts: (name))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (module_membership_declaration
+      name: (module_name
+        parts: (list
+          (name))))))
 
 ========================================================================
 modules/module_membership_decl_good1.php
@@ -264,11 +291,13 @@ module foo.bar.baz;
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (module_membership_declaration
-    name: (module_name
-      parts: (name)
-      parts: (name)
-      parts: (name))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (module_membership_declaration
+      name: (module_name
+        parts: (list
+          (name)
+          (name)
+          (name))))))

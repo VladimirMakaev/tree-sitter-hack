@@ -4,8 +4,9 @@
 // - A node keeps the `kind` that hh_parse prints.
 // - A child gets the field named by the schema, without the kind's prefix:
 //   JSON key `function_call_receiver` becomes field `receiver`.
-// - `list` and `list_item` wrappers are flattened into their parent; their
-//   elements and separators take the list's field.
+// - A `list` stays a `list` node with the list's field; its `list_item`s are
+//   flattened into it: items and separators are children of the list, without
+//   a field.
 // - `missing` children are absent.
 // - Tokens with variable text (names, variables, literals, XHP pieces) become
 //   leaf nodes named after their token kind; fixed-text tokens (keywords,
@@ -42,12 +43,24 @@ export function mapTree(root) {
       case 'missing':
         return null;
       case 'list': {
+        const entry = {kind: 'list', start: 0, end: 0, field, parent};
+        const index = out.push(entry) - 1;
         let range = null;
-        for (const el of node.elements) range = join(range, visit(el, field, parent));
-        return range;
+        let outside = null;
+        for (const el of node.elements) {
+          // The script's end_of_file is left out: it ends the script, not the list.
+          if (el.kind === 'end_of_file') outside = join(outside, visit(el, null, parent));
+          else range = join(range, visit(el, null, index));
+        }
+        if (range === null) {
+          out.splice(index);
+          return outside;
+        }
+        [entry.start, entry.end] = range;
+        return join(range, outside);
       }
       case 'list_item':
-        return join(visit(node.list_item, field, parent), visit(node.list_separator, field, parent));
+        return join(visit(node.list_item, null, parent), visit(node.list_separator, null, parent));
       case 'token': {
         const t = node.token;
         if (firstToken === null) firstToken = t;

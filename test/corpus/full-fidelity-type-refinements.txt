@@ -25,94 +25,115 @@ type AWithEmptyRefinement = A with {};
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      elements: (context_const_declaration
-        name: (name))
-      elements: (type_const_declaration
-        name: (name))))
-  declarations: (alias_declaration
-    name: (name)
-    type: (type_refinement
-      type: (simple_type_specifier
-        specifier: (name))
-      members: (type_in_refinement
-        name: (name)
-        constraints: (type_constraint
-          type: (simple_type_specifier)))))
-  declarations: (alias_declaration
-    name: (name)
-    type: (type_refinement
-      type: (simple_type_specifier
-        specifier: (name))
-      members: (ctx_in_refinement
-        name: (name)
-        constraints: (context_constraint
-          ctx_list: (contexts
-            types: (simple_type_specifier
-              specifier: (name)))))))
-  declarations: (classish_declaration
-    name: (name)
-    type_parameters: (type_parameters
-      parameters: (type_parameter
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
         name: (name)))
-    body: (classish_body))
-  declarations: (alias_declaration
-    name: (name)
-    generic_parameter: (type_parameters
-      parameters: (type_parameter
-        name: (name)
-        constraints: (type_constraint
-          type: (type_refinement
-            type: (simple_type_specifier
-              specifier: (name))
-            members: (type_in_refinement
-              name: (name)
-              type: (simple_type_specifier))
-            members: (ctx_in_refinement
-              name: (name)
-              constraints: (context_constraint
+    (classish_declaration
+      modifiers: (list)
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (context_const_declaration
+            modifiers: (list)
+            name: (name))
+          (type_const_declaration
+            modifiers: (list)
+            name: (name)))))
+    (alias_declaration
+      name: (name)
+      type: (type_refinement
+        type: (simple_type_specifier
+          specifier: (name))
+        members: (list
+          (type_in_refinement
+            name: (name)
+            constraints: (list
+              (type_constraint
+                type: (simple_type_specifier)))))))
+    (alias_declaration
+      name: (name)
+      type: (type_refinement
+        type: (simple_type_specifier
+          specifier: (name))
+        members: (list
+          (ctx_in_refinement
+            name: (name)
+            constraints: (list
+              (context_constraint
                 ctx_list: (contexts
-                  types: (simple_type_specifier
-                    specifier: (name))))
-              constraints: (context_constraint
-                ctx_list: (contexts
-                  types: (simple_type_specifier
-                    specifier: (name)))))))))
-    type: (generic_type_specifier
-      class_type: (name)
-      argument_list: (type_arguments
-        types: (simple_type_specifier
-          specifier: (name)))))
-  declarations: (alias_declaration
-    name: (name)
-    type: (type_refinement
-      type: (simple_type_specifier
-        specifier: (name))
-      members: (type_in_refinement
-        name: (name)
-        type: (simple_type_specifier))))
-  declarations: (alias_declaration
-    name: (name)
-    type: (type_refinement
-      type: (simple_type_specifier
-        specifier: (name))
-      members: (ctx_in_refinement
-        name: (name)
-        ctx_list: (contexts))
-      members: (type_in_refinement
-        name: (name)
-        constraints: (type_constraint
-          type: (simple_type_specifier)))))
-  declarations: (alias_declaration
-    name: (name)
-    type: (type_refinement
-      type: (simple_type_specifier
-        specifier: (name)))))
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))))))
+    (classish_declaration
+      name: (name)
+      type_parameters: (type_parameters
+        parameters: (list
+          (type_parameter
+            name: (name))))
+      body: (classish_body))
+    (alias_declaration
+      name: (name)
+      generic_parameter: (type_parameters
+        parameters: (list
+          (type_parameter
+            name: (name)
+            constraints: (list
+              (type_constraint
+                type: (type_refinement
+                  type: (simple_type_specifier
+                    specifier: (name))
+                  members: (list
+                    (type_in_refinement
+                      name: (name)
+                      type: (simple_type_specifier))
+                    (ctx_in_refinement
+                      name: (name)
+                      constraints: (list
+                        (context_constraint
+                          ctx_list: (contexts
+                            types: (list
+                              (simple_type_specifier
+                                specifier: (name)))))
+                        (context_constraint
+                          ctx_list: (contexts
+                            types: (list
+                              (simple_type_specifier
+                                specifier: (name))))))))))))))
+      type: (generic_type_specifier
+        class_type: (name)
+        argument_list: (type_arguments
+          types: (list
+            (simple_type_specifier
+              specifier: (name))))))
+    (alias_declaration
+      name: (name)
+      type: (type_refinement
+        type: (simple_type_specifier
+          specifier: (name))
+        members: (list
+          (type_in_refinement
+            name: (name)
+            type: (simple_type_specifier)))))
+    (alias_declaration
+      name: (name)
+      type: (type_refinement
+        type: (simple_type_specifier
+          specifier: (name))
+        members: (list
+          (ctx_in_refinement
+            name: (name)
+            ctx_list: (contexts))
+          (type_in_refinement
+            name: (name)
+            constraints: (list
+              (type_constraint
+                type: (simple_type_specifier)))))))
+    (alias_declaration
+      name: (name)
+      type: (type_refinement
+        type: (simple_type_specifier
+          specifier: (name))))))
 
 ========================================================================
 type-refinements/chained-with_bad.php
@@ -143,37 +164,46 @@ class G2<T2 as G<A with {}>> {}
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      elements: (type_const_declaration
-        name: (name))))
-  declarations: (classish_declaration
-    name: (name)
-    type_parameters: (type_parameters
-      parameters: (type_parameter
-        name: (name)
-        constraints: (type_constraint
-          type: (type_refinement
-            type: (simple_type_specifier
-              specifier: (name))))))
-    body: (classish_body))
-  declarations: (classish_declaration
-    name: (name)
-    type_parameters: (type_parameters
-      parameters: (type_parameter
-        name: (name)
-        constraints: (type_constraint
-          type: (generic_type_specifier
-            class_type: (name)
-            argument_list: (type_arguments
-              types: (type_refinement
-                type: (simple_type_specifier
-                  specifier: (name))))))))
-    body: (classish_body)))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      modifiers: (list)
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (type_const_declaration
+            modifiers: (list)
+            name: (name)))))
+    (classish_declaration
+      name: (name)
+      type_parameters: (type_parameters
+        parameters: (list
+          (type_parameter
+            name: (name)
+            constraints: (list
+              (type_constraint
+                type: (type_refinement
+                  type: (simple_type_specifier
+                    specifier: (name))))))))
+      body: (classish_body))
+    (classish_declaration
+      name: (name)
+      type_parameters: (type_parameters
+        parameters: (list
+          (type_parameter
+            name: (name)
+            constraints: (list
+              (type_constraint
+                type: (generic_type_specifier
+                  class_type: (name)
+                  argument_list: (type_arguments
+                    types: (list
+                      (type_refinement
+                        type: (simple_type_specifier
+                          specifier: (name)))))))))))
+      body: (classish_body))))
 
 ========================================================================
 type-refinements/empty_fun.php
@@ -199,98 +229,117 @@ abstract class B extends A {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      elements: (type_const_declaration
-        name: (name))))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      modifiers: (list)
       name: (name)
-      parameter_list: (parameter_declaration
-        type: (tuple_type_specifier
-          types: (tuple_or_union_or_intersection_element_type_specifier
-            type: (type_refinement
-              type: (simple_type_specifier
-                specifier: (name)))))
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      parameter_list: (parameter_declaration
-        type: (type_refinement
-          type: (simple_type_specifier
-            specifier: (name)))
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (type_refinement
-        type: (simple_type_specifier
-          specifier: (name))))
-    body: (compound_statement))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (tuple_type_specifier
-        types: (tuple_or_union_or_intersection_element_type_specifier
-          type: (type_refinement
-            type: (simple_type_specifier
-              specifier: (name))))))
-    body: (compound_statement))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      parameter_list: (parameter_declaration
-        type: (closure_type_specifier
-          parameter_list: (closure_parameter_type_specifier
-            type: (type_refinement
-              type: (simple_type_specifier
-                specifier: (name))))
-          return_type: (type_refinement
-            type: (simple_type_specifier
-              specifier: (name))))
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement))
-  declarations: (classish_declaration
-    name: (name)
-    extends_list: (simple_type_specifier
-      specifier: (name))
-    body: (classish_body
-      elements: (methodish_declaration
-        function_decl_header: (function_declaration_header
-          name: (name)
-          type_parameter_list: (type_parameters
-            parameters: (type_parameter
-              name: (name)
-              constraints: (type_constraint
-                type: (type_refinement
-                  type: (simple_type_specifier
-                    specifier: (name))))))
-          parameter_list: (parameter_declaration
-            type: (simple_type_specifier
-              specifier: (name))
-            name: (variable))
-          type: (simple_type_specifier)))
-      elements: (methodish_declaration
-        function_decl_header: (function_declaration_header
-          name: (name)
-          parameter_list: (parameter_declaration
+      body: (classish_body
+        elements: (list
+          (type_const_declaration
+            modifiers: (list)
+            name: (name)))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (tuple_type_specifier
+              types: (list
+                (tuple_or_union_or_intersection_element_type_specifier
+                  type: (type_refinement
+                    type: (simple_type_specifier
+                      specifier: (name))))))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
             type: (type_refinement
               type: (simple_type_specifier
                 specifier: (name)))
-            name: (variable))
-          type: (type_refinement
-            type: (simple_type_specifier
-              specifier: (name))))))))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (type_refinement
+          type: (simple_type_specifier
+            specifier: (name))))
+      body: (compound_statement))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (tuple_type_specifier
+          types: (list
+            (tuple_or_union_or_intersection_element_type_specifier
+              type: (type_refinement
+                type: (simple_type_specifier
+                  specifier: (name)))))))
+      body: (compound_statement))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (closure_type_specifier
+              parameter_list: (list
+                (closure_parameter_type_specifier
+                  type: (type_refinement
+                    type: (simple_type_specifier
+                      specifier: (name)))))
+              return_type: (type_refinement
+                type: (simple_type_specifier
+                  specifier: (name))))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement))
+    (classish_declaration
+      modifiers: (list)
+      name: (name)
+      extends_list: (list
+        (simple_type_specifier
+          specifier: (name)))
+      body: (classish_body
+        elements: (list
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              type_parameter_list: (type_parameters
+                parameters: (list
+                  (type_parameter
+                    name: (name)
+                    constraints: (list
+                      (type_constraint
+                        type: (type_refinement
+                          type: (simple_type_specifier
+                            specifier: (name))))))))
+              parameter_list: (list
+                (parameter_declaration
+                  type: (simple_type_specifier
+                    specifier: (name))
+                  name: (variable)))
+              type: (simple_type_specifier)))
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
+              modifiers: (list)
+              name: (name)
+              parameter_list: (list
+                (parameter_declaration
+                  type: (type_refinement
+                    type: (simple_type_specifier
+                      specifier: (name)))
+                  name: (variable)))
+              type: (type_refinement
+                type: (simple_type_specifier
+                  specifier: (name))))))))))
 
 ========================================================================
 type-refinements/keyword-missing_bad.php
@@ -321,29 +370,34 @@ interface Box {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (classish_declaration
-    name: (name)
-    body: (classish_body
-      elements: (type_const_declaration
-        name: (name))
-      elements: (methodish_declaration
-        function_decl_header: (function_declaration_header
-          name: (name)
-          type: (type_refinement
-            type: (simple_type_specifier
-              specifier: (name))
-            members: (type_in_refinement
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (name)
+      body: (classish_body
+        elements: (list
+          (type_const_declaration
+            name: (name))
+          (methodish_declaration
+            function_decl_header: (function_declaration_header
               name: (name)
-              constraints: (type_constraint
-                type: (type_refinement
-                  type: (simple_type_specifier
-                    specifier: (name))
-                  members: (type_in_refinement
+              type: (type_refinement
+                type: (simple_type_specifier
+                  specifier: (name))
+                members: (list
+                  (type_in_refinement
                     name: (name)
-                    type: (simple_type_specifier)))))))))))
+                    constraints: (list
+                      (type_constraint
+                        type: (type_refinement
+                          type: (simple_type_specifier
+                            specifier: (name))
+                          members: (list
+                            (type_in_refinement
+                              name: (name)
+                              type: (simple_type_specifier))))))))))))))))
 
 ========================================================================
 type-refinements/refinement-duplicate-member.php
@@ -431,62 +485,73 @@ function nonsimple_attrs(:nonsimple-types $obj): bool {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (classish_declaration
-    name: (XHP_class_name)
-    extends_list: (simple_type_specifier
-      specifier: (name))
-    body: (classish_body
-      elements: (xhp_class_attribute_declaration
-        attributes: (xhp_class_attribute
-          type: (simple_type_specifier)
-          name: (XHP_element_name)))))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier
-          specifier: (XHP_class_name))
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (return_statement
-        expression: (member_selection_expression
-          object: (variable
-            expression: (variable))
-          name: (XHP_class_name)))))
-  declarations: (classish_declaration
-    name: (XHP_class_name)
-    extends_list: (simple_type_specifier
-      specifier: (name))
-    body: (classish_body
-      elements: (xhp_class_attribute_declaration
-        attributes: (xhp_class_attribute
-          type: (nullable_type_specifier
-            type: (simple_type_specifier))
-          name: (XHP_element_name))
-        attributes: (xhp_class_attribute
-          type: (nullable_type_specifier
-            type: (simple_type_specifier))
-          name: (XHP_element_name)))))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      parameter_list: (parameter_declaration
-        type: (simple_type_specifier
-          specifier: (XHP_class_name))
-        name: (variable))
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (return_statement
-        expression: (binary_expression
-          left_operand: (member_selection_expression
-            object: (variable
-              expression: (variable))
-            name: (XHP_class_name))
-          right_operand: (member_selection_expression
-            object: (variable
-              expression: (variable))
-            name: (XHP_class_name)))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (classish_declaration
+      name: (XHP_class_name)
+      extends_list: (list
+        (simple_type_specifier
+          specifier: (name)))
+      body: (classish_body
+        elements: (list
+          (xhp_class_attribute_declaration
+            attributes: (list
+              (xhp_class_attribute
+                type: (simple_type_specifier)
+                name: (XHP_element_name)))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier
+              specifier: (XHP_class_name))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (return_statement
+            expression: (member_selection_expression
+              object: (variable
+                expression: (variable))
+              name: (XHP_class_name))))))
+    (classish_declaration
+      name: (XHP_class_name)
+      extends_list: (list
+        (simple_type_specifier
+          specifier: (name)))
+      body: (classish_body
+        elements: (list
+          (xhp_class_attribute_declaration
+            attributes: (list
+              (xhp_class_attribute
+                type: (nullable_type_specifier
+                  type: (simple_type_specifier))
+                name: (XHP_element_name))
+              (xhp_class_attribute
+                type: (nullable_type_specifier
+                  type: (simple_type_specifier))
+                name: (XHP_element_name)))))))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        parameter_list: (list
+          (parameter_declaration
+            type: (simple_type_specifier
+              specifier: (XHP_class_name))
+            name: (variable)))
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (return_statement
+            expression: (binary_expression
+              left_operand: (member_selection_expression
+                object: (variable
+                  expression: (variable))
+                name: (XHP_class_name))
+              right_operand: (member_selection_expression
+                object: (variable
+                  expression: (variable))
+                name: (XHP_class_name)))))))))

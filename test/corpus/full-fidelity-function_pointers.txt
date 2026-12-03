@@ -58,24 +58,26 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (function_pointer_expression
-          receiver: (member_selection_expression
-            object: (function_call_expression
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_pointer_expression
               receiver: (member_selection_expression
-                object: (variable
-                  expression: (variable))
-                name: (name)))
-            name: (name))
-          type_args: (type_arguments))))))
+                object: (function_call_expression
+                  receiver: (member_selection_expression
+                    object: (variable
+                      expression: (variable))
+                    name: (name)))
+                name: (name))
+              type_args: (type_arguments))))))))
 
 ========================================================================
 function_pointers/chained_class_get_with_targ.php
@@ -88,26 +90,29 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (function_pointer_expression
-          receiver: (member_selection_expression
-            object: (function_call_expression
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_pointer_expression
               receiver: (member_selection_expression
-                object: (variable
-                  expression: (variable))
-                name: (name)))
-            name: (name))
-          type_args: (type_arguments
-            types: (simple_type_specifier
-              specifier: (name))))))))
+                object: (function_call_expression
+                  receiver: (member_selection_expression
+                    object: (variable
+                      expression: (variable))
+                    name: (name)))
+                name: (name))
+              type_args: (type_arguments
+                types: (list
+                  (simple_type_specifier
+                    specifier: (name)))))))))))
 
 ========================================================================
 function_pointers/class_get_expr.php
@@ -120,26 +125,28 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (function_pointer_expression
-          receiver: (scope_resolution_expression
-            qualifier: (variable
-              expression: (variable))
-            name: (braced_expression
-              expression: (function_call_expression
-                receiver: (member_selection_expression
-                  object: (variable
-                    expression: (variable))
-                  name: (name)))))
-          type_args: (type_arguments))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_pointer_expression
+              receiver: (scope_resolution_expression
+                qualifier: (variable
+                  expression: (variable))
+                name: (braced_expression
+                  expression: (function_call_expression
+                    receiver: (member_selection_expression
+                      object: (variable
+                        expression: (variable))
+                      name: (name)))))
+              type_args: (type_arguments))))))))
 
 ========================================================================
 function_pointers/class_get_expr_with_targ.php
@@ -152,28 +159,31 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (function_pointer_expression
-          receiver: (scope_resolution_expression
-            qualifier: (variable
-              expression: (variable))
-            name: (braced_expression
-              expression: (function_call_expression
-                receiver: (member_selection_expression
-                  object: (variable
-                    expression: (variable))
-                  name: (name)))))
-          type_args: (type_arguments
-            types: (simple_type_specifier
-              specifier: (name))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_pointer_expression
+              receiver: (scope_resolution_expression
+                qualifier: (variable
+                  expression: (variable))
+                name: (braced_expression
+                  expression: (function_call_expression
+                    receiver: (member_selection_expression
+                      object: (variable
+                        expression: (variable))
+                      name: (name)))))
+              type_args: (type_arguments
+                types: (list
+                  (simple_type_specifier
+                    specifier: (name)))))))))))
 
 ========================================================================
 function_pointers/class_get_variable.php
@@ -186,21 +196,23 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (function_pointer_expression
-          receiver: (member_selection_expression
-            object: (variable
-              expression: (variable))
-            name: (variable))
-          type_args: (type_arguments))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_pointer_expression
+              receiver: (member_selection_expression
+                object: (variable
+                  expression: (variable))
+                name: (variable))
+              type_args: (type_arguments))))))))
 
 ========================================================================
 function_pointers/class_meth_pointer.php
@@ -213,23 +225,25 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (function_pointer_expression
-            receiver: (scope_resolution_expression
-              qualifier: (name)
-              name: (name))
-            type_args: (type_arguments)))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (scope_resolution_expression
+                  qualifier: (name)
+                  name: (name))
+                type_args: (type_arguments)))))))))
 
 ========================================================================
 function_pointers/class_meth_pointer_with_targ.php
@@ -242,25 +256,28 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (function_pointer_expression
-            receiver: (scope_resolution_expression
-              qualifier: (name)
-              name: (name))
-            type_args: (type_arguments
-              types: (simple_type_specifier
-                specifier: (name)))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (scope_resolution_expression
+                  qualifier: (name)
+                  name: (name))
+                type_args: (type_arguments
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))))))))
 
 ========================================================================
 function_pointers/class_static_variable.php
@@ -273,23 +290,25 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (function_pointer_expression
-            receiver: (scope_resolution_expression
-              qualifier: (name)
-              name: (variable))
-            type_args: (type_arguments)))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (scope_resolution_expression
+                  qualifier: (name)
+                  name: (variable))
+                type_args: (type_arguments)))))))))
 
 ========================================================================
 function_pointers/class_static_variable_with_targ.php
@@ -302,25 +321,28 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (function_pointer_expression
-            receiver: (scope_resolution_expression
-              qualifier: (name)
-              name: (variable))
-            type_args: (type_arguments
-              types: (simple_type_specifier
-                specifier: (name)))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (scope_resolution_expression
+                  qualifier: (name)
+                  name: (variable))
+                type_args: (type_arguments
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))))))))
 
 ========================================================================
 function_pointers/double_function_pointer.php
@@ -345,18 +367,20 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (function_call_expression
-          receiver: (name)
-          type_args: (type_arguments))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_call_expression
+              receiver: (name)
+              type_args: (type_arguments))))))))
 
 ========================================================================
 function_pointers/function_call_with_targ.php
@@ -369,20 +393,23 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (function_call_expression
-          receiver: (name)
-          type_args: (type_arguments
-            types: (simple_type_specifier
-              specifier: (name))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_call_expression
+              receiver: (name)
+              type_args: (type_arguments
+                types: (list
+                  (simple_type_specifier
+                    specifier: (name)))))))))))
 
 ========================================================================
 function_pointers/function_call_with_targs.php
@@ -395,26 +422,29 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (function_call_expression
-          receiver: (name)
-          type_args: (type_arguments
-            types: (simple_type_specifier
-              specifier: (name))
-            types: (simple_type_specifier
-              specifier: (name))
-            types: (simple_type_specifier
-              specifier: (name))
-            types: (simple_type_specifier
-              specifier: (name))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_call_expression
+              receiver: (name)
+              type_args: (type_arguments
+                types: (list
+                  (simple_type_specifier
+                    specifier: (name))
+                  (simple_type_specifier
+                    specifier: (name))
+                  (simple_type_specifier
+                    specifier: (name))
+                  (simple_type_specifier
+                    specifier: (name)))))))))))
 
 ========================================================================
 function_pointers/function_pointer_with_targ_with_attribute.php
@@ -427,27 +457,31 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (function_pointer_expression
-            receiver: (name)
-            type_args: (type_arguments
-              types: (attributized_specifier
-                attribute_spec: (old_attribute_specification
-                  attributes: (constructor_call
-                    type: (name)))
-                type: (simple_type_specifier
-                  specifier: (name))))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (name)
+                type_args: (type_arguments
+                  types: (list
+                    (attributized_specifier
+                      attribute_spec: (old_attribute_specification
+                        attributes: (list
+                          (constructor_call
+                            type: (name))))
+                      type: (simple_type_specifier
+                        specifier: (name)))))))))))))
 
 ========================================================================
 function_pointers/inst_meth.php
@@ -460,21 +494,23 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (function_pointer_expression
-          receiver: (member_selection_expression
-            object: (variable
-              expression: (variable))
-            name: (name))
-          type_args: (type_arguments))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_pointer_expression
+              receiver: (member_selection_expression
+                object: (variable
+                  expression: (variable))
+                name: (name))
+              type_args: (type_arguments))))))))
 
 ========================================================================
 function_pointers/inst_meth_with_targ.php
@@ -487,23 +523,26 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (function_pointer_expression
-          receiver: (member_selection_expression
-            object: (variable
-              expression: (variable))
-            name: (name))
-          type_args: (type_arguments
-            types: (simple_type_specifier
-              specifier: (name))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_pointer_expression
+              receiver: (member_selection_expression
+                object: (variable
+                  expression: (variable))
+                name: (name))
+              type_args: (type_arguments
+                types: (list
+                  (simple_type_specifier
+                    specifier: (name)))))))))))
 
 ========================================================================
 function_pointers/named_function.php
@@ -516,21 +555,23 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (function_pointer_expression
-            receiver: (name)
-            type_args: (type_arguments)))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (name)
+                type_args: (type_arguments)))))))))
 
 ========================================================================
 function_pointers/named_function_with_targ.php
@@ -543,23 +584,26 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (function_pointer_expression
-            receiver: (name)
-            type_args: (type_arguments
-              types: (simple_type_specifier
-                specifier: (name)))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (name)
+                type_args: (type_arguments
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))))))))
 
 ========================================================================
 function_pointers/obj_get_expr.php
@@ -572,26 +616,28 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (function_pointer_expression
-          receiver: (member_selection_expression
-            object: (variable
-              expression: (variable))
-            name: (braced_expression
-              expression: (function_call_expression
-                receiver: (member_selection_expression
-                  object: (variable
-                    expression: (variable))
-                  name: (name)))))
-          type_args: (type_arguments))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_pointer_expression
+              receiver: (member_selection_expression
+                object: (variable
+                  expression: (variable))
+                name: (braced_expression
+                  expression: (function_call_expression
+                    receiver: (member_selection_expression
+                      object: (variable
+                        expression: (variable))
+                      name: (name)))))
+              type_args: (type_arguments))))))))
 
 ========================================================================
 function_pointers/obj_get_expr_with_targ.php
@@ -604,28 +650,31 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (function_pointer_expression
-          receiver: (member_selection_expression
-            object: (variable
-              expression: (variable))
-            name: (braced_expression
-              expression: (function_call_expression
-                receiver: (member_selection_expression
-                  object: (variable
-                    expression: (variable))
-                  name: (name)))))
-          type_args: (type_arguments
-            types: (simple_type_specifier
-              specifier: (name))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_pointer_expression
+              receiver: (member_selection_expression
+                object: (variable
+                  expression: (variable))
+                name: (braced_expression
+                  expression: (function_call_expression
+                    receiver: (member_selection_expression
+                      object: (variable
+                        expression: (variable))
+                      name: (name)))))
+              type_args: (type_arguments
+                types: (list
+                  (simple_type_specifier
+                    specifier: (name)))))))))))
 
 ========================================================================
 function_pointers/parenthesized_pointer.php
@@ -691,265 +740,100 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  (single_line_comment)
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (name)
-      right_operand: (function_call_expression
-        receiver: (name)
-        type_args: (type_arguments)
-        argument_list: (binary_expression
-          left_operand: (literal
-            expression: (decimal_literal))
-          right_operand: (literal
-            expression: (decimal_literal)))
-        argument_list: (function_pointer_expression
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (single_line_comment)
+    (expression_statement
+      expression: (binary_expression
+        left_operand: (name)
+        right_operand: (function_call_expression
           receiver: (name)
-          type_args: (type_arguments)))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (name)
-      right_operand: (function_call_expression
-        receiver: (name)
-        type_args: (type_arguments)
-        argument_list: (binary_expression
-          left_operand: (name)
-          right_operand: (literal
-            expression: (decimal_literal)))
-        argument_list: (binary_expression
-          left_operand: (literal
-            expression: (decimal_literal))
-          right_operand: (name)))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (name)
-      right_operand: (function_call_expression
-        receiver: (name)
-        argument_list: (binary_expression
-          left_operand: (literal
-            expression: (decimal_literal))
-          right_operand: (function_pointer_expression
-            receiver: (name)
-            type_args: (type_arguments
-              types: (simple_type_specifier)
-              types: (simple_type_specifier)))))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (name)
-      right_operand: (function_call_expression
-        receiver: (name)
-        argument_list: (binary_expression
-          left_operand: (literal
-            expression: (decimal_literal))
-          right_operand: (function_pointer_expression
-            receiver: (scope_resolution_expression
-              qualifier: (name)
-              name: (name))
-            type_args: (type_arguments
-              types: (simple_type_specifier)
-              types: (simple_type_specifier)))))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (variable
-        expression: (variable))
-      right_operand: (function_pointer_expression
-        receiver: (name)
-        type_args: (type_arguments))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (variable
-        expression: (variable))
-      right_operand: (function_pointer_expression
-        receiver: (name)
-        type_args: (type_arguments
-          types: (simple_type_specifier)))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (variable
-        expression: (variable))
-      right_operand: (function_pointer_expression
-        receiver: (scope_resolution_expression
-          qualifier: (name)
-          name: (name))
-        type_args: (type_arguments))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (variable
-        expression: (variable))
-      right_operand: (function_pointer_expression
-        receiver: (scope_resolution_expression
-          qualifier: (name)
-          name: (name))
-        type_args: (type_arguments
-          types: (simple_type_specifier)))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (literal
-        expression: (decimal_literal))
-      right_operand: (function_pointer_expression
-        receiver: (name)
-        type_args: (type_arguments))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (literal
-        expression: (decimal_literal))
-      right_operand: (function_pointer_expression
-        receiver: (name)
-        type_args: (type_arguments
-          types: (simple_type_specifier)))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (literal
-        expression: (decimal_literal))
-      right_operand: (function_pointer_expression
-        receiver: (scope_resolution_expression
-          qualifier: (name)
-          name: (name))
-        type_args: (type_arguments))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (literal
-        expression: (decimal_literal))
-      right_operand: (function_pointer_expression
-        receiver: (scope_resolution_expression
-          qualifier: (name)
-          name: (name))
-        type_args: (type_arguments
-          types: (simple_type_specifier
-            specifier: (name))))))
-  declarations: (expression_statement
-    expression: (function_call_expression
-      receiver: (name)
-      argument_list: (function_pointer_expression
-        receiver: (name)
-        type_args: (type_arguments))))
-  declarations: (expression_statement
-    expression: (function_call_expression
-      receiver: (name)
-      argument_list: (function_pointer_expression
-        receiver: (name)
-        type_args: (type_arguments
-          types: (simple_type_specifier
-            specifier: (name))))))
-  declarations: (expression_statement
-    expression: (function_call_expression
-      receiver: (name)
-      argument_list: (function_pointer_expression
-        receiver: (scope_resolution_expression
-          qualifier: (name)
-          name: (name))
-        type_args: (type_arguments))))
-  declarations: (expression_statement
-    expression: (function_call_expression
-      receiver: (name)
-      argument_list: (function_pointer_expression
-        receiver: (scope_resolution_expression
-          qualifier: (name)
-          name: (name))
-        type_args: (type_arguments
-          types: (simple_type_specifier
-            specifier: (name))))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (binary_expression
-        left_operand: (literal
-          expression: (decimal_literal))
-        right_operand: (function_pointer_expression
+          type_args: (type_arguments)
+          argument_list: (list
+            (binary_expression
+              left_operand: (literal
+                expression: (decimal_literal))
+              right_operand: (literal
+                expression: (decimal_literal)))
+            (function_pointer_expression
+              receiver: (name)
+              type_args: (type_arguments))))))
+    (expression_statement
+      expression: (binary_expression
+        left_operand: (name)
+        right_operand: (function_call_expression
           receiver: (name)
-          type_args: (type_arguments)))
-      right_operand: (literal
-        expression: (decimal_literal))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (binary_expression
-        left_operand: (literal
-          expression: (decimal_literal))
-        right_operand: (function_pointer_expression
+          type_args: (type_arguments)
+          argument_list: (list
+            (binary_expression
+              left_operand: (name)
+              right_operand: (literal
+                expression: (decimal_literal)))
+            (binary_expression
+              left_operand: (literal
+                expression: (decimal_literal))
+              right_operand: (name))))))
+    (expression_statement
+      expression: (binary_expression
+        left_operand: (name)
+        right_operand: (function_call_expression
           receiver: (name)
-          type_args: (type_arguments
-            types: (simple_type_specifier))))
-      right_operand: (binary_expression
-        left_operand: (literal
-          expression: (decimal_literal))
-        right_operand: (literal
-          expression: (decimal_literal)))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (binary_expression
-        left_operand: (binary_expression
-          left_operand: (literal
-            expression: (decimal_literal))
-          right_operand: (function_pointer_expression
-            receiver: (scope_resolution_expression
-              qualifier: (name)
-              name: (name))
-            type_args: (type_arguments)))
-        right_operand: (literal
-          expression: (decimal_literal)))
-      right_operand: (literal
-        expression: (boolean_literal))))
-  declarations: (expression_statement
-    expression: (binary_expression
-      left_operand: (binary_expression
-        left_operand: (binary_expression
-          left_operand: (literal
-            expression: (decimal_literal))
-          right_operand: (function_pointer_expression
-            receiver: (scope_resolution_expression
-              qualifier: (name)
-              name: (name))
-            type_args: (type_arguments
-              types: (simple_type_specifier))))
-        right_operand: (literal
-          expression: (decimal_literal)))
-      right_operand: (literal
-        expression: (boolean_literal))))
-  declarations: (expression_statement
-    expression: (conditional_expression
-      test: (binary_expression
+          argument_list: (list
+            (binary_expression
+              left_operand: (literal
+                expression: (decimal_literal))
+              right_operand: (function_pointer_expression
+                receiver: (name)
+                type_args: (type_arguments
+                  types: (list
+                    (simple_type_specifier)
+                    (simple_type_specifier)))))))))
+    (expression_statement
+      expression: (binary_expression
+        left_operand: (name)
+        right_operand: (function_call_expression
+          receiver: (name)
+          argument_list: (list
+            (binary_expression
+              left_operand: (literal
+                expression: (decimal_literal))
+              right_operand: (function_pointer_expression
+                receiver: (scope_resolution_expression
+                  qualifier: (name)
+                  name: (name))
+                type_args: (type_arguments
+                  types: (list
+                    (simple_type_specifier)
+                    (simple_type_specifier)))))))))
+    (expression_statement
+      expression: (binary_expression
         left_operand: (variable
           expression: (variable))
         right_operand: (function_pointer_expression
           receiver: (name)
-          type_args: (type_arguments)))
-      consequence: (literal
-        expression: (decimal_literal))
-      alternative: (literal
-        expression: (decimal_literal))))
-  declarations: (expression_statement
-    expression: (conditional_expression
-      test: (binary_expression
+          type_args: (type_arguments))))
+    (expression_statement
+      expression: (binary_expression
         left_operand: (variable
           expression: (variable))
         right_operand: (function_pointer_expression
           receiver: (name)
           type_args: (type_arguments
-            types: (simple_type_specifier
-              specifier: (name)))))
-      consequence: (literal
-        expression: (decimal_literal))
-      alternative: (literal
-        expression: (decimal_literal))))
-  declarations: (expression_statement
-    expression: (conditional_expression
-      test: (binary_expression
+            types: (list
+              (simple_type_specifier))))))
+    (expression_statement
+      expression: (binary_expression
         left_operand: (variable
           expression: (variable))
         right_operand: (function_pointer_expression
           receiver: (scope_resolution_expression
             qualifier: (name)
             name: (name))
-          type_args: (type_arguments)))
-      consequence: (literal
-        expression: (decimal_literal))
-      alternative: (literal
-        expression: (decimal_literal))))
-  declarations: (expression_statement
-    expression: (conditional_expression
-      test: (binary_expression
+          type_args: (type_arguments))))
+    (expression_statement
+      expression: (binary_expression
         left_operand: (variable
           expression: (variable))
         right_operand: (function_pointer_expression
@@ -957,17 +841,142 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
             qualifier: (name)
             name: (name))
           type_args: (type_arguments
-            types: (simple_type_specifier
-              specifier: (name)))))
-      consequence: (literal
-        expression: (decimal_literal))
-      alternative: (literal
-        expression: (decimal_literal))))
-  declarations: (expression_statement
-    expression: (function_call_expression
-      receiver: (name)
-      type_args: (type_arguments)
-      argument_list: (conditional_expression
+            types: (list
+              (simple_type_specifier))))))
+    (expression_statement
+      expression: (binary_expression
+        left_operand: (literal
+          expression: (decimal_literal))
+        right_operand: (function_pointer_expression
+          receiver: (name)
+          type_args: (type_arguments))))
+    (expression_statement
+      expression: (binary_expression
+        left_operand: (literal
+          expression: (decimal_literal))
+        right_operand: (function_pointer_expression
+          receiver: (name)
+          type_args: (type_arguments
+            types: (list
+              (simple_type_specifier))))))
+    (expression_statement
+      expression: (binary_expression
+        left_operand: (literal
+          expression: (decimal_literal))
+        right_operand: (function_pointer_expression
+          receiver: (scope_resolution_expression
+            qualifier: (name)
+            name: (name))
+          type_args: (type_arguments))))
+    (expression_statement
+      expression: (binary_expression
+        left_operand: (literal
+          expression: (decimal_literal))
+        right_operand: (function_pointer_expression
+          receiver: (scope_resolution_expression
+            qualifier: (name)
+            name: (name))
+          type_args: (type_arguments
+            types: (list
+              (simple_type_specifier
+                specifier: (name)))))))
+    (expression_statement
+      expression: (function_call_expression
+        receiver: (name)
+        argument_list: (list
+          (function_pointer_expression
+            receiver: (name)
+            type_args: (type_arguments)))))
+    (expression_statement
+      expression: (function_call_expression
+        receiver: (name)
+        argument_list: (list
+          (function_pointer_expression
+            receiver: (name)
+            type_args: (type_arguments
+              types: (list
+                (simple_type_specifier
+                  specifier: (name))))))))
+    (expression_statement
+      expression: (function_call_expression
+        receiver: (name)
+        argument_list: (list
+          (function_pointer_expression
+            receiver: (scope_resolution_expression
+              qualifier: (name)
+              name: (name))
+            type_args: (type_arguments)))))
+    (expression_statement
+      expression: (function_call_expression
+        receiver: (name)
+        argument_list: (list
+          (function_pointer_expression
+            receiver: (scope_resolution_expression
+              qualifier: (name)
+              name: (name))
+            type_args: (type_arguments
+              types: (list
+                (simple_type_specifier
+                  specifier: (name))))))))
+    (expression_statement
+      expression: (binary_expression
+        left_operand: (binary_expression
+          left_operand: (literal
+            expression: (decimal_literal))
+          right_operand: (function_pointer_expression
+            receiver: (name)
+            type_args: (type_arguments)))
+        right_operand: (literal
+          expression: (decimal_literal))))
+    (expression_statement
+      expression: (binary_expression
+        left_operand: (binary_expression
+          left_operand: (literal
+            expression: (decimal_literal))
+          right_operand: (function_pointer_expression
+            receiver: (name)
+            type_args: (type_arguments
+              types: (list
+                (simple_type_specifier)))))
+        right_operand: (binary_expression
+          left_operand: (literal
+            expression: (decimal_literal))
+          right_operand: (literal
+            expression: (decimal_literal)))))
+    (expression_statement
+      expression: (binary_expression
+        left_operand: (binary_expression
+          left_operand: (binary_expression
+            left_operand: (literal
+              expression: (decimal_literal))
+            right_operand: (function_pointer_expression
+              receiver: (scope_resolution_expression
+                qualifier: (name)
+                name: (name))
+              type_args: (type_arguments)))
+          right_operand: (literal
+            expression: (decimal_literal)))
+        right_operand: (literal
+          expression: (boolean_literal))))
+    (expression_statement
+      expression: (binary_expression
+        left_operand: (binary_expression
+          left_operand: (binary_expression
+            left_operand: (literal
+              expression: (decimal_literal))
+            right_operand: (function_pointer_expression
+              receiver: (scope_resolution_expression
+                qualifier: (name)
+                name: (name))
+              type_args: (type_arguments
+                types: (list
+                  (simple_type_specifier)))))
+          right_operand: (literal
+            expression: (decimal_literal)))
+        right_operand: (literal
+          expression: (boolean_literal))))
+    (expression_statement
+      expression: (conditional_expression
         test: (binary_expression
           left_operand: (variable
             expression: (variable))
@@ -977,67 +986,24 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
         consequence: (literal
           expression: (decimal_literal))
         alternative: (literal
-          expression: (decimal_literal)))))
-  declarations: (expression_statement
-    expression: (function_call_expression
-      receiver: (name)
-      type_args: (type_arguments)
-      argument_list: (conditional_expression
+          expression: (decimal_literal))))
+    (expression_statement
+      expression: (conditional_expression
         test: (binary_expression
           left_operand: (variable
             expression: (variable))
           right_operand: (function_pointer_expression
             receiver: (name)
             type_args: (type_arguments
-              types: (simple_type_specifier
-                specifier: (name)))))
+              types: (list
+                (simple_type_specifier
+                  specifier: (name))))))
         consequence: (literal
           expression: (decimal_literal))
         alternative: (literal
-          expression: (decimal_literal)))))
-  declarations: (expression_statement
-    expression: (function_call_expression
-      receiver: (name)
-      type_args: (type_arguments
-        types: (simple_type_specifier
-          specifier: (name)))
-      argument_list: (conditional_expression
-        test: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (function_pointer_expression
-            receiver: (name)
-            type_args: (type_arguments)))
-        consequence: (literal
-          expression: (decimal_literal))
-        alternative: (literal
-          expression: (decimal_literal)))))
-  declarations: (expression_statement
-    expression: (function_call_expression
-      receiver: (name)
-      type_args: (type_arguments
-        types: (simple_type_specifier
-          specifier: (name)))
-      argument_list: (conditional_expression
-        test: (binary_expression
-          left_operand: (variable
-            expression: (variable))
-          right_operand: (function_pointer_expression
-            receiver: (name)
-            type_args: (type_arguments
-              types: (simple_type_specifier
-                specifier: (name)))))
-        consequence: (literal
-          expression: (decimal_literal))
-        alternative: (literal
-          expression: (decimal_literal)))))
-  declarations: (expression_statement
-    expression: (function_call_expression
-      receiver: (scope_resolution_expression
-        qualifier: (name)
-        name: (name))
-      type_args: (type_arguments)
-      argument_list: (conditional_expression
+          expression: (decimal_literal))))
+    (expression_statement
+      expression: (conditional_expression
         test: (binary_expression
           left_operand: (variable
             expression: (variable))
@@ -1049,14 +1015,9 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
         consequence: (literal
           expression: (decimal_literal))
         alternative: (literal
-          expression: (decimal_literal)))))
-  declarations: (expression_statement
-    expression: (function_call_expression
-      receiver: (scope_resolution_expression
-        qualifier: (name)
-        name: (name))
-      type_args: (type_arguments)
-      argument_list: (conditional_expression
+          expression: (decimal_literal))))
+    (expression_statement
+      expression: (conditional_expression
         test: (binary_expression
           left_operand: (variable
             expression: (variable))
@@ -1065,156 +1026,293 @@ $f === Vector<int>{1,2,3} ? x::foo<int> : x::foo<int>;
               qualifier: (name)
               name: (name))
             type_args: (type_arguments
-              types: (simple_type_specifier
-                specifier: (name)))))
+              types: (list
+                (simple_type_specifier
+                  specifier: (name))))))
         consequence: (literal
           expression: (decimal_literal))
         alternative: (literal
-          expression: (decimal_literal)))))
-  declarations: (expression_statement
-    expression: (function_call_expression
-      receiver: (scope_resolution_expression
-        qualifier: (name)
-        name: (name))
-      type_args: (type_arguments
-        types: (simple_type_specifier
-          specifier: (name)))
-      argument_list: (conditional_expression
+          expression: (decimal_literal))))
+    (expression_statement
+      expression: (function_call_expression
+        receiver: (name)
+        type_args: (type_arguments)
+        argument_list: (list
+          (conditional_expression
+            test: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (name)
+                type_args: (type_arguments)))
+            consequence: (literal
+              expression: (decimal_literal))
+            alternative: (literal
+              expression: (decimal_literal))))))
+    (expression_statement
+      expression: (function_call_expression
+        receiver: (name)
+        type_args: (type_arguments)
+        argument_list: (list
+          (conditional_expression
+            test: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (name)
+                type_args: (type_arguments
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))
+            consequence: (literal
+              expression: (decimal_literal))
+            alternative: (literal
+              expression: (decimal_literal))))))
+    (expression_statement
+      expression: (function_call_expression
+        receiver: (name)
+        type_args: (type_arguments
+          types: (list
+            (simple_type_specifier
+              specifier: (name))))
+        argument_list: (list
+          (conditional_expression
+            test: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (name)
+                type_args: (type_arguments)))
+            consequence: (literal
+              expression: (decimal_literal))
+            alternative: (literal
+              expression: (decimal_literal))))))
+    (expression_statement
+      expression: (function_call_expression
+        receiver: (name)
+        type_args: (type_arguments
+          types: (list
+            (simple_type_specifier
+              specifier: (name))))
+        argument_list: (list
+          (conditional_expression
+            test: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (name)
+                type_args: (type_arguments
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))
+            consequence: (literal
+              expression: (decimal_literal))
+            alternative: (literal
+              expression: (decimal_literal))))))
+    (expression_statement
+      expression: (function_call_expression
+        receiver: (scope_resolution_expression
+          qualifier: (name)
+          name: (name))
+        type_args: (type_arguments)
+        argument_list: (list
+          (conditional_expression
+            test: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (scope_resolution_expression
+                  qualifier: (name)
+                  name: (name))
+                type_args: (type_arguments)))
+            consequence: (literal
+              expression: (decimal_literal))
+            alternative: (literal
+              expression: (decimal_literal))))))
+    (expression_statement
+      expression: (function_call_expression
+        receiver: (scope_resolution_expression
+          qualifier: (name)
+          name: (name))
+        type_args: (type_arguments)
+        argument_list: (list
+          (conditional_expression
+            test: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (scope_resolution_expression
+                  qualifier: (name)
+                  name: (name))
+                type_args: (type_arguments
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))
+            consequence: (literal
+              expression: (decimal_literal))
+            alternative: (literal
+              expression: (decimal_literal))))))
+    (expression_statement
+      expression: (function_call_expression
+        receiver: (scope_resolution_expression
+          qualifier: (name)
+          name: (name))
+        type_args: (type_arguments
+          types: (list
+            (simple_type_specifier
+              specifier: (name))))
+        argument_list: (list
+          (conditional_expression
+            test: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (scope_resolution_expression
+                  qualifier: (name)
+                  name: (name))
+                type_args: (type_arguments)))
+            consequence: (literal
+              expression: (decimal_literal))
+            alternative: (literal
+              expression: (decimal_literal))))))
+    (expression_statement
+      expression: (function_call_expression
+        receiver: (scope_resolution_expression
+          qualifier: (name)
+          name: (name))
+        type_args: (type_arguments
+          types: (list
+            (simple_type_specifier
+              specifier: (name))))
+        argument_list: (list
+          (conditional_expression
+            test: (binary_expression
+              left_operand: (variable
+                expression: (variable))
+              right_operand: (function_pointer_expression
+                receiver: (scope_resolution_expression
+                  qualifier: (name)
+                  name: (name))
+                type_args: (type_arguments
+                  types: (list
+                    (simple_type_specifier
+                      specifier: (name))))))
+            consequence: (literal
+              expression: (decimal_literal))
+            alternative: (literal
+              expression: (decimal_literal))))))
+    (expression_statement
+      expression: (conditional_expression
         test: (binary_expression
           left_operand: (variable
             expression: (variable))
-          right_operand: (function_pointer_expression
-            receiver: (scope_resolution_expression
-              qualifier: (name)
-              name: (name))
-            type_args: (type_arguments)))
-        consequence: (literal
-          expression: (decimal_literal))
-        alternative: (literal
-          expression: (decimal_literal)))))
-  declarations: (expression_statement
-    expression: (function_call_expression
-      receiver: (scope_resolution_expression
-        qualifier: (name)
-        name: (name))
-      type_args: (type_arguments
-        types: (simple_type_specifier
-          specifier: (name)))
-      argument_list: (conditional_expression
+          right_operand: (collection_literal_expression
+            name: (generic_type_specifier
+              class_type: (name)
+              argument_list: (type_arguments
+                types: (list
+                  (simple_type_specifier))))
+            initializers: (list
+              (literal
+                expression: (decimal_literal))
+              (literal
+                expression: (decimal_literal))
+              (literal
+                expression: (decimal_literal)))))
+        consequence: (function_pointer_expression
+          receiver: (name)
+          type_args: (type_arguments))
+        alternative: (function_pointer_expression
+          receiver: (name)
+          type_args: (type_arguments))))
+    (expression_statement
+      expression: (conditional_expression
         test: (binary_expression
           left_operand: (variable
             expression: (variable))
-          right_operand: (function_pointer_expression
-            receiver: (scope_resolution_expression
-              qualifier: (name)
-              name: (name))
-            type_args: (type_arguments
-              types: (simple_type_specifier
-                specifier: (name)))))
-        consequence: (literal
-          expression: (decimal_literal))
-        alternative: (literal
-          expression: (decimal_literal)))))
-  declarations: (expression_statement
-    expression: (conditional_expression
-      test: (binary_expression
-        left_operand: (variable
-          expression: (variable))
-        right_operand: (collection_literal_expression
-          name: (generic_type_specifier
-            class_type: (name)
-            argument_list: (type_arguments
-              types: (simple_type_specifier)))
-          initializers: (literal
-            expression: (decimal_literal))
-          initializers: (literal
-            expression: (decimal_literal))
-          initializers: (literal
-            expression: (decimal_literal))))
-      consequence: (function_pointer_expression
-        receiver: (name)
-        type_args: (type_arguments))
-      alternative: (function_pointer_expression
-        receiver: (name)
-        type_args: (type_arguments))))
-  declarations: (expression_statement
-    expression: (conditional_expression
-      test: (binary_expression
-        left_operand: (variable
-          expression: (variable))
-        right_operand: (collection_literal_expression
-          name: (generic_type_specifier
-            class_type: (name)
-            argument_list: (type_arguments
-              types: (simple_type_specifier)))
-          initializers: (literal
-            expression: (decimal_literal))
-          initializers: (literal
-            expression: (decimal_literal))
-          initializers: (literal
-            expression: (decimal_literal))))
-      consequence: (function_pointer_expression
-        receiver: (name)
-        type_args: (type_arguments
-          types: (simple_type_specifier)))
-      alternative: (function_pointer_expression
-        receiver: (name)
-        type_args: (type_arguments
-          types: (simple_type_specifier)))))
-  declarations: (expression_statement
-    expression: (conditional_expression
-      test: (binary_expression
-        left_operand: (variable
-          expression: (variable))
-        right_operand: (collection_literal_expression
-          name: (generic_type_specifier
-            class_type: (name)
-            argument_list: (type_arguments
-              types: (simple_type_specifier)))
-          initializers: (literal
-            expression: (decimal_literal))
-          initializers: (literal
-            expression: (decimal_literal))
-          initializers: (literal
-            expression: (decimal_literal))))
-      consequence: (function_pointer_expression
-        receiver: (scope_resolution_expression
-          qualifier: (name)
-          name: (name))
-        type_args: (type_arguments))
-      alternative: (function_pointer_expression
-        receiver: (scope_resolution_expression
-          qualifier: (name)
-          name: (name))
-        type_args: (type_arguments))))
-  declarations: (expression_statement
-    expression: (conditional_expression
-      test: (binary_expression
-        left_operand: (variable
-          expression: (variable))
-        right_operand: (collection_literal_expression
-          name: (generic_type_specifier
-            class_type: (name)
-            argument_list: (type_arguments
-              types: (simple_type_specifier)))
-          initializers: (literal
-            expression: (decimal_literal))
-          initializers: (literal
-            expression: (decimal_literal))
-          initializers: (literal
-            expression: (decimal_literal))))
-      consequence: (function_pointer_expression
-        receiver: (scope_resolution_expression
-          qualifier: (name)
-          name: (name))
-        type_args: (type_arguments
-          types: (simple_type_specifier)))
-      alternative: (function_pointer_expression
-        receiver: (scope_resolution_expression
-          qualifier: (name)
-          name: (name))
-        type_args: (type_arguments
-          types: (simple_type_specifier))))))
+          right_operand: (collection_literal_expression
+            name: (generic_type_specifier
+              class_type: (name)
+              argument_list: (type_arguments
+                types: (list
+                  (simple_type_specifier))))
+            initializers: (list
+              (literal
+                expression: (decimal_literal))
+              (literal
+                expression: (decimal_literal))
+              (literal
+                expression: (decimal_literal)))))
+        consequence: (function_pointer_expression
+          receiver: (name)
+          type_args: (type_arguments
+            types: (list
+              (simple_type_specifier))))
+        alternative: (function_pointer_expression
+          receiver: (name)
+          type_args: (type_arguments
+            types: (list
+              (simple_type_specifier))))))
+    (expression_statement
+      expression: (conditional_expression
+        test: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (collection_literal_expression
+            name: (generic_type_specifier
+              class_type: (name)
+              argument_list: (type_arguments
+                types: (list
+                  (simple_type_specifier))))
+            initializers: (list
+              (literal
+                expression: (decimal_literal))
+              (literal
+                expression: (decimal_literal))
+              (literal
+                expression: (decimal_literal)))))
+        consequence: (function_pointer_expression
+          receiver: (scope_resolution_expression
+            qualifier: (name)
+            name: (name))
+          type_args: (type_arguments))
+        alternative: (function_pointer_expression
+          receiver: (scope_resolution_expression
+            qualifier: (name)
+            name: (name))
+          type_args: (type_arguments))))
+    (expression_statement
+      expression: (conditional_expression
+        test: (binary_expression
+          left_operand: (variable
+            expression: (variable))
+          right_operand: (collection_literal_expression
+            name: (generic_type_specifier
+              class_type: (name)
+              argument_list: (type_arguments
+                types: (list
+                  (simple_type_specifier))))
+            initializers: (list
+              (literal
+                expression: (decimal_literal))
+              (literal
+                expression: (decimal_literal))
+              (literal
+                expression: (decimal_literal)))))
+        consequence: (function_pointer_expression
+          receiver: (scope_resolution_expression
+            qualifier: (name)
+            name: (name))
+          type_args: (type_arguments
+            types: (list
+              (simple_type_specifier))))
+        alternative: (function_pointer_expression
+          receiver: (scope_resolution_expression
+            qualifier: (name)
+            name: (name))
+          type_args: (type_arguments
+            types: (list
+              (simple_type_specifier))))))))
 
 ========================================================================
 function_pointers/static_class_static_variable.php
@@ -1227,21 +1325,23 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (function_pointer_expression
-          receiver: (scope_resolution_expression
-            qualifier: (variable
-              expression: (variable))
-            name: (variable))
-          type_args: (type_arguments))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_pointer_expression
+              receiver: (scope_resolution_expression
+                qualifier: (variable
+                  expression: (variable))
+                name: (variable))
+              type_args: (type_arguments))))))))
 
 ========================================================================
 function_pointers/static_class_static_variable_with_targ.php
@@ -1254,23 +1354,26 @@ function test(): void {
 ---
 
 (script
-  declarations: (markup_section
-    suffix: (markup_suffix
-      name: (name)))
-  declarations: (function_declaration
-    declaration_header: (function_declaration_header
-      name: (name)
-      type: (simple_type_specifier))
-    body: (compound_statement
-      statements: (expression_statement
-        expression: (function_pointer_expression
-          receiver: (scope_resolution_expression
-            qualifier: (variable
-              expression: (variable))
-            name: (variable))
-          type_args: (type_arguments
-            types: (simple_type_specifier
-              specifier: (name))))))))
+  declarations: (list
+    (markup_section
+      suffix: (markup_suffix
+        name: (name)))
+    (function_declaration
+      declaration_header: (function_declaration_header
+        name: (name)
+        type: (simple_type_specifier))
+      body: (compound_statement
+        statements: (list
+          (expression_statement
+            expression: (function_pointer_expression
+              receiver: (scope_resolution_expression
+                qualifier: (variable
+                  expression: (variable))
+                name: (variable))
+              type_args: (type_arguments
+                types: (list
+                  (simple_type_specifier
+                    specifier: (name)))))))))))
 
 ========================================================================
 function_pointers/string_pointer.php
