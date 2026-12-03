@@ -34,9 +34,11 @@ int main(void) {
     TSNode root = ts_tree_root_node(tree);
     char *text = ts_node_string(root);
     printf("%s\n", text);
-    // markup_section, comment and 4 declarations
+    // A list of the markup_section, the comment and 4 declarations.
+    TSNode declarations = ts_node_child_by_field_name(root, "declarations", (uint32_t)strlen("declarations"));
     int failed = ts_node_has_error(root) || strcmp(ts_node_type(root), "script") != 0 ||
-                 ts_node_named_child_count(root) != 6;
+                 ts_node_is_null(declarations) || strcmp(ts_node_type(declarations), "list") != 0 ||
+                 ts_node_named_child_count(declarations) != 6;
     free(text);
     ts_tree_delete(tree);
     ts_parser_delete(parser);
